@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>恢復本新約統整 — 27 卷主題與年代</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1c1917; --muted:#6b6259; --line:#ddd6c8;
+  --burgundy:#7a1e1e; --burgundy2:#5e1515; --gold:#b98a2f; --gold-soft:#f3e8cf; --teal:#1f4d4a;
+  --chip:#fff; --shadow:0 6px 24px rgba(28,25,23,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#131110; --surface:#1e1b19; --surface2:#2a2623; --ink:#f2ece3; --muted:#b8ada0; --line:#3a3531; --burgundy:#c96a5a; --burgundy2:#e08a7a; --gold:#d4a94e; --gold-soft:#332a18; --teal:#7fb8b2; --chip:#24211f; --shadow:0 6px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;line-height:1.65}
+button,input{font:inherit}
+button{min-height:44px}
+a{color:var(--burgundy)}
+
+/* HERO */
+.hero{background:var(--burgundy2);color:#fdf6ec;padding:28px 20px 22px;position:relative;overflow:hidden}
+@media (prefers-color-scheme: dark){.hero{background:#2a1512}}
+.hero-inner{max-width:980px;margin:0 auto;position:relative}
+.hero-kicker{font-size:13px;letter-spacing:.18em;font-weight:700;color:#e8c87a;margin:0 0 8px}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,6vw,48px);line-height:1.15;margin:0 0 10px}
+.hero p.lead{margin:0;max-width:680px;font-size:16px;color:#f3e6d3;line-height:1.7}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 14px;min-width:108px}
+.stat b{display:block;font-family:"Noto Serif TC",serif;font-size:22px;line-height:1;color:#fff}
+.stat span{font-size:12.5px;color:#e9dcc6}
+.notice{max-width:980px;margin:14px auto 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.notice strong{color:var(--burgundy)}
+
+/* LAYOUT */
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 48px}
+
+/* CONTROLS */
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.search-row{display:flex;gap:8px}
+.search-row input{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--surface);color:var(--ink);font-size:16px;outline:none}
+.search-row input:focus{border-color:var(--burgundy)}
+.sort-group{display:flex;background:var(--surface2);border-radius:10px;padding:3px;flex-shrink:0}
+.sort-group button{border:0;background:transparent;border-radius:8px;padding:0 14px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.sort-group button.active{background:var(--surface);color:var(--burgundy);box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chips-label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);width:100%;margin-bottom:-2px}
+.chip{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:500;cursor:pointer;min-height:38px}
+.chip.active{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.chip.teal.active{background:var(--teal);border-color:var(--teal)}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.meta-row p{margin:0;font-size:13.5px;color:var(--muted)}
+.meta-row p b{color:var(--ink)}
+.text-btns{display:flex;gap:6px}
+.text-btns button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+
+/* PERIOD NAV */
+.periods{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 6px}
+@media(max-width:760px){.periods{grid-template-columns:1fr 1fr}.periods .period-card:last-child{grid-column:span 2}}
+.period-card{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;text-align:left;cursor:pointer;box-shadow:var(--shadow)}
+.period-card:hover{border-color:var(--gold)}
+.period-card.active{border-color:var(--burgundy);outline:2px solid var(--burgundy);outline-offset:-1px}
+.period-card .py{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.period-card h3{margin:3px 0 3px;font-family:"Noto Serif TC",serif;font-size:15px;line-height:1.35}
+.period-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.period-card .cnt{margin-top:6px;font-size:12px;font-weight:700;color:var(--burgundy)}
+
+/* TIMELINE LIST */
+.timeline{position:relative;margin-top:14px;padding-left:0}
+.timeline::before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:var(--line)}
+@media(max-width:560px){.timeline::before{left:19px}}
+.book{display:flex;gap:14px;position:relative;padding:7px 0}
+@media(max-width:560px){.book{gap:10px}}
+.rail{flex:0 0 56px;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+@media(max-width:560px){.rail{flex-basis:40px}}
+.seq{width:38px;height:38px;border-radius:50%;background:var(--burgundy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;border:3px solid var(--bg);flex-shrink:0}
+@media(max-width:560px){.seq{width:32px;height:32px;font-size:13px}}
+.rail .yr{margin-top:6px;font-size:11px;font-weight:700;color:var(--muted);text-align:center;line-height:1.4;writing-mode:horizontal-tb}
+.card{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.card-head{width:100%;text-align:left;background:none;border:0;padding:16px 18px 12px;cursor:pointer;color:var(--ink);display:block}
+.card-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.title-block{min-width:0}
+.book-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;line-height:1.25;margin:0}
+.book-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.badge.cat{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+.badge.year{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.theme{margin:10px 0 0;font-size:15px;line-height:1.65}
+.theme::before{content:"主題 · ";font-weight:700;color:var(--burgundy);font-size:13px;letter-spacing:.05em}
+.chevron{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted);transition:transform .25s}
+.card.open .chevron{transform:rotate(180deg)}
+.detail{display:none;border-top:1px dashed var(--line);padding:14px 18px 18px}
+.card.open .detail{display:block}
+.detail h4{margin:12px 0 6px;font-size:13px;letter-spacing:.1em;color:var(--burgundy)}
+.detail h4:first-child{margin-top:0}
+.detail p{margin:0;font-size:14.5px;line-height:1.75}
+.outline{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.outline span{font-size:13px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+@media(max-width:560px){.facts{grid-template-columns:1fr 1fr}}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fact span{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.fact b{font-size:14px}
+.empty{display:none;text-align:center;padding:40px 20px;color:var(--muted)}
+.empty.show{display:block}
+footer{max-width:980px;margin:0 auto;padding:0 16px 36px;font-size:13px;color:var(--muted);line-height:1.7}
+footer .box{border-top:1px solid var(--line);padding-top:16px}
+mark{background:#ffe58a;color:#1c1917;padding:0 1px;border-radius:2px}
+@media (prefers-color-scheme: dark){mark{background:#7a5c14;color:#fff}}
+/* REFS */
+.refs{max-width:980px;margin:0 auto;padding:0 16px 8px}
+.refs h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:26px 0 6px}
+.refs .intro{font-size:14.5px;color:var(--muted);margin:0 0 16px;line-height:1.7}
+.ref-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.ref-cols{grid-template-columns:1fr}}
+.ref-col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.ref-col h3{margin:0 0 4px;font-family:"Noto Serif TC",serif;font-size:19px}
+.ref-col .who{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+.ref-item{border-top:1px dashed var(--line);padding:11px 0}
+.ref-item:first-of-type{border-top:0}
+.ref-item b{font-size:15px}
+.ref-item p{margin:3px 0 6px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.ref-item a{font-size:13px;font-weight:700;display:inline-block;padding:6px 0;min-height:32px}
+.reading{background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-top:12px}
+.reading p{font-size:13.5px !important;margin:0 0 4px !important}
+.reading p:last-child{margin-bottom:0 !important}
+/* PROGRESS / FAV / NOTES */
+.progress-bar-wrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;box-shadow:var(--shadow)}
+.progress-bar-wrap .pb-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px}
+.progress-track{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+.progress-fill{height:100%;background:var(--burgundy);width:0%;transition:width .3s}
+.pb-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pb-actions button,.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;color:var(--ink);min-height:38px;font-weight:600}
+.btn.primary{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.btn.gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.book-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.book-actions label,.fav-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:13.5px;cursor:pointer;font-weight:600}
+.book-actions label.done-on{background:#e6f0e6;border-color:#2f7d32;color:#1b4d1e}
+.fav-btn.fav-on{background:var(--gold-soft);border-color:var(--gold);color:#7a5a00}
+.note-area{margin-top:12px}
+.note-area label{font-size:13px;font-weight:700;color:var(--burgundy);letter-spacing:.06em;display:block;margin-bottom:6px}
+.note-area textarea{width:100%;min-height:78px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;resize:vertical}
+.note-area .note-hint{font-size:12px;color:var(--muted);margin-top:4px}
+.badge.done-badge{background:#2f7d32;border-color:#2f7d32;color:#fff}
+.badge.fav-badge{background:#b98a2f;border-color:#b98a2f;color:#fff}
+/* FEATURE SECTIONS */
+.feature{max-width:980px;margin:0 auto;padding:0 16px 8px}
+.feature h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:30px 0 6px}
+.feature .intro{font-size:14.5px;color:var(--muted);margin:0 0 14px;line-height:1.7}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
+.compare-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.compare-card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:20px}
+.compare-card .row{border-top:1px dashed var(--line);padding:8px 0;font-size:14px;line-height:1.65}
+.compare-card .row:first-of-type{border-top:0}
+.compare-card .row b{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+.selects{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+@media(max-width:600px){.selects{grid-template-columns:1fr}.selects .vs{text-align:center}}
+.selects label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.selects select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--ink);font-size:16px}
+.vs{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--muted);padding-bottom:12px;text-align:center}
+/* QUIZ */
+.quiz-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.quiz-meta span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.quiz-q{font-size:17px;line-height:1.7;margin:0 0 6px}
+.quiz-type{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--burgundy)}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+@media(max-width:560px){.quiz-opts{grid-template-columns:1fr}}
+.quiz-opt{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer;font-size:15px;line-height:1.5;color:var(--ink)}
+.quiz-opt.correct{background:#e6f4e6;border-color:#2f7d32}
+.quiz-opt.wrong{background:#fde8e8;border-color:#b91c1c}
+.quiz-opt:disabled{opacity:1;cursor:default}
+.quiz-feedback{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14.5px;line-height:1.6;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:#e6f4e6;border:1px solid #2f7d32}
+.quiz-feedback.no{background:#fde8e8;border:1px solid #b91c1c}
+.quiz-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* LEARN MODE */
+.learn{max-width:980px;margin:0 auto;padding:0 16px}
+.learn h2{font-family:"Noto Serif TC",serif;font-size:28px;margin:26px 0 6px}
+.learn .intro{font-size:16px;color:var(--muted);margin:0 0 14px;line-height:1.75}
+.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.learn-grid{grid-template-columns:1fr}}
+.big-book{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;line-height:1.2;margin:4px 0}
+.kw-box{background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0}
+.kw-box .kw{font-size:19px;font-weight:900;line-height:1.5}
+.kw-box .hook{font-size:15.5px;margin-top:4px;line-height:1.6}
+.step{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--burgundy)}
+.flash{min-height:220px}
+.flash-front{text-align:center;padding:18px 8px}
+.flash-front .fname{font-family:"Noto Serif TC",serif;font-size:38px;font-weight:900}
+.flash-front .fyear{font-size:17px;color:var(--muted);margin-top:6px}
+.flash-back{display:none;text-align:left}
+.flash-back.show{display:block}
+.neighbor{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+.due-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.due-chips span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.story{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);margin-top:10px}
+.story h3{margin:0 0 4px;font-family:"Noto Serif TC",serif;font-size:18px}
+.story p{margin:0 0 6px;font-size:14.5px;line-height:1.75}
+.bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:560px){.bg-grid{grid-template-columns:1fr}}
+.bg-item{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.6}
+.bg-item span{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.uncertain{color:#9a6a00;font-weight:700;font-size:12px}
+@media (prefers-color-scheme:dark){.uncertain{color:#e8c87a}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-kicker">新約聖經恢復本 · NEW TESTAMENT RECOVERY VERSION</p>
+    <h1>新約 27 卷統整<br>主題 · 主要內容 · 年代順序</h1>
+    <p class="lead">從馬太福音到約翰三書，依恢復本各卷書介所載的寫作年代重新排序——看見福音如何開展、召會如何產生、以及約翰晚年的補足職事。</p>
+    <div class="hero-stats">
+      <div class="stat"><b>27 卷</b><span>新約全部書卷</span></div>
+      <div class="stat"><b>主後 37–95 年</b><span>寫作年代跨度</span></div>
+      <div class="stat"><b>5 個時期</b><span>點時期卡即可篩選</span></div>
+      <div class="stat"><b>學習模式</b><span>每日一卷 · 閃卡 · 測驗 · 對照</span></div>
+    </div>
+    <div class="notice"><strong>閱讀說明：</strong>年代與主題依《新約聖經恢復本》各卷書介；同一年或年代重疊者，順序為編排上的先後，不表示絕對精確。用語依恢復本（如：召會、那靈、經綸、豫言）。</div>
+  </div>
+</header>
+
+<section class="learn" id="learnSection">
+  <h2>慢慢記起來 — 學習模式</h2>
+  <p class="intro">不用一次背 27 卷。每天只看一卷，先看書名和年代、在心裡回想，再翻開主題和背景；記住的，過幾天才複習；還不熟的，很快會再出現。只要三步：<strong>看 → 回想 → 翻開標記</strong>。</p>
+  <div class="learn-grid">
+    <div class="panel">
+      <p class="step">第一步 · 今日一卷（依年代順序推進）</p>
+      <div id="dailyBox"></div>
+      <div class="quiz-actions">
+        <button type="button" class="btn primary" id="dailyFlash">用這卷開始閃卡</button>
+        <button type="button" class="btn" id="dailyDone">標為已讀 ✓</button>
+      </div>
+      <p class="step" style="margin-top:16px">今日複習佇列</p>
+      <div id="dueBox"></div>
+    </div>
+    <div class="panel flash" id="flashPanel">
+      <p class="step">第二步 · 閃卡（先回想，再翻開）</p>
+      <div id="flashBox"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <p class="step">第三步 · 年代故事線（把相近年代串成一段故事）</p>
+    <p style="font-size:15px;margin:6px 0 0;line-height:1.7">新約不是 27 本孤立的書，而是一段約 60 年的故事。點任一階段，看當時發生什麼事、為什麼會寫下這些書。</p>
+    <div id="storyBox"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- PERIOD NAV -->
+  <div class="periods" id="periods" role="group" aria-label="時期篩選"></div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="search-row">
+      <input type="search" id="search" placeholder="搜尋書卷、主題、內容關鍵字… 例：召會、那靈、復活" aria-label="搜尋書卷">
+      <div class="sort-group" role="group" aria-label="排序方式">
+        <button id="sortChrono" class="active" type="button">年代順序</button>
+        <button id="sortCanon" type="button">聖經原有順序</button>
+      </div>
+    </div>
+    <div class="chips" id="catChips">
+      <span class="chips-label">類別</span>
+    </div>
+    <div class="chips" id="statusChips">
+      <span class="chips-label">閱讀狀態（進度存在此瀏覽器）</span>
+    </div>
+    <div class="progress-bar-wrap" id="progressWrap">
+      <div class="pb-top"><span id="progressText"><b>已讀 0 / 27 卷</b> · 完成 0%</span><span id="favText" style="color:var(--muted)">收藏 0 卷</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="pb-actions">
+        <button type="button" id="exportData">匯出進度與筆記</button>
+        <button type="button" id="clearProgress">清除全部進度</button>
+      </div>
+      <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">進度、收藏與筆記只存在這台裝置的瀏覽器本機（localStorage），重新整理後仍保留；換裝置或清除瀏覽資料會消失，重要筆記請用「匯出」備份成檔案。</p>
+    </div>
+    <div class="meta-row">
+      <p id="resultMeta">顯示 <b>27</b> 卷 · 依寫作年代排列</p>
+      <div class="text-btns">
+        <button type="button" id="expandAll">全部展開</button>
+        <button type="button" id="collapseAll">全部收合</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline" id="list"></div>
+  <div class="empty" id="empty">
+    <p style="font-family:'Noto Serif TC',serif;font-size:19px;color:var(--ink)">找不到符合的書卷</p>
+    <p>換個關鍵字，或清除上方的時期／類別篩選再試一次。</p>
+    <button type="button" id="clearBtn" style="border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 16px;cursor:pointer">清除全部篩選</button>
+  </div>
+</div>
+
+<section class="feature" id="compareSection">
+  <h2>兩卷對照</h2>
+  <p class="intro">任選兩卷並排比較：寫作年代（恢復本）、恢復本主題、主要內容、作者與章數，一眼看出兩卷的異同與在年代軸上的位置。</p>
+  <div class="panel">
+    <div class="selects">
+      <div><label for="cmpA">第一卷</label><select id="cmpA"></select></div>
+      <div class="vs">對照</div>
+      <div><label for="cmpB">第二卷</label><select id="cmpB"></select></div>
+    </div>
+    <div class="compare-grid" id="compareGrid"></div>
+  </div>
+</section>
+
+<section class="feature" id="quizSection">
+  <h2>主題測驗 — 複習 27 卷</h2>
+  <p class="intro">三種題型輪流出題：看主題猜書卷、看書卷猜年代、看書卷猜主題。點選答案立即知道對錯，答完 10 題看總分，可隨時重新開始。</p>
+  <div class="panel" id="quizPanel">
+    <div class="quiz-meta"><span id="quizProgress">第 0 / 10 題</span><span id="quizScore">得分 0</span><span id="quizStreak">連對 0</span></div>
+    <div id="quizBody">
+      <p class="quiz-q">準備好了嗎？按下「開始測驗」，用你剛讀過的主題與年代來挑戰。</p>
+    </div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-actions">
+      <button type="button" class="btn primary" id="quizStart">開始測驗</button>
+      <button type="button" class="btn" id="quizNext" style="display:none">下一題 →</button>
+      <button type="button" class="btn" id="quizRestart" style="display:none">重新開始</button>
+    </div>
+  </div>
+</section>
+
+<section class="refs" id="refs">
+  <h2>參考書報 — 李常受 · 倪柝聲</h2>
+  <p class="intro">年代與主題仍以恢復本各卷書介為主要依據；以下書報是讀完書介後往深處追求的推薦書報。書名均經查證，只列台灣福音書房、水流職事站（Living Stream Ministry）等出版來源能核對到的書目，簡介皆為本頁用自己的話所寫的簡述，不摘錄原文。每卷詳情（點開書卷卡片）下方也放了該卷的「推薦書報」。</p>
+  <div class="ref-cols">
+    <div class="ref-col">
+      <h3>李常受弟兄</h3>
+      <p class="who">水流職事站與台灣福音書房出版。李弟兄自 1974 年起逐卷作生命讀經，到 1995 年完成全本聖經，共 1,984 篇信息（據水流職事站刊物所載的生命讀經出版史）。</p>
+      <div class="ref-item"><b>《新舊約生命讀經》／ Life-study of the Bible</b><p>逐卷、逐章解開聖經的生命供應——新約 27 卷每一卷都有對應的一冊（如馬太福音、羅馬書、以弗所書、約翰福音、啟示錄生命讀經）。這是本頁每卷「推薦書報」最主要的建議：讀哪一卷，就配讀那一卷的生命讀經。</p><a href="https://ministrybooks.org/books/?s=ALL&f=Life+Study" target="_blank" rel="noopener">在 LSM 線上書房看 Life-study 書目 ↗</a> · <a href="https://www.lsmchinese.org/lifestudy/1Pet18.html" target="_blank" rel="noopener">水流職事站中文站・網上生命讀經 ↗</a></div>
+      <div class="ref-item"><b>《馬太福音生命讀經》</b><p>生命讀經新約的代表作之一，台灣福音書房出版（Google Books 書目記錄：李常受著，1990 年）。配讀馬太福音時，特別幫助進入「諸天之國」的線。</p><a href="https://books.google.com/books/about/%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3%E7%94%9F%E5%91%BD%E8%AE%80%E7%B6%93.html?id=QtLGkQEACAAJ" target="_blank" rel="noopener">Google Books 書目記錄 ↗</a></div>
+      <div class="ref-item"><b>《約翰福音生命讀經》／ Life-study of John</b><p>水流職事站在其官網設有專頁介紹的一冊，著重約翰福音「生命與建造」的線。配讀約翰福音、約翰書信時可一併參考。</p><a href="https://www.LSM.ORG/life-study-john/" target="_blank" rel="noopener">水流職事站（LSM）專頁 ↗</a></div>
+      <div class="ref-item"><b>《李常受文集》／ The Collected Works of Witness Lee</b><p>李弟兄歷年信息的總集，台灣福音書房設有文集閱讀站。想從某個主題（如神的經綸、召會生活、那靈）往深處查考時，可在文集中按年代與主題找對應篇章。</p><a href="https://ministrydigest.twgbr.org/8026-0602/webpg/3-5-2.html" target="_blank" rel="noopener">台灣福音書房・李常受文集閱讀站 ↗</a> · <a href="https://newsletters.lsm.org/having-this-ministry/issues/Jul2023-022/life-study-publication-work.html" target="_blank" rel="noopener">LSM：生命讀經出版史 ↗</a></div>
+    </div>
+    <div class="ref-col">
+      <h3>倪柝聲弟兄</h3>
+      <p class="who">台灣福音書房出版《倪柝聲文集》全三輯共 62 冊（第一輯 1922–1934、第二輯 1935–1942、第三輯 1943–1952），下列書名與冊次均依台灣福音書房的書目清單核對。</p>
+      <div class="ref-item"><b>《倪柝聲文集》</b><p>倪弟兄信息與著述的完整總集，含解經、生命造就、召會事務與福音等。下述單行本多收在文集對應冊次中，讀文集即可找到。</p><a href="https://edm-new.twgbr.org/PROJ/AndroidP1.pdf" target="_blank" rel="noopener">台灣福音書房書目清單（含文集 62 冊目錄）↗</a></div>
+      <div class="ref-item"><b>《正常的基督徒生活》</b><p>收於文集第二輯第 13 冊。內容主要以羅馬書五至八章、十二章為骨幹，講基督的血、十字架與隨從靈而行——是配讀羅馬書最經典的一本。</p></div>
+      <div class="ref-item"><b>《榮耀的教會》／《聖潔沒有瑕疵》</b><p>《榮耀的教會》收於文集第二輯第 14 冊；《聖潔沒有瑕疵》同為論召會的書報。兩者都從以弗所書看召會是基督的身體與新婦，配讀以弗所書最合適。</p></div>
+      <div class="ref-item"><b>《坐、行、站》</b><p>收於文集第二輯第 19 冊（《不要愛世界、坐行站》）。以以弗所書的結構——與基督同坐、行事為人、站立得穩——綱領式地帶讀者走完以弗所書。</p></div>
+      <div class="ref-item"><b>《屬靈人》</b><p>收於文集第一輯第 12–14 冊（上、中、下）。講靈、魂、體的分別與照著靈生活，配讀加拉太書「憑那靈行事」、羅馬書八章時特別有幫助。</p></div>
+      <div class="ref-item"><b>《馬太福音查經記錄》</b><p>收於文集第一輯第 15 冊，是倪弟兄早年查讀馬太福音的記錄，配讀馬太福音時可對照國度真理的線。</p></div>
+      <div class="ref-item"><b>《啟示錄的研究》</b><p>收於文集第一輯第 16 冊，是倪弟兄對啟示錄的研究記錄，配讀啟示錄時可作入門的對照。</p></div>
+      <div class="ref-item"><b>《工作的再思》</b><p>收於文集第二輯第 10 冊，論使徒的工作與召會的開展原則，配讀使徒行傳、提摩太前後書與提多書時可參考。</p></div>
+      <div class="ref-item"><b>《聚會的生活》</b><p>與《教會禱告的職事》同收於文集第二輯第 2 冊，論召會聚會與禱告職事的實行，配讀教牧書信與哥林多前書（聚會、主的桌子）時可參考。</p></div>
+    </div>
+  </div>
+  <p class="intro" style="margin-top:14px">說明：以上連結為出版單位的書目／閱讀頁；生命讀經與文集內容受版權保護，本頁不轉載原文，只作書目指引。實際購書或線上閱讀，請至台灣福音書房、水流職事站（LSM）或 ministrybooks.org。</p>
+</section>
+
+<footer>
+  <div class="box">
+    <p><strong style="color:var(--ink)">資料基準（來源分工）：</strong>① <strong>年代與主題</strong>以《新約聖經恢復本》各卷書介為準；若其他來源說法不同，一律以恢復本書介為準，本頁不另採一般學界年代。② <strong>主要內容</strong>為依書介大綱所作的摘要潤飾，未改變恢復本主題原意。③ <strong>推薦書報</strong>分屬李常受著作與倪柝聲著作兩個來源，已在「參考書報」區分開列明，書名與冊次均依台灣福音書房／水流職事站書目核對。「聖經原有順序」指現行新約聖經的編排次序（馬太福音第 1、啟示錄第 27），供與年代順序對照。</p>
+    <p>建議讀法：先用「年代順序」通讀一遍，看新約的歷史開展；再切換「聖經原有順序」，對照你平常翻聖經的次序，印象會更深刻。</p>
+  </div>
+</footer>
+
+<script>
+var PERIODS=[
+ {id:"p1",name:"早期",full:"早期 · 福音與第一批書信",years:"主後 37–54 年",desc:"馬太福音成書，雅各、保羅最早的書信寫成",books:"5 卷"},
+ {id:"p2",name:"宣教擴展",full:"宣教擴展 · 福音成書",years:"主後 59–60 年",desc:"哥林多、羅馬書信與路加福音相繼完成",books:"4 卷"},
+ {id:"p3",name:"監禁與召會",full:"監禁書信與召會生活",years:"主後 64–65 年",desc:"監禁書信、彼得前書與教牧書信",books:"7 卷"},
+ {id:"p4",name:"晚期成熟",full:"晚期 · 敗落的豫防",years:"主後 67–70 年",desc:"提摩太後書、希伯來書、行傳與馬可福音",books:"6 卷"},
+ {id:"p5",name:"約翰晚年",full:"約翰的晚年著作",years:"主後 90–95 年",desc:"約翰福音、啟示錄與約翰書信補足一切",books:"5 卷"}
+];
+var CATS=["全部","福音書","歷史書","保羅書信","一般書信","豫言書"];
+
+var BOOKS=[
+{id:1,name:"馬太福音",canon:1,year:"約主後 37–40 年",ys:37,author:"馬太",ch:28,cat:"福音書",period:"p1",theme:"國度的福音—證明耶穌基督是君王救主",content:"記載君王救主的家世與出生、受膏與受試驗、國度的職事與教訓、遭棄絕、釘十字架、復活，並頒佈大使命。全書以諸天之國為主軸，顯明基督是舊約所豫言的王。",outline:["王的家世與出生","受膏與試驗","國度職事與教訓","被棄絕","釘死與復活","大使命"]},
+{id:2,name:"雅各書",canon:20,year:"約主後 50 年",ys:50,author:"雅各（主的兄弟）",ch:5,cat:"一般書信",period:"p1",theme:"基督徒實行的完全",content:"論基督徒在實際生活中的完全：如何在試煉中求智慧、信心必須有行為相配、勒住言語、看顧貧富、憑禱告與忍耐過日常的敬虔生活。",outline:["試煉與智慧","信心與行為","言語的勒住","貧富的對待","禱告與忍耐"]},
+{id:3,name:"加拉太書",canon:9,year:"約主後 54 年",ys:54,author:"保羅",ch:6,cat:"保羅書信",period:"p1",theme:"基督頂替律法，與宗教、傳統相對",content:"為福音的真理辯護：人因信稱義，不靠律法；基督已將我們從律法的咒詛中贖出。信徒當憑那靈行事為人，活在自由裏，不再受宗教與傳統的奴役。",outline:["辯護福音真理","因信稱義","不靠律法","憑那靈行事","活出自由"]},
+{id:4,name:"帖撒羅尼迦前書",canon:13,year:"約主後 54 年",ys:54,author:"保羅",ch:5,cat:"保羅書信",period:"p1",theme:"為著召會生活的聖別生活—事奉活神，聖別為人，並等候主來",content:"鼓勵初信者轉向神、事奉活神，過聖別的生活；並以主的再來與睡了之人的復活安慰信徒，勸勉儆醒等候。",outline:["轉向神、事奉活神","聖別生活","主再來","死人復活","儆醒等候"]},
+{id:5,name:"帖撒羅尼迦後書",canon:14,year:"約主後 54 年",ys:54.1,author:"保羅",ch:3,cat:"保羅書信",period:"p1",theme:"為著召會生活之聖別生活的鼓勵與改正",content:"在逼迫中鼓勵信徒站立得穩；改正對主的日子已經來到的誤解，說明敵基督與不法之事；並勸勉安靜作工、行事有秩序。",outline:["逼迫中的鼓勵","改正對主日子的誤解","敵基督的豫言","安靜作工","行事有秩序"]},
+{id:6,name:"哥林多前書",canon:7,year:"約主後 59 年",ys:59,author:"保羅",ch:16,cat:"保羅書信",period:"p2",theme:"基督與十字架，是召會一切難處的解答",content:"逐一處理召會中的難處：分爭、罪惡、婚姻、祭偶像之物、主的桌子、屬靈的恩賜、愛與復活——答案都是基督與祂的十字架。",outline:["分爭","罪惡","婚姻","祭偶像之物","主的桌子","屬靈恩賜","愛","復活"]},
+{id:7,name:"哥林多後書",canon:8,year:"約主後 60 年",ys:60,author:"保羅",ch:13,cat:"保羅書信",period:"p2",theme:"新約的職事與執事",content:"描繪新約職事的榮耀與執事的為人：患難中的安慰、與神和好的職事、樂意捐輸的恩典，以及使徒在軟弱、受苦中的表白與辯護。",outline:["患難中的安慰","新約的職事","與神和好","樂意供給","使徒在軟弱中的表白"]},
+{id:8,name:"羅馬書",canon:6,year:"約主後 60 年",ys:60.1,author:"保羅",ch:16,cat:"保羅書信",period:"p2",theme:"神的福音—將罪人作成神的兒子，構成基督的身體，顯為在地方上的召會",content:"系統闡明神的福音：世人的定罪、因信稱義、在基督裏的聖別與那靈的生命、以色列的將來，並實際的身體生活與地方召會的顯出。",outline:["定罪","稱義","聖別","那靈的生命","以色列的將來","身體生活"]},
+{id:9,name:"路加福音",canon:3,year:"約主後 60 年",ys:60.2,author:"路加",ch:24,cat:"福音書",period:"p2",theme:"赦罪的福音—證明耶穌基督是人救主",content:"記載人救主的出生與成長，祂向罪人、貧窮人與被棄者的職事、豐富的比喻、往耶路撒冷的旅程、受死、復活與升天，滿了赦罪的恩典。",outline:["出生與成長","向罪人和貧窮人的職事","比喻","往耶路撒冷","受死","復活與升天"]},
+{id:10,name:"以弗所書",canon:10,year:"約主後 64 年",ys:64,author:"保羅",ch:6,cat:"保羅書信",period:"p3",theme:"召會—基督的奧祕，基督的身體，作基督的豐滿，成為神的豐滿",content:"啟示召會的屬靈福分與奧祕：召會是基督的身體、一個新人、神的豐滿；信徒當在合一中生活，並穿戴神全副的軍裝從事屬靈爭戰。",outline:["屬靈的福分","基督的身體","一個新人","召會的奧祕","合一的生活","屬靈爭戰"]},
+{id:11,name:"腓立比書",canon:11,year:"約主後 64 年",ys:64.1,author:"保羅",ch:4,cat:"保羅書信",period:"p3",theme:"經歷基督—以基督為生活、為榜樣、為目標、為能力及祕訣",content:"保羅在監禁中仍滿了喜樂：以活基督、顯大基督為生活，以基督為榜樣、為竭力追求的目標、為能力與知足的祕訣。",outline:["監禁中的喜樂","活基督、顯大基督","謙卑的榜樣","追求目標","知足的祕訣"]},
+{id:12,name:"歌羅西書",canon:12,year:"約主後 64 年",ys:64.2,author:"保羅",ch:4,cat:"保羅書信",period:"p3",theme:"基督—包羅萬有、在萬有中居首位、作神的奧祕與化身，作召會的頭與成分，作聖徒的業分、生命、成分、盼望，並作一切正面事物的實體",content:"啟示包羅萬有之基督的超越與豐滿：祂是神的奧祕與化身、召會的頭、聖徒的業分與生命；信徒在祂裏面得以完全，當脫去舊人、穿上新人。",outline:["基督的超越與豐滿","在祂裏面得以完全","脫去舊人","穿上新人","家庭生活"]},
+{id:13,name:"腓利門書",canon:18,year:"約主後 64 年",ys:64.3,author:"保羅",ch:1,cat:"保羅書信",period:"p3",theme:"在新人裏信徒身分平等的例證",content:"保羅為逃奴阿尼西母求情，請腓利門接納他如同弟兄——顯明在新人裏信徒身分平等、彼此赦免相愛的實際例證。",outline:["為阿尼西母求情","接納如弟兄","赦免與平等"]},
+{id:14,name:"彼得前書",canon:21,year:"約主後 64 年",ys:64.4,author:"彼得",ch:5,cat:"一般書信",period:"p3",theme:"神行政下的基督徒生活",content:"論信徒在神行政的管治下，如何在苦難中聖別行事、彼此順服、作神家的子民；長老當牧養群羊，眾人要抵擋魔鬼。",outline:["苦難中聖別行事","順服","神的家","牧養群羊","抵擋魔鬼"]},
+{id:15,name:"提摩太前書",canon:15,year:"約主後 65 年",ys:65,author:"保羅",ch:6,cat:"保羅書信",period:"p3",theme:"神對召會的經綸",content:"指示如何照顧神的家——召會：對付不同的教訓、為萬人禱告、監督與執事的資格、召會作真理的柱石和根基、照顧各類聖徒與敬虔生活。",outline:["對付不同教訓","禱告","監督與執事","召會作真理柱石","照顧聖徒","敬虔生活"]},
+{id:16,name:"提多書",canon:17,year:"約主後 65 年",ys:65.1,author:"保羅",ch:3,cat:"保羅書信",period:"p3",theme:"召會秩序的維持",content:"囑咐提多在克里特設立長老、持守健康的教訓，使各年齡層的聖徒有敬虔的家庭與社會生活，並熱心行善，以維持召會的秩序。",outline:["設立長老","持守健康教訓","敬虔的家庭生活","社會生活","熱心行善"]},
+{id:17,name:"提摩太後書",canon:16,year:"約主後 67 年",ys:67,author:"保羅",ch:4,cat:"保羅書信",period:"p4",theme:"對召會敗落的豫防劑",content:"在召會趨向敗落之際，囑咐提摩太保守所託付的真理、為主忍受苦難、持守聖經、傳講話語，並如保羅一樣完成職事、跑完賽程。",outline:["保守所託付的","忍受苦難","持守聖經","傳講話語","完成職事"]},
+{id:18,name:"希伯來書",canon:19,year:"約主後 67 年",ys:67.1,author:"保羅（傳統歸屬）",ch:13,cat:"一般書信",period:"p4",theme:"基督超越猶太教及其一切，祂所完成的新約也比舊約更美",content:"證明基督超越天使、摩西、亞倫的祭司職分與一切祭物；祂所立的新約更美、應許更美。勸勉信徒憑信奔跑賽程，不退後、不回舊約。",outline:["基督超越天使","超越摩西","超越祭司與祭物","新約更美","憑信奔跑賽程"]},
+{id:19,name:"使徒行傳",canon:5,year:"約主後 67–68 年",ys:67.5,author:"路加",ch:28,cat:"歷史書",period:"p4",theme:"復活的基督在昇天裏，憑著那靈，藉著門徒，為著產生眾召會—神的國—的繁殖",content:"記載那靈的澆灌與福音的繁殖：從耶路撒冷擴展到猶太全地、撒瑪利亞與外邦世界，直到保羅在羅馬放膽傳揚神的國，產生眾地方召會。",outline:["那靈澆灌","耶路撒冷的見證","猶太與撒瑪利亞","外邦的擴展","保羅在羅馬傳揚神的國"]},
+{id:20,name:"馬可福音",canon:2,year:"主後 67–70 年",ys:68.5,author:"馬可",ch:16,cat:"福音書",period:"p4",theme:"神的福音—證明耶穌基督是奴僕救主",content:"以緊湊的筆法描繪奴僕救主殷勤的職事：祂傳揚福音、醫病趕鬼、教訓眾人、受苦、釘十字架並復活，完全為著服事人。",outline:["奴僕救主的職事","神蹟","教訓","受苦","釘死與復活"]},
+{id:21,name:"彼得後書",canon:22,year:"約主後 69 年",ys:69,author:"彼得",ch:3,cat:"一般書信",period:"p4",theme:"神聖的供備與神聖的行政",content:"一面有神聖生命豐盛的供備，使信徒有分於神的性情、在生命中長大；一面有神聖行政的審判，對付假教師與好譏誚者，並指向主的日子與新天新地。",outline:["神聖生命的供備","豫言的話","假教師的敗壞","主的日子","新天新地"]},
+{id:22,name:"猶大書",canon:26,year:"約主後 69 年",ys:69.1,author:"猶大（主的兄弟）",ch:1,cat:"一般書信",period:"p4",theme:"為信仰爭辯",content:"揭露偷著進來之背道者的敗壞，勸勉聖徒為一次交付的信仰竭力爭辯，在至聖的信仰上建造自己，保守自己在神的愛中。",outline:["背道者的敗壞","為信仰爭辯","在至聖的信仰上建造","保守在神的愛中"]},
+{id:23,name:"約翰福音",canon:4,year:"約主後 90 年前後",ys:90,author:"約翰",ch:21,cat:"福音書",period:"p5",theme:"生命的福音—證明耶穌基督是神救主，來作生命，使神得擴增",content:"啟示話成肉體的神救主：藉著神蹟與「我是」的宣告，顯明祂來作人的生命；臨別的話語、釘死與復活，使信祂的人得著永遠的生命，神也得著擴增。",outline:["話成肉體","神蹟","「我是」的宣告","臨別話語","釘死與復活","信而得生命"]},
+{id:24,name:"啟示錄",canon:27,year:"約主後 90 年",ys:90.1,author:"約翰",ch:22,cat:"豫言書",period:"p5",theme:"照神永遠的經綸作神行政中心的基督",content:"以異象啟示作神行政中心的基督：七個召會的實際、七印、七號、七碗的審判、大巴比倫的傾倒、羔羊的婚筵、千年國，最終終極完成於新天新地裏的新耶路撒冷。",outline:["七個召會","七印、七號、七碗","巴比倫傾倒","羔羊婚筵","千年國","新耶路撒冷"]},
+{id:25,name:"約翰一書",canon:23,year:"主後 90–95 年",ys:92,author:"約翰",ch:5,cat:"一般書信",period:"p5",theme:"神聖生命的交通",content:"論神聖生命的交通：信徒當在光中行、彼此相愛、分辨敵基督的靈，並確知自己有永遠的生命，住在神裏面。",outline:["在光中行","彼此相愛","分辨敵基督","確知有永遠的生命"]},
+{id:26,name:"約翰二書",canon:24,year:"約翰一書之後",ys:93,author:"約翰",ch:1,cat:"一般書信",period:"p5",theme:"禁止有分於異端",content:"囑咐信徒在真理與愛中行事為人，不可接待、也不可問候那些不承認基督、傳異端道理的迷惑者，免得有分於他們的惡行。",outline:["在真理與愛中行","不接待迷惑者","禁止有分於異端"]},
+{id:27,name:"約翰三書",canon:25,year:"約翰二書之後",ys:94,author:"約翰",ch:1,cat:"一般書信",period:"p5",theme:"鼓勵在真理上的同工",content:"稱讚該猶接待並供應為真理出外作工的人，鼓勵信徒成為真理的同工；同時警戒好為首、拒絕接待弟兄的丟特腓。",outline:["接待為真理出外的人","供應同工","警戒丟特腓"]}
+];
+
+var READING={
+1:{nee:"倪柝聲《馬太福音查經記錄》（文集第一輯第15冊）—倪弟兄早年查讀馬太福音的記錄，可對照國度真理的線。"},
+8:{nee:"倪柝聲《正常的基督徒生活》（文集第二輯第13冊）—主要以羅馬書五至八章、十二章為骨幹，是配讀羅馬書最經典的一本。"},
+10:{nee:"倪柝聲《榮耀的教會》（文集第二輯第14冊）與《坐、行、站》（文集第二輯第19冊）—前者從以弗所書看召會是基督的身體與新婦，後者以坐、行、站帶讀全卷。"},
+3:{nee:"倪柝聲《屬靈人》（文集第一輯第12–14冊）—講靈與魂、肉體的分別，幫助進入本卷「憑那靈行事」的實際。"},
+19:{nee:"倪柝聲《工作的再思》（文集第二輯第10冊）—論使徒的工作與召會開展的原則，可對照行傳看眾召會如何產生。"},
+15:{nee:"倪柝聲《工作的再思》（文集第二輯第10冊）與《聚會的生活》（文集第二輯第2冊）—一論工作原則，一論召會聚會的實行，與本卷照顧神家的負擔相合。"},
+16:{nee:"倪柝聲《工作的再思》（文集第二輯第10冊）—論設立長老與工作原則，與本卷維持召會秩序的內容相合。"},
+17:{nee:"倪柝聲《工作的再思》（文集第二輯第10冊）—在召會趨向敗落時，工作與話語職事的原則可作對照。"},
+6:{nee:"倪柝聲《聚會的生活》（與《教會禱告的職事》同收於文集第二輯第2冊）—論聚會的實行，配讀本卷論主的桌子與聚會的部分。"},
+24:{nee:"倪柝聲《啟示錄的研究》（文集第一輯第16冊）—倪弟兄對啟示錄的研究記錄，可作配讀的入門對照。"}
+};
+
+var BG={
+1:{place:"不確定（傳統多認為猶太地，書介未作絕對斷定）",to:"以猶太信徒為主的讀者",bg:"主復活升天後不久，猶太人需要確知耶穌就是所應許的基督、國度的王，故按國度一線記載主的生平。",kw:"君王救主 · 諸天之國",hook:"一句話：王來了——馬太講君王與國度。"},
+2:{place:"耶路撒冷",to:"散居的十二支派猶太信徒",bg:"召會初期，信徒散居各地、在試煉中需要實際的敬虔生活，雅各著重信心的實行面。",kw:"信心要有行為",hook:"一句話：雅各講活出來的信心。"},
+3:{place:"不確定（傳統說法：敘利亞的安提阿）",to:"加拉太的眾召會",bg:"猶太化者攪擾加拉太信徒、要人靠律法稱義，保羅急切辯護福音的真理與自由。",kw:"基督頂替律法 · 憑靈而行",hook:"一句話：加拉太講不要回到律法，要憑靈活。"},
+4:{place:"哥林多",to:"帖撒羅尼迦召會的初信者",bg:"保羅在該地停留短暫便被迫離開，掛念初信者在逼迫中站立，並以主再來安慰他們。",kw:"事奉活神 · 等候主來",hook:"一句話：帖前講聖別生活、等候主來。"},
+5:{place:"哥林多",to:"帖撒羅尼迦召會的信徒",bg:"有人誤以為主的日子已經來到、甚至不作工，保羅寫信改正並勸勉有秩序地生活。",kw:"改正誤解 · 安靜作工",hook:"一句話：帖後講不要慌、站穩、好好作工。"},
+6:{place:"以弗所",to:"哥林多的召會",bg:"保羅聽見哥林多有分爭與多種難處，逐一以基督與十字架作解答。",kw:"基督與十字架解難處",hook:"一句話：哥前每一道難題，答案都是基督。"},
+7:{place:"馬其頓",to:"哥林多的召會",bg:"前書之後關係一度緊張，本書表白新約職事的榮耀與執事受苦中的為人。",kw:"新約的職事與執事",hook:"一句話：哥後看職事的人如何在軟弱中榮耀。"},
+8:{place:"哥林多",to:"在羅馬的召會（猶太與外邦信徒）",bg:"保羅尚未到過羅馬，先以書信系統地陳明神福音的全程：從定罪到身體生活。",kw:"罪人成神兒子 · 身體與召會",hook:"一句話：羅馬書是福音的完整地圖。"},
+9:{place:"不確定（說法不一：該撒利亞／羅馬）",to:"提阿非羅，並外邦讀者",bg:"路加按著次序查考主的生平，為外邦讀者寫出滿了赦免的人救主。",kw:"人救主 · 赦罪的福音",hook:"一句話：路加講最有人情味的人救主。"},
+10:{place:"羅馬（監禁中）",to:"以弗所並眾召會（有循環書信說法，不確定）",bg:"保羅在監中啟示召會的奧祕：召會是基督的身體、神的豐滿。",kw:"召會是基督的身體",hook:"一句話：以弗所講召會有多高、多榮耀。"},
+11:{place:"羅馬（監禁中）",to:"腓立比的召會",bg:"腓立比人供給保羅的需用，他在監中寫信致謝並分享經歷基督的喜樂與祕訣。",kw:"經歷基督 · 監中喜樂",hook:"一句話：腓立比講在苦處也能喜樂地活基督。"},
+12:{place:"羅馬（監禁中）",to:"歌羅西的召會",bg:"歌羅西有異端攪擾，保羅顯明基督包羅萬有、在萬有中居首位，頂替一切。",kw:"包羅萬有的基督",hook:"一句話：歌羅西講基督比一切都大。"},
+13:{place:"羅馬（監禁中）",to:"腓利門（個人）",bg:"逃奴阿尼西母信主後，保羅寫此短信請主人腓利門接納他如弟兄。",kw:"新人裏人人平等",hook:"一句話：腓利門講在主裏沒有主奴、只有弟兄。"},
+14:{place:"不確定（信末自稱在巴比倫，多認為指羅馬）",to:"本都、加拉太等地散居的信徒",bg:"信徒在各地受苦，彼得勉勵他們在神行政下聖別、順服並儆醒。",kw:"受苦中聖別 · 神的家",hook:"一句話：彼前講受苦時如何作神家的子民。"},
+15:{place:"馬其頓",to:"提摩太（當時在以弗所）",bg:"保羅託提摩太照顧以弗所召會，對付不同教訓並建立照顧神家的秩序。",kw:"神對召會的經綸",hook:"一句話：提前講怎樣照顧神的家。"},
+16:{place:"不確定（尼哥波立／馬其頓一帶）",to:"提多（當時在克里特）",bg:"克里特召會需要設立長老、維持秩序，保羅囑提多持守健康教訓。",kw:"維持召會秩序",hook:"一句話：提多講把召會帶進秩序裡。"},
+17:{place:"羅馬（第二次監禁中）",to:"提摩太",bg:"保羅殉道前最後一封書信；召會趨向敗落，他囑提摩太保守真理、完成職事。",kw:"敗落的豫防劑",hook:"一句話：提後講越敗落越要守住話語。"},
+18:{place:"不確定（義大利一帶說法）",to:"希伯來（猶太）信徒",bg:"希伯來信徒受壓想退回猶太教，本書證明基督與新約超越舊約一切，勸人憑信向前。",kw:"基督更美 · 新約更美",hook:"一句話：希伯來講不要回去，基督比舊約更美。"},
+19:{place:"羅馬",to:"提阿非羅",bg:"路加續寫福音書，記載復活的基督憑那靈藉門徒繁殖眾召會，直到羅馬。",kw:"那靈的繁殖 · 眾召會產生",hook:"一句話：行傳講福音如何一城一城生出召會。"},
+20:{place:"羅馬",to:"以外邦讀者為主",bg:"以最緊湊的筆法記奴僕救主殷勤服事人的職事，行動多於講論。",kw:"奴僕救主 · 立即服事",hook:"一句話：馬可講不停奔走服事人的奴僕。"},
+21:{place:"不確定（彼得臨終前）",to:"眾信徒",bg:"假教師與好譏誚者興起，彼得一面供應生命長大，一面提醒主的日子與審判。",kw:"生命供備 · 神的行政",hook:"一句話：彼後講一面長大、一面儆醒等主來。"},
+22:{place:"不確定",to:"眾信徒",bg:"背道者偷著進來，猶大原想寫共同救恩，改而勸聖徒為信仰竭力爭辯。",kw:"為信仰爭辯",hook:"一句話：猶大講信仰要守、要爭辯。"},
+23:{place:"以弗所",to:"眾信徒與眾召會",bg:"約翰晚年，異端否認基督是神來成為肉體；他補足地啟示神救主來作生命。",kw:"神救主作生命",hook:"一句話：約翰講信入這位是神的主，就得生命。"},
+24:{place:"拔摩海島（約翰被放逐之地）",to:"亞西亞的七個召會",bg:"約翰因神的話被放逐，在靈裡得啟示：基督是神行政的中心，終極完成新耶路撒冷。",kw:"行政中心的基督 · 新耶路撒冷",hook:"一句話：啟示錄講故事最後如何收尾。"},
+25:{place:"以弗所",to:"眾信徒",bg:"約翰晚年對付敵基督的教訓，帶信徒回到神聖生命的交通並確知永生。",kw:"生命的交通 · 在光中行",hook:"一句話：約壹講住在光與愛的交通裡。"},
+26:{place:"不確定（以弗所說法）",to:"蒙揀選的夫人及其兒女（指人或召會，說法不一）",bg:"迷惑者傳異端，約翰囑咐不可接待、不可有分於其惡行。",kw:"禁止有分於異端",hook:"一句話：約貳講愛要有真理的界線。"},
+27:{place:"不確定（以弗所說法）",to:"該猶",bg:"該猶忠心接待為真理出外的弟兄，約翰稱讚並鼓勵作真理的同工。",kw:"作真理的同工",hook:"一句話：約參講接待供應的人最美。"}
+};
+var STORIES={
+p1:{story:"故事：主升天後，第一代信徒在猶太地傳國度的福音；雅各在耶路撒冷照顧初信者，保羅剛開始寫信，提醒人不要回到律法、要等候主來。",ctx:"當時處境：召會剛誕生，多為猶太背景信徒，最大的拉扯是「福音與律法如何分界」。"},
+p2:{story:"故事：福音越過猶太地，哥林多、羅馬都有了召會；保羅一面處理召會的難處，一面寫下最完整的福音——羅馬書；路加也把人救主的生平按序寫成。",ctx:"當時處境：外邦信徒大量加入，召會生活出現分爭與實際難題，需要清楚的福音根基。"},
+p3:{story:"故事：保羅被囚在羅馬，卻寫出最榮耀的書信：召會是基督的身體、基督包羅萬有；同時彼得寫信給散居受苦的信徒，保羅也託提摩太、提多照顧召會。",ctx:"當時處境：使徒被監禁、信徒受逼迫，但召會的啟示反而達到高峰，並開始建立照顧的秩序。"},
+p4:{story:"故事：保羅殉道前寫下提摩太後書作豫防；路加完成行傳、馬可記下奴僕救主；彼得與猶大相繼警告假教師與背道。",ctx:"當時處境：第一代使徒陸續離世，召會面臨敗落與異端，需要守住話語、儆醒等候。"},
+p5:{story:"故事：最後在世的使徒約翰在以弗所與拔摩島，晚年補足一切：寫福音書講生命、寫啟示錄講終極完成、寫書信講交通與分辨。",ctx:"當時處境：異端否認基督的身分，約翰以「生命」與「真理」作最後的補足與收尾。"}
+};
+/* 推薦書報：李常受每卷對應生命讀經；倪柝聲分「該卷專著／查經記錄」與「相關閱讀」兩種標示 */
+var REC_NEE={
+1:{t:"《馬太福音查經記錄》（文集第一輯第15冊）",kind:"該卷查經記錄",why:"倪弟兄早年逐章查讀馬太的記錄，配讀國度真理最對題。",level:"深入讀"},
+2:{t:"《正常的基督徒生活》（文集第二輯第13冊）",kind:"相關閱讀",why:"雅各講信心的實行，此書講十字架與隨靈而行的生活，互相照亮——非雅各書專書。",level:"先讀"},
+3:{t:"《屬靈人》（文集第一輯第12–14冊）",kind:"相關閱讀",why:"加拉太講憑那靈行事，此書分清靈與魂，是進入其實際的鑰匙——非加拉太書專書。",level:"深入讀"},
+4:{t:"《倪柝聲文集》論主再來的篇章（第二、三輯）",kind:"相關閱讀",why:"帖前以主再來為盼望，文集中論等候與儆醒的篇章可對照——非帖前專書。",level:"深入讀"},
+5:{t:"《倪柝聲文集》論主再來的篇章（第二、三輯）",kind:"相關閱讀",why:"帖後改正對主日子的誤解，文集相關篇章幫助分辨豫言的次序——非帖後專書。",level:"深入讀"},
+6:{t:"《聚會的生活》（與《教會禱告的職事》同收文集第二輯第2冊）",kind:"相關閱讀",why:"哥前論主的桌子與聚會，此書講聚會實行最貼近——非哥前專書。",level:"先讀"},
+7:{t:"《工作的再思》（文集第二輯第10冊）",kind:"相關閱讀",why:"哥後講新約的職事與執事，此書論工作與工人的原則可對照——非哥後專書。",level:"深入讀"},
+8:{t:"《正常的基督徒生活》（文集第二輯第13冊）",kind:"該卷相關專著",why:"全書以羅馬書五至八章、十二章為骨幹，是配讀羅馬書最經典的一本。",level:"先讀"},
+9:{t:"《馬太福音查經記錄》（文集第一輯第15冊）",kind:"相關閱讀",why:"同為福音書查讀記錄，可借其查經眼光讀路加的人救主——非路加福音專書。",level:"深入讀"},
+10:{t:"《榮耀的教會》（文集第二輯第14冊）＋《坐、行、站》（文集第二輯第19冊）",kind:"該卷相關專著",why:"前者從以弗所書看召會是身體與新婦，後者以坐、行、站帶讀全卷。",level:"先讀"},
+11:{t:"《正常的基督徒生活》（文集第二輯第13冊）",kind:"相關閱讀",why:"腓立比講經歷基督，此書講如何讓基督的生命在日常中活出——非腓立比書專書。",level:"先讀"},
+12:{t:"《榮耀的教會》（文集第二輯第14冊）",kind:"相關閱讀",why:"歌羅西講基督作召會的頭，此書從身體與新婦一面補足——非歌羅西書專書。",level:"深入讀"},
+13:{t:"《榮耀的教會》（文集第二輯第14冊）",kind:"相關閱讀",why:"腓利門講新人裏的平等，此書論新人與身體的實際可對照——非腓利門書專書。",level:"深入讀"},
+14:{t:"《聚會的生活》（文集第二輯第2冊）",kind:"相關閱讀",why:"彼前講神家的生活，此書論召會生活的實行面可互相參照——非彼前專書。",level:"深入讀"},
+15:{t:"《工作的再思》（文集第二輯第10冊）＋《聚會的生活》（文集第二輯第2冊）",kind:"相關閱讀",why:"提前講照顧神的家，前者論工作原則、後者論聚會實行——非提前專書。",level:"先讀"},
+16:{t:"《工作的再思》（文集第二輯第10冊）",kind:"相關閱讀",why:"提多講設立長老與秩序，此書論工作原則正對題——非提多書專書。",level:"深入讀"},
+17:{t:"《工作的再思》（文集第二輯第10冊）",kind:"相關閱讀",why:"提後講敗落中守住職事，此書論工人的存心與原則可對照——非提後專書。",level:"深入讀"},
+18:{t:"《倪柝聲文集》論信心的篇章",kind:"相關閱讀",why:"希伯來以信心章為高峰，文集中論信與奔跑賽程的篇章可對照——非希伯來書專書。",level:"深入讀"},
+19:{t:"《工作的再思》（文集第二輯第10冊）",kind:"相關閱讀",why:"行傳記召會如何開展，此書論使徒工作的原則，是最佳對照——非行傳專書。",level:"先讀"},
+20:{t:"《馬太福音查經記錄》（文集第一輯第15冊）",kind:"相關閱讀",why:"同為福音書，可借其查讀福音書的方法讀馬可的奴僕救主——非馬可福音專書。",level:"深入讀"},
+21:{t:"《倪柝聲文集》論主再來與豫言的篇章",kind:"相關閱讀",why:"彼後論主的日子與新天新地，文集相關篇章可對照——非彼後專書。",level:"深入讀"},
+22:{t:"《倪柝聲文集》論信仰爭辯的篇章",kind:"相關閱讀",why:"猶大講為信仰爭辯，文集中論分辨與守真理的篇章可對照——非猶大書專書。",level:"深入讀"},
+23:{t:"《屬靈人》（文集第一輯第12–14冊）",kind:"相關閱讀",why:"約翰講生命與那靈，此書講照著靈生活，幫助進入生命的實際——非約翰福音專書。",level:"深入讀"},
+24:{t:"《啟示錄的研究》（文集第一輯第16冊）",kind:"該卷研究記錄",why:"倪弟兄對啟示錄的研究記錄，是配讀啟示錄的入門對照。",level:"先讀"},
+25:{t:"《屬靈人》（文集第一輯第12–14冊）",kind:"相關閱讀",why:"約壹講在光中行與生命交通，此書講靈的感覺與行事可對照——非約壹專書。",level:"深入讀"},
+26:{t:"《倪柝聲文集》論分辨異端的篇章",kind:"相關閱讀",why:"約貳講禁止有分於異端，文集相關篇章論真理的界線——非約貳專書。",level:"深入讀"},
+27:{t:"《聚會的生活》（文集第二輯第2冊）",kind:"相關閱讀",why:"約參講接待與供應同工，此書論召會生活的交通面可對照——非約參專書。",level:"深入讀"}
+};
+function leeRec(b){
+  var name=b.name+"生命讀經";
+  if(b.id===25||b.id===26||b.id===27) name="約翰壹書生命讀經（約翰二、三書收於約翰書信生命讀經）";
+  if(b.id===4||b.id===5) name="帖撒羅尼迦前後書生命讀經";
+  if(b.id===21) name="彼得後書生命讀經（彼得書信生命讀經）";
+  if(b.id===22) name="猶大書生命讀經（收於彼得書信／小卷書信生命讀經）";
+  return {t:"李常受《"+name+"》",why:"逐章解開本卷的生命供應；先讀前幾篇掌握主題與背景，深入讀再逐章跟讀全冊。",level:"先讀 → 深入讀"};
+}
+function readingHtml(b){
+  var lee=leeRec(b), nee=REC_NEE[b.id];
+  var h='<h4>推薦書報</h4><div class="reading">'
+    +'<p><strong>李常受 · '+lee.level+'：</strong>'+lee.t+'——'+lee.why+'</p>';
+  if(nee) h+='<p><strong>倪柝聲 · '+nee.kind+' · '+nee.level+'：</strong>'+nee.t+'——'+nee.why+'</p>';
+  h+='<p style="color:var(--muted)">書名與冊次依台灣福音書房／水流職事站書目核對；標「相關閱讀」者為主題相關書報，不是該卷專書。完整書目見頁尾「參考書報」區。</p></div>';
+  return h;
+}
+var LSKEY="nt27-user-v2";
+var user={done:{},fav:{},notes:{},srs:{},learnStart:""};
+try{var raw=localStorage.getItem(LSKEY); if(raw){var parsed=JSON.parse(raw); if(parsed) user=Object.assign(user,parsed);}}catch(e){}
+if(!user.learnStart){user.learnStart=new Date().toISOString().slice(0,10); saveUser();}
+function saveUser(){try{localStorage.setItem(LSKEY,JSON.stringify(user));}catch(e){}}
+function srsOf(id){if(!user.srs[id]) user.srs[id]={level:0,due:0,seen:0}; return user.srs[id];}
+var state={q:"",period:"all",cat:"全部",status:"all",sort:"chrono",open:{}};
+var listEl=document.getElementById("list");
+var emptyEl=document.getElementById("empty");
+var metaEl=document.getElementById("resultMeta");
+
+function periodOf(id){for(var i=0;i<PERIODS.length;i++)if(PERIODS[i].id===id)return PERIODS[i];return null;}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function hl(s){
+  if(!state.q) return esc(s);
+  var e=esc(s), q=esc(state.q);
+  try{return e.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),function(m){return "<mark>"+m+"</mark>";});}catch(err){return e;}
+}
+
+function renderPeriods(){
+  var html='<button type="button" class="period-card'+(state.period==="all"?" active":"")+'" data-period="all"><span class="py">主後 37–95 年</span><h3>全部時期</h3><p>新約 27 卷完整年代軸</p><span class="cnt">27 卷</span></button>';
+  PERIODS.forEach(function(p){
+    html+='<button type="button" class="period-card'+(state.period===p.id?" active":"")+'" data-period="'+p.id+'"><span class="py">'+p.years+'</span><h3>'+p.full+'</h3><p>'+p.desc+'</p><span class="cnt">'+p.books+'</span></button>';
+  });
+  document.getElementById("periods").innerHTML=html;
+  var btns=document.querySelectorAll("[data-period]");
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){state.period=this.getAttribute("data-period");render();});}
+}
+var STATUS_OPTS=[["all","全部狀態"],["fav","★ 只看收藏"],["unread","只看未讀"],["read","只看已讀"],["note","有筆記"]];
+function renderStatus(){
+  var html='<span class="chips-label">閱讀狀態（進度存在此瀏覽器）</span>';
+  STATUS_OPTS.forEach(function(o){html+='<button type="button" class="chip'+(state.status===o[0]?" active":"")+'" data-status="'+o[0]+'">'+o[1]+'</button>';});
+  document.getElementById("statusChips").innerHTML=html;
+  var btns=document.querySelectorAll("[data-status]");
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){state.status=this.getAttribute("data-status");render();});}
+  var doneN=BOOKS.filter(function(b){return user.done[b.id];}).length;
+  var favN=BOOKS.filter(function(b){return user.fav[b.id];}).length;
+  var pct=Math.round(doneN/27*100);
+  document.getElementById("progressText").innerHTML="<b>已讀 "+doneN+" / 27 卷</b> · 完成 "+pct+"%";
+  document.getElementById("favText").textContent="收藏 "+favN+" 卷 · 筆記 "+BOOKS.filter(function(b){return (user.notes[b.id]||"").trim();}).length+" 卷";
+  document.getElementById("progressFill").style.width=pct+"%";
+}
+function bgOf(b){return BG[b.id]||{place:"不確定",to:"—",bg:"—",kw:"",hook:""};}
+function neighbors(b){
+  var sorted=BOOKS.slice().sort(function(a,c){return a.ys-c.ys||a.id-c.id;});
+  var i=sorted.findIndex(function(x){return x.id===b.id;});
+  return {prev:sorted[i-1]||null,next:sorted[i+1]||null};
+}
+function renderCats(){
+  var html='<span class="chips-label">類別</span>';
+  CATS.forEach(function(c){html+='<button type="button" class="chip teal'+(state.cat===c?" active":"")+'" data-cat="'+c+'">'+c+'</button>';});
+  document.getElementById("catChips").innerHTML=html;
+  var btns=document.querySelectorAll("[data-cat]");
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){state.cat=this.getAttribute("data-cat");render();});}
+}
+
+function filtered(){
+  var arr=BOOKS.filter(function(b){
+    if(state.period!=="all"&&b.period!==state.period)return false;
+    if(state.cat!=="全部"&&b.cat!==state.cat)return false;
+    if(state.status==="fav"&&!user.fav[b.id])return false;
+    if(state.status==="unread"&&user.done[b.id])return false;
+    if(state.status==="read"&&!user.done[b.id])return false;
+    if(state.status==="note"&&!(user.notes[b.id]||"").trim())return false;
+    if(state.q){
+      var bgx=bgOf(b); var hay=b.name+" "+b.theme+" "+b.content+" "+b.author+" "+b.cat+" "+b.outline.join(" ")+" "+bgx.kw+" "+bgx.bg+" "+bgx.to;
+      if(hay.indexOf(state.q)===-1)return false;
+    }
+    return true;
+  });
+  arr.sort(function(a,b){return state.sort==="chrono"?(a.ys-b.ys||a.id-b.id):(a.canon-b.canon);});
+  return arr;
+}
+
+function render(){
+  renderPeriods();renderCats();renderStatus(); if(typeof renderLearn==='function') renderLearn();
+  document.getElementById("sortChrono").classList.toggle("active",state.sort==="chrono");
+  document.getElementById("sortCanon").classList.toggle("active",state.sort==="canon");
+  var arr=filtered();
+  metaEl.innerHTML="顯示 <b>"+arr.length+"</b> 卷 · "+(state.sort==="chrono"?"依寫作年代排列（恢復本書介）":"依聖經原有順序排列");
+  emptyEl.classList.toggle("show",arr.length===0);
+  var html="";
+  arr.forEach(function(b){
+    var p=periodOf(b.period); var bgx=bgOf(b); var nb=neighbors(b);
+    var open=state.open[b.id]?" open":"";
+    var seq=state.sort==="chrono"?b.id:b.canon;
+    html+='<article class="book"><div class="rail"><div class="seq">'+seq+'</div><div class="yr">'+esc(b.year.replace("約主後 ","").replace("主後 ",""))+'</div></div>'
+      +'<div class="card'+open+'" id="card-'+b.id+'">'
+      +'<button type="button" class="card-head" data-toggle="'+b.id+'" aria-expanded="'+(state.open[b.id]?"true":"false")+'">'
+      +'<span class="card-head-top"><span class="title-block"><span class="book-name">'+hl(b.name)+'</span>'
+      +'<span class="book-sub" style="display:block">作者：'+hl(b.author)+' · 共 '+b.ch+' 章 · 聖經原有順序第 '+b.canon+' 卷 · 年代順序第 '+b.id+' 卷</span></span>'
+      +'<span class="chevron">⌄</span></span>'
+      +'<span class="badges">'+(user.done[b.id]?'<span class="badge done-badge">✓ 已讀</span>':"")+(user.fav[b.id]?'<span class="badge fav-badge">★ 收藏</span>':"")+'<span class="badge year">'+esc(b.year)+'</span><span class="badge cat">'+b.cat+'</span><span class="badge">'+p.name+' · '+p.years+'</span></span>'
+      +'<span class="theme" style="display:block">'+hl(b.theme)+'</span>'
+      +'</button>'
+      +'<div class="detail">'
+      +'<div class="kw-box"><div class="kw">記憶關鍵詞：'+esc(bgx.kw)+'</div><div class="hook">'+esc(bgx.hook)+'</div></div>'
+      +'<h4>主要內容</h4><p>'+hl(b.content)+'</p>'
+      +'<h4>背景卡（依恢復本書介；不確定處已標示）</h4><div class="bg-grid">'
+      +'<div class="bg-item"><span>作者</span>'+esc(b.author)+'</div>'
+      +'<div class="bg-item"><span>著時（恢復本）</span>'+esc(b.year)+'</div>'
+      +'<div class="bg-item"><span>著地</span>'+esc(bgx.place)+'</div>'
+      +'<div class="bg-item"><span>受者</span>'+esc(bgx.to)+'</div>'
+      +'<div class="bg-item" style="grid-column:1/-1"><span>寫作背景／緣由</span>'+esc(bgx.bg)+'</div></div>'
+      +'<h4>內容綱要</h4><div class="outline">'+b.outline.map(function(o){return "<span>"+hl(o)+"</span>";}).join("")+'</div>'
+      +'<div class="facts"><div class="fact"><span>寫作年代（恢復本）</span><b>'+esc(b.year)+'</b></div><div class="fact"><span>作者</span><b>'+esc(b.author)+'</b></div><div class="fact"><span>章數</span><b>'+b.ch+' 章</b></div><div class="fact"><span>時期</span><b>'+p.full+'</b></div></div>'
+      + readingHtml(b)
+      +'<div class="neighbor"><span>'+(nb.prev?("← 前一卷（年代）："+nb.prev.name+"（"+nb.prev.year+"）"):"← 年代順序的第一卷")+'</span><span>'+(nb.next?("下一卷（年代）："+nb.next.name+"（"+nb.next.year+"） →"):"年代順序的最後一卷 →")+'</span></div>'
+      +'<div class="book-actions"><label class="'+(user.done[b.id]?"done-on":"")+'"><input type="checkbox" data-done="'+b.id+'" '+(user.done[b.id]?"checked":"")+'> 已讀完這卷</label>'
+      +'<button type="button" class="fav-btn '+(user.fav[b.id]?"fav-on":"")+'" data-fav="'+b.id+'">'+(user.fav[b.id]?"★ 已收藏":"☆ 收藏")+'</button></div>'
+      +'<div class="note-area"><label for="note-'+b.id+'">我的筆記（存在此瀏覽器）</label><textarea id="note-'+b.id+'" data-note="'+b.id+'" placeholder="寫下一句最有感覺的話、或這卷的主題…">'+esc(user.notes[b.id]||"")+'</textarea><div class="note-hint">打字即自動保存，重新整理不會消失。</div></div>'
+      +'</div></div></article>';
+  });
+  listEl.innerHTML=html;
+  var toggles=document.querySelectorAll("[data-toggle]");
+  for(var i=0;i<toggles.length;i++){toggles[i].addEventListener("click",function(){
+    var id=this.getAttribute("data-toggle");
+    state.open[id]=!state.open[id];
+    var card=document.getElementById("card-"+id);
+    card.classList.toggle("open",!!state.open[id]);
+    this.setAttribute("aria-expanded",state.open[id]?"true":"false");
+  });}
+  var ds=document.querySelectorAll("[data-done]"); for(var d=0;d<ds.length;d++){ds[d].addEventListener("change",function(){var id=this.getAttribute("data-done"); user.done[id]=this.checked; if(this.checked){var sr=srsOf(id); if(!sr.seen){sr.seen=1; sr.level=Math.max(sr.level,1); sr.due=Date.now()+3*86400000;}} saveUser(); state.open[id]=true; render();});}
+  var fs=document.querySelectorAll("[data-fav]"); for(var f=0;f<fs.length;f++){fs[f].addEventListener("click",function(){var id=this.getAttribute("data-fav"); user.fav[id]=!user.fav[id]; saveUser(); state.open[id]=true; render();});}
+  var ns=document.querySelectorAll("[data-note]"); for(var n=0;n<ns.length;n++){ns[n].addEventListener("input",function(){var id=this.getAttribute("data-note"); user.notes[id]=this.value; saveUser(); renderStatus();}); ns[n].addEventListener("click",function(ev){ev.stopPropagation();});}
+}
+
+document.getElementById("search").addEventListener("input",function(){state.q=this.value.trim();render();});
+document.getElementById("sortChrono").addEventListener("click",function(){state.sort="chrono";render();});
+document.getElementById("sortCanon").addEventListener("click",function(){state.sort="canon";render();});
+document.getElementById("expandAll").addEventListener("click",function(){BOOKS.forEach(function(b){state.open[b.id]=true;});render();});
+document.getElementById("collapseAll").addEventListener("click",function(){state.open={};render();});
+document.getElementById("clearBtn").addEventListener("click",function(){state.q="";state.period="all";state.cat="全部";state.status="all";document.getElementById("search").value="";render();});
+
+render();
+</script>
+
+<script>
+/* ===== Compare ===== */
+function bookById(id){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].id==id)return BOOKS[i];return BOOKS[0];}
+function cmpCard(b){
+var bgx=bgOf(b), pp=periodOf(b.period);
+return '<div class="compare-card"><h3>'+esc(b.name)+'</h3>'
++'<div class="row"><b>年代（恢復本）</b>'+esc(b.year)+' · 年代順序第 '+b.id+' 卷</div>'
++'<div class="row"><b>時期</b>'+esc(pp.full)+'</div>'
++'<div class="row"><b>恢復本主題</b>'+esc(b.theme)+'</div>'
++'<div class="row"><b>記憶關鍵詞</b>'+esc(bgx.kw)+'<br>'+esc(bgx.hook)+'</div>'
++'<div class="row"><b>主要內容</b>'+esc(b.content)+'</div>'
++'<div class="row"><b>作者 ／ 章數</b>'+esc(b.author)+' ／ '+b.ch+' 章</div>'
++'<div class="row"><b>著地 ／ 受者</b>'+esc(bgx.place)+' ／ '+esc(bgx.to)+'</div>'
++'<div class="row"><b>寫作背景</b>'+esc(bgx.bg)+'</div></div>';
+}
+function renderCompare(){
+var a=document.getElementById("cmpA"), b=document.getElementById("cmpB");
+if(!a||!b) return;
+if(!a.options.length){
+var sorted=BOOKS.slice().sort(function(x,y){return x.ys-y.ys||x.id-y.id;});
+sorted.forEach(function(bk){a.add(new Option(bk.name+"（"+bk.year+"）",bk.id)); b.add(new Option(bk.name+"（"+bk.year+"）",bk.id));});
+a.value="8"; b.value="10";
+}
+document.getElementById("compareGrid").innerHTML=cmpCard(bookById(+a.value))+cmpCard(bookById(+b.value));
+}
+document.getElementById("cmpA").addEventListener("change",renderCompare);
+document.getElementById("cmpB").addEventListener("change",renderCompare);
+renderCompare();
+
+/* ===== Export / Clear ===== */
+document.getElementById("exportData").addEventListener("click",function(){
+var lines=["恢復本新約統整 — 我的進度與筆記","","已讀："+BOOKS.filter(function(b){return user.done[b.id];}).map(function(b){return b.name;}).join("、")];
+BOOKS.forEach(function(b){var n=(user.notes[b.id]||"").trim(); if(n) lines.push("",""+n); if(user.fav[b.id]) lines.push("★ 收藏："+b.name);});
+var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
+var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="新約進度與筆記.txt"; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+document.getElementById("clearProgress").addEventListener("click",function(){
+if(this.getAttribute("data-arm")){user={done:{},fav:{},notes:{},srs:{},learnStart:new Date().toISOString().slice(0,10)}; saveUser(); this.removeAttribute("data-arm"); this.textContent="清除全部進度"; render();}
+else{this.setAttribute("data-arm","1"); this.textContent="再按一次確認清除（進度、收藏、筆記、複習紀錄）"; setTimeout(function(){var el=document.getElementById("clearProgress"); el.removeAttribute("data-arm"); el.textContent="清除全部進度";},4000);}
+});
+
+/* ===== Quiz ===== */
+var quiz={list:[],i:0,score:0,streak:0,answered:false};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function makeQuiz(){
+var pool=shuffle(BOOKS.slice()); quiz.list=[];
+for(var k=0;k<10;k++){
+var b=pool[k], type=k%3, opts, ans, q, typeLabel;
+var others=shuffle(BOOKS.filter(function(x){return x.id!==b.id;})).slice(0,3);
+if(type===0){typeLabel="看主題猜書卷"; q="主題：「"+b.theme+"」——這是哪一卷？"; ans=b.name; opts=others.map(function(x){return x.name;});}
+else if(type===1){typeLabel="看書卷猜年代"; q="《"+b.name+"》依恢復本書介，寫於何時？"; ans=b.year; opts=others.map(function(x){return x.year;});}
+else{typeLabel="看書卷猜主題"; q="《"+b.name+"》的恢復本主題是？"; ans=b.theme; opts=others.map(function(x){return x.theme;});}
+opts=shuffle(opts.concat([ans])); opts=Array.from(new Set(opts));
+quiz.list.push({b:b,typeLabel:typeLabel,q:q,ans:ans,opts:opts});
+}
+quiz.i=0; quiz.score=0; quiz.streak=0;
+}
+function showQuiz(){
+var fb=document.getElementById("quizFeedback"); fb.className="quiz-feedback"; fb.textContent="";
+document.getElementById("quizNext").style.display="none";
+if(quiz.i>=quiz.list.length){
+document.getElementById("quizBody").innerHTML='<p class="quiz-q">測驗完成！你答對了 <b>'+quiz.score+' / 10</b> 題。</p><p style="font-size:15px;line-height:1.7">'+(quiz.score>=8?"很穩！再用閃卡模式把還不熟的幾卷補上就好。":quiz.score>=5?"不錯，建議回到上方閃卡，把答錯的書卷標成「還不熟」，它們會優先再出現。":"沒關係，這正是學習模式的用途：先用每日一卷慢慢讀，再回來測一次。")+'</p>';
+document.getElementById("quizProgress").textContent="完成 10 / 10 題";
+document.getElementById("quizRestart").style.display=""; document.getElementById("quizStart").style.display="none";
+return;
+}
+var item=quiz.list[quiz.i]; quiz.answered=false;
+document.getElementById("quizProgress").textContent="第 "+(quiz.i+1)+" / 10 題";
+document.getElementById("quizScore").textContent="得分 "+quiz.score;
+document.getElementById("quizStreak").textContent="連對 "+quiz.streak;
+var h='<p class="quiz-type">'+item.typeLabel+'</p><p class="quiz-q">'+esc(item.q)+'</p><div class="quiz-opts">';
+item.opts.forEach(function(o){h+='<button type="button" class="quiz-opt" data-opt="'+esc(o)+'">'+esc(o)+'</button>';});
+h+='</div>';
+document.getElementById("quizBody").innerHTML=h;
+var btns=document.querySelectorAll(".quiz-opt");
+for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){
+if(quiz.answered) return; quiz.answered=true;
+var pick=this.getAttribute("data-opt"), ok=pick===item.ans;
+var all=document.querySelectorAll(".quiz-opt");
+for(var j=0;j<all.length;j++){all[j].disabled=true; if(all[j].getAttribute("data-opt")===item.ans) all[j].classList.add("correct"); else if(all[j]===this&&!ok) all[j].classList.add("wrong");}
+if(ok){quiz.score++; quiz.streak++;} else quiz.streak=0;
+var bgx=bgOf(item.b);
+fb.className="quiz-feedback show "+(ok?"ok":"no");
+fb.innerHTML=(ok?"✓ 答對了！":"✗ 正確答案：<b>"+esc(item.ans)+"</b>")+"<br>《"+esc(item.b.name)+"》"+esc(item.b.year)+" · 記憶關鍵詞："+esc(bgx.kw)+"——"+esc(bgx.hook);
+document.getElementById("quizScore").textContent="得分 "+quiz.score;
+document.getElementById("quizStreak").textContent="連對 "+quiz.streak;
+document.getElementById("quizNext").style.display=""; document.getElementById("quizNext").textContent=quiz.i===9?"看結果 →":"下一題 →";
+});}
+}
+document.getElementById("quizStart").addEventListener("click",function(){makeQuiz(); this.style.display="none"; document.getElementById("quizRestart").style.display=""; showQuiz();});
+document.getElementById("quizRestart").addEventListener("click",function(){makeQuiz(); showQuiz();});
+document.getElementById("quizNext").addEventListener("click",function(){quiz.i++; showQuiz();});
+
+/* ===== Learn: daily + SRS flashcards + story ===== */
+var INTERVALS=[1,3,7,14,30];
+function chronoBooks(){return BOOKS.slice().sort(function(a,b){return a.ys-b.ys||a.id-b.id;});}
+function todayIndex(){
+var start=new Date(user.learnStart+"T00:00:00"); var now=new Date(); now.setHours(0,0,0,0);
+var diff=Math.floor((now-start)/86400000); if(diff<0)diff=0; return diff%27;
+}
+function dailyBook(){
+var sorted=chronoBooks();
+var firstUnread=sorted.find(function(b){return!user.done[b.id];});
+return firstUnread||sorted[todayIndex()];
+}
+function dueBooks(){
+var now=Date.now();
+return chronoBooks().filter(function(b){var s=srsOf(b.id); return s.seen&&s.due<=now;})
+.sort(function(a,b){return srsOf(a.id).due-srsOf(b.id).due;});
+}
+var flash={queue:[],idx:0,flipped:false,current:null};
+function buildFlashQueue(startId){
+var now=Date.now(), sorted=chronoBooks();
+var due=dueBooks();
+var fresh=sorted.filter(function(b){return!srsOf(b.id).seen;});
+var q=due.concat(fresh);
+if(startId){var target=bookById(startId); q=[target].concat(q.filter(function(b){return b.id!==startId;}));}
+flash.queue=q; flash.idx=0;
+}
+function renderLearn(){
+var dailyEl=document.getElementById("dailyBox"), dueEl=document.getElementById("dueBox"), storyEl=document.getElementById("storyBox");
+if(!dailyEl) return;
+var d=dailyBook(), bgx=bgOf(d), nb=neighbors(d);
+dailyEl.innerHTML='<div class="big-book">'+esc(d.name)+'</div><p style="margin:0;font-size:15px;color:var(--muted)">'+esc(d.year)+' · '+esc(d.author)+' · 年代順序第 '+d.id+' 卷 / 27</p>'
++'<div class="kw-box"><div class="kw">'+esc(bgx.kw)+'</div><div class="hook">'+esc(bgx.hook)+'</div></div>'
++'<p style="font-size:15px;line-height:1.7;margin:0"><strong>主題：</strong>'+esc(d.theme)+'</p>'
++'<div class="neighbor"><span>'+(nb.prev?"← 前一卷："+esc(nb.prev.name):"← 第一卷")+'</span><span>'+(nb.next?"下一卷："+esc(nb.next.name)+" →":"最後一卷 →")+'</span></div>';
+var due=dueBooks();
+var seenN=BOOKS.filter(function(b){return srsOf(b.id).seen;}).length;
+var mastered=BOOKS.filter(function(b){return srsOf(b.id).level>=3;}).length;
+if(due.length){dueEl.innerHTML='<p style="margin:0;font-size:15px">今天有 <b>'+due.length+' 卷</b>到期要複習（已學 '+seenN+' 卷 · 熟練 '+mastered+' 卷）：</p><div class="due-chips">'+due.map(function(b){return "<span>"+esc(b.name)+"</span>";}).join("")+'</div>';}
+else dueEl.innerHTML='<p style="margin:0;font-size:15px">今天沒有到期的複習（已學 '+seenN+' 卷 · 熟練 '+mastered+' 卷）。用右邊閃卡學新的一卷即可；標「還不熟」的，明天就會再出現。</p>';
+if(storyEl &&!storyEl.innerHTML){
+var sh="";
+PERIODS.forEach(function(pp){var st=STORIES[pp.id]; var booksIn=chronoBooks().filter(function(b){return b.period===pp.id;});
+sh+='<div class="story"><h3>'+esc(pp.full)+'（'+esc(pp.years)+'）</h3><p>'+esc(st.story)+'</p><p style="color:var(--muted)">'+esc(st.ctx)+'</p><div class="due-chips">'+booksIn.map(function(b){return "<span>"+b.id+". "+esc(b.name)+"</span>";}).join("")+'</div></div>';});
+storyEl.innerHTML=sh;
+}
+if(!flash.current) renderFlashIdle();
+}
+function renderFlashIdle(){
+var el=document.getElementById("flashBox"); if(!el) return;
+el.innerHTML='<div class="flash-front"><p style="font-size:16px;line-height:1.7">按下開始，先只看書名與年代，<br>在心裡說出它的主題與背景，再翻開對答案。</p></div><div class="quiz-actions" style="justify-content:center"><button type="button" class="btn primary" id="flashStart">開始閃卡</button></div>';
+document.getElementById("flashStart").addEventListener("click",function(){buildFlashQueue(); showFlash();});
+}
+function showFlash(){
+var el=document.getElementById("flashBox");
+if(flash.idx>=flash.queue.length){flash.current=null; el.innerHTML='<div class="flash-front"><div class="fname" style="font-size:26px">這一輪完成了</div><p style="font-size:15px">標「還不熟」的會很快再出現；「記住了」的會延後複習。</p></div><div class="quiz-actions" style="justify-content:center"><button type="button" class="btn primary" id="flashAgain">再來一輪</button></div>'; document.getElementById("flashAgain").addEventListener("click",function(){buildFlashQueue(); showFlash();}); renderLearnCountsOnly(); return;}
+var b=flash.queue[flash.idx]; flash.current=b; flash.flipped=false;
+var nb=neighbors(b), bgx=bgOf(b);
+el.innerHTML='<div class="flash-front"><div class="fname">'+esc(b.name)+'</div><div class="fyear">'+esc(b.year)+' · '+esc(b.author)+'</div>'
++'<p style="font-size:14px;color:var(--muted)">第 '+(flash.idx+1)+' / '+flash.queue.length+' 張 · 前一卷：'+(nb.prev?esc(nb.prev.name):"—")+' · 下一卷：'+(nb.next?esc(nb.next.name):"—")+'</p>'
++'<p style="font-size:16px">先回想：這卷的主題是什麼？為什麼寫？</p>'
++'<button type="button" class="btn gold" id="flashFlip">翻開看主題與背景</button></div>'
++'<div class="flash-back" id="flashBack">'
++'<div class="kw-box"><div class="kw">'+esc(bgx.kw)+'</div><div class="hook">'+esc(bgx.hook)+'</div></div>'
++'<p style="font-size:15.5px;line-height:1.75;margin:0 0 6px"><strong>主題：</strong>'+esc(b.theme)+'</p>'
++'<p style="font-size:15px;line-height:1.75;margin:0 0 6px"><strong>背景：</strong>'+esc(bgx.bg)+'（著地：'+esc(bgx.place)+'；受者：'+esc(bgx.to)+'）</p>'
++'<p style="font-size:15px;line-height:1.75;margin:0"><strong>主要內容：</strong>'+esc(b.content)+'</p>'
++'<div class="quiz-actions"><button type="button" class="btn primary" id="flashKnow">✓ 記住了</button><button type="button" class="btn" id="flashDont">還不熟</button></div></div>';
+document.getElementById("flashFlip").addEventListener("click",function(){document.getElementById("flashBack").classList.add("show"); this.style.display="none"; flash.flipped=true;});
+document.getElementById("flashKnow").addEventListener("click",function(){markFlash(true);});
+document.getElementById("flashDont").addEventListener("click",function(){markFlash(false);});
+}
+function renderLearnCountsOnly(){ /* progress text refresh via main render */ renderStatus();}
+function markFlash(known){
+var b=flash.current; if(!b) return;
+var s=srsOf(b.id); s.seen=1;
+if(known){s.level=Math.min(4,s.level+1); s.due=Date.now()+INTERVALS[s.level]*86400000; flash.idx++;}
+else{s.level=0; s.due=Date.now()+86400000; /* requeue soon in this session */ flash.queue.splice(Math.min(flash.idx+3,flash.queue.length),0,b); flash.idx++;}
+saveUser(); showFlash();
+}
+document.getElementById("dailyFlash").addEventListener("click",function(){buildFlashQueue(dailyBook().id); showFlash(); document.getElementById("flashPanel").scrollIntoView({behavior:"smooth",block:"center"});});
+document.getElementById("dailyDone").addEventListener("click",function(){var d=dailyBook(); user.done[d.id]=true; var s=srsOf(d.id); if(!s.seen){s.seen=1;s.level=1;s.due=Date.now()+3*86400000;} saveUser(); render();});
+renderLearn();
+</script>
+</body>
+</html>
