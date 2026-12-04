@@ -924,7 +924,7 @@ if(!chips||!box)return;
 chips.innerHTML=CROSS_THEMES.map(function(t,i){return '<button type="button" class="'+(i===crossIndex?'active':'')+'" data-cross="'+i+'">'+esc(t.name)+'</button>';}).join("");
 chips.querySelectorAll("[data-cross]").forEach(function(btn){btn.addEventListener("click",function(){crossIndex=+btn.getAttribute("data-cross");renderCross();});});
 var t=CROSS_THEMES[crossIndex];
-box.innerHTML='<h3 style="font-family:\'Noto Serif TC\',serif;margin:4px 0">'+esc(t.name)+'</h3><p style="line-height:1.7">'+esc(t.note)+'</p><div class="cross-grid">'+t.items.map(function(it){var b=bookById(it.id);return '<article class="cross-card"><h3>'+esc(b.name)+'</h3><div class="cross-ref">'+esc(it.ref)+'</div><p>'+esc(it.point)+'</p><button type="button" class="btn" data-open-book="'+b.id+'">打開這卷</button></article>';}).join("")+'</div>';
+box.innerHTML='<h3 style="font-family:\'Noto Serif TC\',serif;margin:4px 0">'+esc(t.name)+'</h3><p style="line-height:1.7">'+esc(t.note)+'</p><p style="line-height:1.7;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px"><b>思路串起來：</b>'+esc(CROSS_FLOWS[t.name]||'')+'</p><div class="cross-grid">'+t.items.map(function(it){var b=bookById(it.id);return '<article class="cross-card"><h3>'+esc(b.name)+'</h3><div class="cross-ref">'+esc(it.ref)+'</div><p>'+esc(it.point)+'</p><button type="button" class="btn" data-open-book="'+b.id+'">打開這卷</button></article>';}).join("")+'</div>';
 bindOpenButtons(box);
 }
 
