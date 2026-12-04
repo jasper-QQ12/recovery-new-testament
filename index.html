@@ -159,7 +159,7 @@ html[data-theme="dark"] mark{background:#7a5c14;color:#fff}
 .feature h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:30px 0 6px}
 .feature .intro{font-size:14.5px;color:var(--muted);margin:0 0 14px;line-height:1.7}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
-.journey-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.journey-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.journey-card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif}.journey-card p{font-size:14.5px;line-height:1.7}.letter-chips{display:flex;flex-wrap:wrap;gap:8px}.letter-chips button,.cross-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}.cross-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cross-chips button.active{background:var(--accent);color:#fff}.cross-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.cross-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.cross-card h3{margin:0 0 4px;font-family:"Noto Serif TC",serif}.cross-ref{color:var(--accent);font-weight:800}.cross-card p{font-size:14.5px;line-height:1.7}@media(max-width:760px){.journey-grid,.cross-grid{grid-template-columns:1fr}}
+.journey-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.journey-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.journey-card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif}.journey-card p{font-size:14.5px;line-height:1.7}.letter-chips{display:flex;flex-wrap:wrap;gap:8px}.letter-chips button,.cross-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}.cross-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cross-chips button.active{background:var(--accent);color:#fff}.cross-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.cross-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.cross-card h3{margin:0 0 4px;font-family:"Noto Serif TC",serif}.cross-ref{color:var(--accent);font-weight:800}.cross-card p{font-size:14.5px;line-height:1.7}.gospel-tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 8px;vertical-align:middle;color:var(--muted)}.anno-details{margin:8px 0}.anno-details summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0}.anno-details p{margin:4px 0 8px}@media(max-width:760px){.journey-grid,.cross-grid{grid-template-columns:1fr}}
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 @media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
 .compare-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
@@ -482,7 +482,7 @@ html:not([data-theme="dark"]) .hero p.lead{color:#57534e}
 
 <section class="feature tab-panel" id="gospelSection" hidden>
   <h2>福音書同一個事例，差別在哪裡？</h2>
-  <p class="intro">同一件事，四福音書的記載角度不同：馬太顯明君王救主，馬可顯明奴僕救主，路加顯明人救主，約翰顯明神救主來作生命。說明照恢復本書介、註解、串珠與書報發表整理。</p>
+  <p class="intro">共 20 個事例，照主生平先後排列。同一件事，四福音書的記載角度不同：馬太顯明君王救主，馬可顯明奴僕救主，路加顯明人救主，約翰顯明神救主來作生命。標示分平行、補充、相關、另一事例、未記；說明與重要註解摘要照恢復本書介、註解、串珠與書報發表，用自己的話整理，不是註解原文。</p>
   <div class="panel"><div class="cross-chips" id="gospelChips"></div><div id="gospelBox"></div></div>
 </section>
 
@@ -902,55 +902,106 @@ bindOpenButtons(document.getElementById("paulSection"));
 
 /* ===== Gospel parallel events ===== */
 var GOSPEL_EVENTS=[
+{name:"家譜、出生與成為肉體",note:"馬太與路加各記家譜與降生，路線與細節不同，照經文呈現，不自行調和；馬可未記，約翰從話成為肉體說起。",items:[
+{id:1,tag:"補充",ref:"太一1～25；二1～12",point:"家譜由亞伯拉罕、大衛到基督，從約瑟角度記主的由來，並有星象家來拜。",anno:"顯明主是君王救主，合法承繼大衛王位的應許，祂的名是以馬內利，神與我們同在。"},
+{id:20,tag:"未記",ref:"未記家譜與出生",point:"直接從福音的開展說起，沒有家譜或出生記載。",anno:"依書介框架，奴僕救主的重點不在出身世系，而在祂的服事。"},
+{id:9,tag:"補充",ref:"路一26～38；二1～20；三23～38",point:"詳記天使報信、伯利恆出生、馬槽與牧羊人；家譜在受浸後回溯至亞當、神。",anno:"顯明主是真正的人救主，祂的救恩臨到眾人。"},
+{id:23,tag:"相關",ref:"約一1～14、18",point:"未記馬槽或家譜，乃說話太初與神同在，後來成了肉體。",anno:"顯明主不只是出生的人，更是神救主，來作人的生命。"}]},
 {name:"主受浸",note:"對觀福音記受浸本身；約翰未直接記受浸動作與父說話，乃是約翰的見證。",items:[
-{id:1,ref:"太三13～17",point:"約翰推辭，主說當盡全般的義；主受膏就職，諸天開了。"},
-{id:20,ref:"可一9～11",point:"記載簡潔，諸天裂開，那靈彷彿鴿子降下；顯明奴僕救主受差遣。"},
-{id:9,ref:"路三21～22",point:"眾人受浸時主也受浸並禱告，天開了；顯明人救主與人認同。"},
-{id:23,ref:"約一29～34",point:"約翰見證主是神的羔羊，那靈停留在祂身上，祂要在聖靈裏施浸，是神的兒子。"}]},
-{name:"五餅二魚",note:"四福音書都有食飽五千；約翰把神蹟連到生命的糧。",items:[
-{id:1,ref:"太十四13～21",point:"主憐憫羣眾，醫治病人並食飽眾人；君王顧到國度子民的需要。"},
-{id:20,ref:"可六30～44",point:"門徒先報告所作所教，主叫他們歇息又教訓羣眾；奴僕救主服事並供應。"},
-{id:9,ref:"路九10～17",point:"主接待羣眾，講神國的事並醫治；人救主滿了恩典與赦免的供應。"},
-{id:23,ref:"約六1～14、35",point:"主試驗腓力，食飽後啟示自己是生命的糧；神救主作生命供應。"}]},
-{name:"登山變像",note:"共同點：彼得、雅各、約翰上山，摩西以利亞顯現，父說要聽愛子。約翰福音未記此事，改以榮光與生命啟示主。",items:[
-{id:1,ref:"太十七1～8",point:"主臉面發光如日頭，顯明君王的榮耀與國度的豫嘗。"},
-{id:20,ref:"可九2～8",point:"衣服放光白到極點，門徒懼怕；奴僕救主在受苦前顯出榮耀。"},
-{id:9,ref:"路九28～36",point:"主禱告時面貌改變，摩西以利亞談主去世的事；人救主在禱告中得榮。"},
-{id:23,ref:"約一14；十七5",point:"約翰未記登山變像，卻見證主的榮光，並記主求父榮耀祂。"}]},
-{name:"最後晚餐",note:"對觀福音記設立主的桌子；約翰著重洗腳與生命的交通。",items:[
-{id:1,ref:"太二六26～29",point:"餅是身體，杯是立約的血；君王救主為國度立約。"},
-{id:20,ref:"可十四22～25",point:"記載直接，主為多人流血；奴僕救主捨命服事。"},
-{id:9,ref:"路二二14～20",point:"主切切願意與門徒喫逾越節筵席；人救主顧到人的記念。"},
-{id:23,ref:"約十三1～17",point:"主洗門徒的腳，立下彼此洗腳的榜樣；神救主以生命洗滌並交通。"}]},
-{name:"復活與顯現",note:"共同點：空墓、婦女先得消息、主向門徒顯現。各卷著重不同託付。",items:[
-{id:1,ref:"太二八1～20",point:"主吩咐使萬民作門徒，浸入父子聖靈的名裏；君王頒布國度使命。"},
-{id:20,ref:"可十六1～8",point:"婦女戰兢驚奇，聽見主已復活；奴僕救主的福音繼續開展。"},
-{id:9,ref:"路二四13～49",point:"以馬忤斯路上主開聖經，門徒心裏火熱；人救主陪伴並開啟悟性。"},
-{id:23,ref:"約二十1～29；二一15～17",point:"主向馬利亞與門徒顯現，託付彼得餵養主的羊；神救主作生命與牧養。"}]},{name:"主受試驗",note:"對觀福音記曠野試驗；約翰未記此事。",items:[
-{id:1,ref:"太四1～11",point:"三次試驗與經上記著的話，顯明君王救主勝過撒但。"},
-{id:20,ref:"可一12～13",point:"僅兩節：那靈催主到曠野，與野獸在一起，天使服事祂。"},
-{id:9,ref:"路四1～13",point:"主滿有聖靈，試驗次序與馬太略異。"},
-{id:23,ref:"約十四30（相關，非平行）",point:"約翰未記曠野試驗，只說這世界的王在主裏面毫無所有。"}]},
+{id:1,tag:"平行",ref:"太三13～17",point:"約翰推辭，主說當盡全般的義；主受膏就職，諸天開了。",anno:"主受浸是盡全般的義，並被那靈膏抹，開始君王的職事。"},
+{id:20,tag:"平行",ref:"可一9～11",point:"記載簡潔，諸天裂開，那靈彷彿鴿子降下；顯明奴僕救主受差遣。",anno:"奴僕救主受浸後立刻開始服事，父的喜悅在祂身上。"},
+{id:9,tag:"平行",ref:"路三21～22",point:"眾人受浸時主也受浸並禱告，天開了；顯明人救主與人認同。",anno:"人救主在禱告中受浸，那靈以身體形狀降下，祂與罪人認同。"},
+{id:23,tag:"相關",ref:"約一29～34",point:"約翰見證主是神的羔羊，那靈停留在祂身上，祂要在聖靈裏施浸，是神的兒子。",anno:"神救主是除去世人之罪的羔羊，也是那在聖靈裏施浸的一位。"}]},
+{name:"主受試驗",note:"對觀福音記曠野試驗；約翰未記此事。",items:[
+{id:1,tag:"平行",ref:"太四1～11",point:"三次試驗與經上記著的話，顯明君王救主勝過撒但。",anno:"君王救主以神的話勝過試誘，站住兒子的地位，不試探神。"},
+{id:20,tag:"平行",ref:"可一12～13",point:"僅兩節：那靈催主到曠野，與野獸在一起，天使服事祂。",anno:"奴僕救主受試驗後仍忠信服事，天使來服事祂。"},
+{id:9,tag:"平行",ref:"路四1～13",point:"主滿有聖靈，試驗次序與馬太略異。",anno:"人救主滿有聖靈並靠聖靈的能力勝過試誘，回到加利利。"},
+{id:23,tag:"相關",ref:"約十四30",point:"約翰未記曠野試驗，只說這世界的王在主裏面毫無所有。",anno:"神救主裏面沒有撒但任何地位，祂是完全聖別無罪的一位。"}]},
+{name:"呼召首批門徒",note:"馬太、馬可是加利利海邊呼召；路加記捕魚神蹟，約翰是較早的相遇，標為相關，不斷定同一時刻。",items:[
+{id:1,tag:"平行",ref:"太四18～22",point:"彼得、安得烈、雅各、約翰兩對兄弟立刻撇下網、船和父親跟從主。",anno:"君王在宣揚諸天的國的脈絡中呼召人，使人進入國度的跟從。"},
+{id:20,tag:"平行",ref:"可一16～20",point:"記載簡潔，兩次強調門徒立刻撇下所有跟從主。",anno:"奴僕救主服事迫切，跟從祂需要立即回應。"},
+{id:9,tag:"相關",ref:"路五1～11",point:"先有船上教導與深水打魚，彼得因神蹟承認自己是罪人，之後撇下一切。",anno:"人救主先以恩典接觸罪人，再呼召他去得人。"},
+{id:23,tag:"相關",ref:"約一35～51",point:"安得烈等人因施浸者約翰的見證跟隨主，彼得被改名為磯法，另有腓力與拿但業。",anno:"主作生命吸引人來跟從，並開始建造祂的居所。"}]},
+{name:"癱子得赦罪醫治",note:"對觀福音記迦百農癱子；約翰五章是畢士大池另一事例。",items:[
+{id:1,tag:"平行",ref:"太九1～8",point:"記載最簡潔，結尾強調眾人歸榮耀與神，因祂將這樣的權柄賜給人。",anno:"君王救主有權柄赦罪，也能醫治人的身體。"},
+{id:20,tag:"平行",ref:"可二1～12",point:"詳記四人抬著癱子、拆開屋頂，把他縋到主面前。",anno:"奴僕救主看見人的信心，先處理罪的問題，再叫人起來行走。"},
+{id:9,tag:"平行",ref:"路五17～26",point:"特別提到法利賽人和律法教師從各處來聚集，主的能力也在場醫治人。",anno:"人救主的赦罪顯明祂不只醫治外在疾病，也拯救人的深處。"},
+{id:23,tag:"另一事例",ref:"約五1～18",point:"畢士大池邊病了三十八年的人，重點在安息日爭議，沒有迦百農癱子的赦罪宣告。",anno:"神救主作生命，使無助的人得著醫治與更新。"}]},
+{name:"登山寶訓與平原教訓",note:"馬太與路加為平行教訓，是否同一場合不斷定；馬可、約翰未記完整寶訓。",items:[
+{id:1,tag:"部分平行",ref:"太五1～七29",point:"篇幅最長，包含靈裏貧窮、諸天的國、成全律法、禱告、尋求父的國等教導。",anno:"這是諸天的國子民生活與性情的憲法，先尋求祂的國和祂的義。"},
+{id:20,tag:"未記",ref:"未記完整寶訓",point:"沒有完整的登山寶訓或平原教訓。",anno:"馬可較著重奴僕救主的行動與服事，不宜硬湊平行段落。"},
+{id:9,tag:"部分平行",ref:"路六17～49",point:"有四福與四禍，特別提到貧窮、飢餓、哭泣的人，也強調愛仇敵與憐憫。",anno:"人救主的教訓顯明神對卑微者的憐憫與價值的翻轉。"},
+{id:23,tag:"未記",ref:"未記寶訓",point:"沒有登山寶訓的平行記載。",anno:"約翰以生命的啟示為主軸，不宜把其他講論標成同一事例。"}]},
+{name:"撒種比喻",note:"對觀福音記撒種比喻；約翰十二章一粒麥子是相關主題，非撒種比喻。",items:[
+{id:1,tag:"平行",ref:"太十三1～23",point:"強調國度之道與諸天的國的奧祕，好土結實有一百倍、六十倍、三十倍。",anno:"諸天的國的開展取決於人心這塊土壤如何接受主的話。"},
+{id:20,tag:"平行",ref:"可四1～20",point:"強調聽道、撒但立刻奪去、世上的思慮與其他欲望，並以三十、六十、一百倍作結。",anno:"奴僕救主撒下神的話，人需要以敞開的心聽而接受。"},
+{id:9,tag:"平行",ref:"路八4～15",point:"明說種子是神的道，好土是誠實善良的心，忍耐著結實一百倍。",anno:"人救主的話能使人得救，並在忍耐中結出生命的果子。"},
+{id:23,tag:"相關",ref:"約十二24",point:"約翰未記撒種比喻，只有一粒麥子落在地裏死了、結出許多子粒的說法。",anno:"這從生命一面顯明主藉死與復活產生許多子粒。"}]},
 {name:"平靜風海",note:"對觀福音記平靜風海；約翰六章是主履海，屬另一事例。",items:[
-{id:1,ref:"太八23～27",point:"小信的人為何膽怯；君王有權柄管轄風海。"},
-{id:20,ref:"可四35～41",point:"細節最多，主在船尾睡覺，門徒問祂不顧麼。"},
-{id:9,ref:"路八22～25",point:"主問你們的信心在那裏。"},
-{id:23,ref:"約六16～21（另一事例）",point:"主在海面行走說是我，不要怕。"}]},
-{name:"耶利哥瞎子",note:"人數與進出耶利哥的差別照經文原樣呈現，不自行調和；約翰九章是生來瞎眼者，屬另一事例。",items:[
-{id:1,ref:"太二十29～34",point:"兩個瞎子呼求大衛子孫，主動慈心摸他們眼睛。"},
-{id:20,ref:"可十46～52",point:"巴底買丟下衣服跟隨主。"},
-{id:9,ref:"路十八35～43",point:"一個瞎子得看見並榮耀神。"},
-{id:23,ref:"約九1～41（另一事例）",point:"生來瞎眼者得看見，主是世上的光。"}]},
+{id:1,tag:"平行",ref:"太八23～27",point:"小信的人為何膽怯；君王有權柄管轄風海。",anno:"君王救主的權柄連風和海也聽從祂，門徒需要信心。"},
+{id:20,tag:"平行",ref:"可四35～41",point:"細節最多，主在船尾睡覺，門徒問祂不顧麼。",anno:"奴僕救主在風浪中仍安息，祂的話使風海平靜。"},
+{id:9,tag:"平行",ref:"路八22～25",point:"主問你們的信心在那裏。",anno:"人救主在危難中問人的信心，顯明祂顧到跟從的人。"},
+{id:23,tag:"另一事例",ref:"約六16～21",point:"主在海面行走說是我，不要怕。",anno:"神救主在黑夜風浪中向門徒顯現，祂自己就是人的平安。"}]},
 {name:"睚魯女兒復活",note:"對觀福音記同一事例；約翰十一章拉撒路復活非同一事例。",items:[
-{id:1,ref:"太九18～26",point:"記載壓縮，父親先說女兒剛死。"},
-{id:20,ref:"可五21～43",point:"主拉著她的手說大利大，古米。"},
-{id:9,ref:"路八40～56",point:"她的靈回來，立刻起來。"},
-{id:23,ref:"約十一1～44（另一事例）",point:"拉撒路復活，主是復活和生命。"}]},
+{id:1,tag:"平行",ref:"太九18～26",point:"記載壓縮，父親先說女兒剛死。",anno:"君王救主的權柄勝過死亡，祂的話使人活過來。"},
+{id:20,tag:"平行",ref:"可五21～43",point:"主拉著她的手說大利大，古米。",anno:"奴僕救主親自拉著女孩的手，叫她起來，並吩咐給她喫。"},
+{id:9,tag:"平行",ref:"路八40～56",point:"她的靈回來，立刻起來。",anno:"人救主叫女孩的靈回來，顯明祂對人的憐憫與生命供應。"},
+{id:23,tag:"另一事例",ref:"約十一1～44",point:"拉撒路復活，主是復活和生命。",anno:"神救主自己就是復活和生命，信入祂的人永遠不死。"}]},
+{name:"五餅二魚",note:"四福音書都有食飽五千；約翰把神蹟連到生命的糧。",items:[
+{id:1,tag:"平行",ref:"太十四14～21",point:"主憐憫羣眾，醫治病人並食飽眾人；君王顧到國度子民的需要。",anno:"君王救主憐憫羣眾，用有限的餅魚食飽眾人還有餘。"},
+{id:20,tag:"平行",ref:"可六30～44",point:"門徒先報告所作所教，主叫他們歇息又教訓羣眾；奴僕救主服事並供應。",anno:"奴僕救主先教訓、後供應，祂的服事顧到人全人的需要。"},
+{id:9,tag:"平行",ref:"路九10～17",point:"主接待羣眾，講神國的事並醫治；人救主滿了恩典的供應。",anno:"人救主接待眾人，講神國的事，醫治並食飽他們。"},
+{id:23,tag:"平行",ref:"約六1～14、35",point:"主試驗腓力，食飽後啟示自己是生命的糧；神救主作生命供應。",anno:"神救主不只是給人餅，祂自己就是生命的糧，叫人得生命。"}]},
+{name:"彼得認基督",note:"對觀福音記該撒利亞腓立比認信；約翰六章是較早的相關認信。",items:[
+{id:1,tag:"平行",ref:"太十六13～20",point:"彼得認主是基督、活神的兒子，主接著說到召會的建造與諸天的國的鑰匙。",anno:"對基督的啟示是召會建造的根基，也與諸天的國有關。"},
+{id:20,tag:"平行",ref:"可八27～30",point:"彼得只說你是基督，主隨即囑咐門徒不要告訴人。",anno:"奴僕救主的身分被認出後，緊接著就是祂受苦的道路。"},
+{id:9,tag:"平行",ref:"路九18～21",point:"事情發生在主禱告時，彼得認祂是神的基督。",anno:"人救主在禱告中帶領門徒認識祂的身分與使命。"},
+{id:23,tag:"相關",ref:"約六66～71",point:"背景是許多門徒退去，彼得說主有永遠生命的話，並認祂是神的聖者。",anno:"神救主作生命，祂的話使跟從者留在祂裏面。"}]},
+{name:"登山變像",note:"彼得、雅各、約翰上山，摩西以利亞顯現；路加記父說這是我所揀選的兒子。約翰未記此事。",items:[
+{id:1,tag:"平行",ref:"太十七1～8",point:"主臉面發光如日頭，顯明君王的榮耀與國度的豫嘗。",anno:"君王救主在山上顯出國度的榮耀，是將來國度實現的豫嘗。"},
+{id:20,tag:"平行",ref:"可九2～8",point:"衣服放光白到極點，門徒懼怕；奴僕救主在受苦前顯出榮耀。",anno:"奴僕救主受苦之前顯榮，父吩咐門徒要聽祂。"},
+{id:9,tag:"平行",ref:"路九28～36",point:"主正禱告時面貌不同了，摩西以利亞談主去世的事；人救主在禱告中得榮。",anno:"人救主在禱告中改變形像，祂的去世是祂要成就的事。"},
+{id:23,tag:"相關",ref:"約一14；十七5",point:"約翰未記登山變像，卻見證主的榮光，並記主求父榮耀祂。",anno:"神救主滿了榮光，祂在父面前原有的榮耀要得著彰顯。"}]},
+{name:"耶利哥瞎子",note:"人數與進出耶利哥的差別照經文原樣呈現，不自行調和；約翰九章是生來瞎眼者，屬另一事例。",items:[
+{id:1,tag:"平行",ref:"太二十29～34",point:"兩個瞎子呼求大衛子孫，主動慈心摸他們眼睛。",anno:"君王救主聽見大衛子孫的呼求，動慈心醫治瞎子。"},
+{id:20,tag:"平行",ref:"可十46～52",point:"巴底買丟下衣服跟隨主。",anno:"奴僕救主停下來呼叫瞎子，他的信使他得看見並跟從主。"},
+{id:9,tag:"平行",ref:"路十八35～43",point:"一個瞎子得看見並榮耀神。",anno:"人救主使瞎子得看見，他跟隨主並榮耀神。"},
+{id:23,tag:"另一事例",ref:"約九1～41",point:"生來瞎眼者得看見，主是世上的光。",anno:"神救主是世上的光，祂開人的眼睛，也啟示人的屬靈看見。"}]},
+{name:"主進耶路撒冷",note:"四福音書都有記載；路加多記主為耶路撒冷哀哭，約翰明記棕樹枝。",items:[
+{id:1,tag:"平行",ref:"太二一1～11",point:"驢和驢駒、豫言應驗，羣眾稱主為大衛的子孫。",anno:"君王救主照豫言溫柔地進耶路撒冷，祂是應驗經上話的王。"},
+{id:20,tag:"平行",ref:"可十一1～11",point:"一匹驢駒，羣眾稱頌將要來的祖宗大衛之國。",anno:"奴僕救主進城不是靠武力，乃是照神的安排謙卑而來。"},
+{id:9,tag:"平行",ref:"路十九28～44",point:"門徒稱主為王，主為耶路撒冷哀哭，說到平安的事。",anno:"人救主為城哀哭，顯明祂對人的憐憫與眷顧。"},
+{id:23,tag:"平行",ref:"約十二12～19",point:"明記棕樹枝，稱主為以色列的王，並與拉撒路復活的背景相連。",anno:"神救主被迎為以色列的王，祂的生命神蹟使多人信祂。"}]},
+{name:"主設立晚餐與洗腳",note:"對觀福音記設立主的桌子；約翰未記餅杯設立的話，著重洗腳與生命的交通。",items:[
+{id:1,tag:"平行",ref:"太二六26～29",point:"餅是身體，杯是立約的血，為多人流出使罪得赦；君王救主為國度立約。",anno:"君王救主設立晚餐，杯是立約的血，使罪得赦。"},
+{id:20,tag:"平行",ref:"可十四22～25",point:"記載直接，主為多人流血；奴僕救主捨命服事。",anno:"奴僕救主捨了身體、流了血，作多人的贖價。"},
+{id:9,tag:"平行",ref:"路二二14～20",point:"主切切願意與門徒喫逾越節筵席，吩咐記念祂；人救主顧到人的記念。",anno:"人救主設立晚餐，叫門徒記念祂為他們捨的身體與血。"},
+{id:23,tag:"相關",ref:"約十三1～17",point:"主洗門徒的腳，立下彼此洗腳的榜樣；神救主以生命洗滌並交通。",anno:"神救主洗門徒的腳，恢復人與祂的交通，叫人彼此洗腳。"}]},
+{name:"客西馬尼禱告",note:"對觀福音記園中禱告；約翰記進園子與被捉，未記該禱告。",items:[
+{id:1,tag:"平行",ref:"太二六36～46",point:"記主三次禱告，並囑咐門徒儆醒禱告，免得入了試誘。",anno:"君王救主順服父的旨意，為諸天的國的成就走上十字架。"},
+{id:20,tag:"平行",ref:"可十四32～42",point:"主稱父為阿爸，求父將杯撤去，又說不要照自己的意思，乃照父的意思。",anno:"奴僕救主在極深痛苦中仍完全順服父。"},
+{id:9,tag:"平行",ref:"路二二39～46",point:"主跪下禱告，有天使加力量，汗珠如大血點滴下。",anno:"人救主在真實的人性痛苦中，仍將自己交託父。"},
+{id:23,tag:"相關",ref:"約十八1～11",point:"記主進園子並主動面對捉拿祂的人，但沒有客西馬尼的痛苦禱告。",anno:"神救主作生命，甘願捨命，不逃避父所賜的杯。"}]},
+{name:"彼得否認主",note:"四卷對發問者與雞叫次序的敘述不完全相同，照各卷呈現，不強行調和。",items:[
+{id:1,tag:"平行",ref:"太二六69～75",point:"彼得在院子裏被兩個使女和旁邊的人認出，口音也露出來，他甚至發咒起誓。",anno:"人的自信不能勝過試驗，彼得需要主的憐憫與恢復。"},
+{id:20,tag:"平行",ref:"可十四66～72",point:"特別記雞叫了兩遍，與主先前的豫言對應。",anno:"奴僕救主早已知道門徒的軟弱，仍為他們預備恢復的路。"},
+{id:9,tag:"平行",ref:"路二二54～62",point:"主轉身看彼得，彼得想起主的話，就出去痛哭。",anno:"人救主的一看帶來悔改，顯明祂對失敗者的憐憫。"},
+{id:23,tag:"平行",ref:"約十八15～18、25～27",point:"否認分兩段穿插在主受審之間，提到看門使女、炭火，以及大祭司僕人的親屬。",anno:"神救主作生命，後來仍恢復失敗的彼得，使他牧養主的羊。"}]},
 {name:"主被釘十字架",note:"四福音書都記十字架，著重點不同。",items:[
-{id:1,ref:"太二七32～56",point:"殿幔裂開、地動、聖徒復活。"},
-{id:20,ref:"可十五16～41",point:"主大聲喊叫斷氣，百夫長認祂真是神的兒子。"},
-{id:9,ref:"路二三26～49",point:"主求赦免、應許樂園、將靈交在父手裏。"},
-{id:23,ref:"約十九17～37",point:"託付母親、成了、血和水流出、骨頭不折斷應驗經上話。"}]}
+{id:1,tag:"平行",ref:"太二七32～56",point:"殿幔裂開、地動、聖徒復活。",anno:"君王救主被釘，殿幔裂開，顯明人可坦然進到神面前。"},
+{id:20,tag:"平行",ref:"可十五16～41",point:"主大聲喊叫斷氣，百夫長認祂真是神的兒子。",anno:"奴僕救主捨命，連外邦百夫長也認祂是神的兒子。"},
+{id:9,tag:"平行",ref:"路二三26～49",point:"主求赦免、應許樂園、將靈交在父手裏。",anno:"人救主在十字架上仍赦免人、拯救人，並將靈交託父。"},
+{id:23,tag:"平行",ref:"約十九17～37",point:"託付母親、成了、血和水流出、骨頭不折斷應驗經上話。",anno:"神救主說成了，血為救贖、水為生命，從祂肋旁流出。"}]},
+{name:"主埋葬",note:"四福音書都記埋葬；馬太二七62～66守墓是埋葬之後的事，另行標明。",items:[
+{id:1,tag:"平行",ref:"太二七57～61",point:"亞利馬太的約瑟是財主，也是主的門徒，將主安放在自己的新墳墓裏，並滾大石頭擋住墓門。",anno:"君王救主雖被棄絕，埋葬仍顯出尊榮與豫言應驗。"},
+{id:20,tag:"平行",ref:"可十五42～47",point:"約瑟是受人尊敬的議士，素常等候神的國；彼拉多先向百夫長確認主已死了。",anno:"奴僕救主的死是真實的，埋葬也為復活作見證。"},
+{id:9,tag:"平行",ref:"路二三50～56",point:"約瑟為人善良公義，沒有附從議會的計謀；婦女預備香料香膏，並照誡命安息。",anno:"人救主的埋葬顯明跟從者的忠心與敬虔。"},
+{id:23,tag:"平行",ref:"約十九38～42",point:"約瑟是暗暗作門徒的，尼哥底母也帶來約一百斤沒藥和沉香，按猶太人埋葬規矩包裹主。",anno:"神救主作生命，祂的埋葬不是終點，而是復活生命的豫備。"}]},
+{name:"復活與顯現",note:"共同點：空墓、婦女先得消息、主向門徒顯現。各卷著重不同託付；馬可十六9～20許多古卷沒有，照恢復本註明。",items:[
+{id:1,tag:"平行",ref:"太二八1～20",point:"主吩咐使萬民作門徒，浸入父子聖靈的名裏；君王頒布國度使命。",anno:"復活的君王有天上地上所有的權柄，差遣門徒使萬民作門徒。"},
+{id:20,tag:"平行",ref:"可十六1～20",point:"婦女戰兢驚奇，聽見主已復活；後段記主顯現與傳福音的託付。",anno:"奴僕救主復活後仍差遣門徒往普天下去傳福音。"},
+{id:9,tag:"平行",ref:"路二四1～49",point:"空墓與婦女、以馬忤斯路上主開聖經，門徒心裏火熱；主開他們的心竅。",anno:"人救主復活後開啟人的心竅，叫人明白聖經並等候父的應許。"},
+{id:23,tag:"平行",ref:"約二十1～29；二一15～19",point:"主向馬利亞與門徒顯現，吹氣叫他們受聖靈，託付彼得餵養主的羊。",anno:"神救主復活作生命，將聖靈吹入門徒，並恢復彼得牧養祂的羊。"}]}
 ];
 var gospelIndex=0;
 function renderGospel(){
@@ -959,7 +1010,7 @@ if(!chips||!box)return;
 chips.innerHTML=GOSPEL_EVENTS.map(function(t,i){return '<button type="button" class="'+(i===gospelIndex?'active':'')+'" data-gospel="'+i+'">'+esc(t.name)+'</button>';}).join("");
 chips.querySelectorAll("[data-gospel]").forEach(function(btn){btn.addEventListener("click",function(){gospelIndex=+btn.getAttribute("data-gospel");renderGospel();});});
 var t=GOSPEL_EVENTS[gospelIndex];
-box.innerHTML='<h3 style="font-family:\'Noto Serif TC\',serif;margin:4px 0">'+esc(t.name)+'</h3><p style="line-height:1.7">'+esc(t.note)+'</p><div class="cross-grid">'+t.items.map(function(it){var b=bookById(it.id);return '<article class="cross-card"><h3>'+esc(b.name)+'</h3><div class="cross-ref">'+esc(it.ref)+'</div><p>'+esc(it.point)+'</p><button type="button" class="btn" data-open-book="'+b.id+'">打開這卷</button></article>';}).join("")+'</div>';
+box.innerHTML='<h3 style="font-family:\'Noto Serif TC\',serif;margin:4px 0">'+esc(t.name)+'</h3><p style="line-height:1.7">'+esc(t.note)+'</p><div class="cross-grid">'+t.items.map(function(it){var b=bookById(it.id);return '<article class="cross-card"><h3>'+esc(b.name)+(it.tag?' <span class="gospel-tag">'+esc(it.tag)+'</span>':'')+'</h3><div class="cross-ref">'+esc(it.ref)+'</div><p>'+esc(it.point)+'</p>'+(it.anno?'<details class="anno-details"><summary>重要註解摘要</summary><p>'+esc(it.anno)+'</p></details>':'')+'<button type="button" class="btn" data-open-book="'+b.id+'">打開這卷</button></article>';}).join("")+'</div>';
 bindOpenButtons(box);
 }
 renderGospel();
