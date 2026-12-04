@@ -335,6 +335,20 @@ img,button,input,select,textarea{max-width:100%}
 </head>
 <body>
 
+<nav class="quick-nav" aria-label="快速前往">
+  <div class="quick-nav-inner">
+    <a href="#homeSection" class="active-tab">首頁</a>
+    <a href="#booksSection">逐卷查閱</a>
+    <a href="#compareSection">兩卷比一比</a>
+    <a href="#paulSection">保羅行程</a>
+    <a href="#crossSection">相通主題</a>
+    <a href="#gospelSection">福音書事例</a>
+    <a href="#refs">推薦書報</a>
+    <button type="button" data-start-tour>新手導覽</button>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">切換深色模式</button>
+  </div>
+</nav>
+<div class="tab-panel" id="homeSection">
 <header class="hero">
   <div class="hero-inner">
     <p class="hero-kicker">新約聖經恢復本 · NEW TESTAMENT RECOVERY VERSION</p>
@@ -352,20 +366,10 @@ img,button,input,select,textarea{max-width:100%}
       <a href="#booksSection">查 27 卷</a>
       <a href="#refs">推薦書報</a>
     </div>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">切換深色模式</button>
     <div class="notice"><strong>閱讀說明：</strong>年代與主題依《新約聖經恢復本》各卷書介；同一年或年代重疊者，順序為編排上的先後，不表示絕對精確。用語依恢復本（如：召會、那靈、經綸、豫言）。資料不確定處，依恢復本書介、書報與水流職事站公開資料標示，不作絕對斷定。</div>
   </div>
 </header>
-<nav class="quick-nav" aria-label="快速前往">
-  <div class="quick-nav-inner">
-    <a href="#booksSection">開始查閱</a>
-    <a href="#booksSection">27 卷</a>
-    <a href="#paulSection">保羅行程</a>
-    <a href="#crossSection">相通主題</a>
-    <a href="#refs">推薦書報</a>
-    <button type="button" data-start-tour>新手導覽</button>
-  </div>
-</nav>
+
 
 
 
@@ -391,7 +395,7 @@ img,button,input,select,textarea{max-width:100%}
 <section class="directory" aria-label="目錄">
   <h2>本頁內容</h2>
   <div class="directory-list">
-    <button type="button" data-tab="booksSection" class="active">1. 逐卷查閱<small>27 卷重點、綱目、寫作背景、推薦書報</small></button>
+    <button type="button" data-tab="booksSection">1. 逐卷查閱<small>27 卷重點、綱目、寫作背景、推薦書報</small></button>
     <button type="button" data-tab="compareSection">2. 兩卷比一比<small>看兩卷的異同與年代</small></button>
     <button type="button" data-tab="paulSection">3. 保羅去了哪些地方？<small>四次行程與所寫書信</small></button>
     <button type="button" data-tab="crossSection">4. 不同書卷如何講同一個主題？<small>相通主題快速對比</small></button>
@@ -399,8 +403,9 @@ img,button,input,select,textarea{max-width:100%}
     <button type="button" data-tab="refs">6. 推薦書報<small>李常受弟兄與倪弟兄著作</small></button>
   </div>
 </section>
+</div>
 
-<div class="wrap tab-panel" id="booksSection">
+<div class="wrap tab-panel" id="booksSection" hidden>
   <div class="quick-books">
     <h2>逐卷查閱（重點與綱目）</h2>
     <p>點書名，直接打開該卷的重點與綱目。</p>
@@ -507,7 +512,7 @@ img,button,input,select,textarea{max-width:100%}
   <p class="intro" style="margin-top:14px">說明：以上連結為出版單位的書目／閱讀頁；生命讀經與文集內容受版權保護，本頁不轉載原文，只作書目指引。實際購書或線上閱讀，請至台灣福音書房、水流職事站（LSM）或 ministrybooks.org。</p>
 </section>
 
-<footer>
+<footer id="siteFooter">
   <div class="box">
     <p><strong style="color:var(--ink)">來源標示：</strong>年代、主題與背景資料來源為《新約聖經恢復本》各卷書介；推薦書報的書名、冊次與連結，依台灣福音書房、水流職事站（LSM）及 ministrybooks.org 的公開書目核對。本網站為非官方的個人複習整理，內容摘要並非恢復本或相關書報原文。</p>
     <p><strong style="color:var(--ink)">資料基準（來源分工）：</strong>① <strong>年代與主題</strong>以《新約聖經恢復本》各卷書介為準；若其他來源說法不同，一律以恢復本書介為準，本頁不另採一般學界年代。② <strong>主要內容</strong>為依書介大綱所作的摘要潤飾，未改變恢復本主題原意。③ <strong>推薦書報</strong>分屬李常受著作與倪柝聲著作兩個來源，已在「推薦書報」區分開列明，書名與冊次均依台灣福音書房／水流職事站書目核對。「聖經原有順序」指現行新約聖經的編排次序（馬太福音第 1、啟示錄第 27），供與年代順序對照。</p>
@@ -960,22 +965,23 @@ renderGospel();
 function showTab(id){
   document.querySelectorAll('.tab-panel').forEach(function(el){el.hidden=el.id!==id;});
   document.querySelectorAll('[data-tab]').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-tab')===id);});document.querySelectorAll('.quick-nav a').forEach(function(a){a.classList.toggle('active-tab',a.getAttribute('href')==='#'+id);});
-  var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  var footer=document.getElementById('siteFooter'); if(footer) footer.hidden=id!=='homeSection';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){showTab(btn.getAttribute('data-tab'));});});
 document.querySelectorAll('.quick-nav a[href^="#"],.hero-actions a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);var el=document.getElementById(id);if(el&&el.classList.contains('tab-panel')){e.preventDefault();showTab(id);}});});
 var _openBook=openBook;
 openBook=function(id){showTab('booksSection');setTimeout(function(){_openBook(id);},50);};
 var TOUR_STEPS=[
-{target:".hero",title:"歡迎查閱新約 27 卷",text:"先看年代與主題，再翻開《新約聖經恢復本》讀經文、註解與書介。"},
-{target:"#booksSection",title:"快速進入每一卷",text:"點書名可直接打開該卷，看本卷重點、綱目摘要、寫作背景和推薦書報；也可以搜尋或依時期、類別篩選。"},
-{target:"#paulSection",title:"保羅行程與相通主題",text:"先看保羅四次行程所寫的書信，再用相通主題把不同卷書串起來讀。"},
-{target:"#refs",title:"想深入時看推薦書報",text:"這裡整理了李常受弟兄與倪弟兄的相關書報。導覽結束，現在可以從第一卷開始查閱。"}
+{tab:"homeSection",target:".hero",title:"歡迎查閱新約 27 卷",text:"先看年代與主題，再翻開《新約聖經恢復本》讀經文、註解與書介。"},
+{tab:"booksSection",target:"#booksSection",title:"快速進入每一卷",text:"點書名可直接打開該卷，看本卷重點、綱目摘要、寫作背景和推薦書報；也可以搜尋或依時期、類別篩選。"},
+{tab:"paulSection",target:"#paulSection",title:"保羅行程與相通主題",text:"先看保羅四次行程所寫的書信，再用相通主題把不同卷書串起來讀。"},
+{tab:"refs",target:"#refs",title:"想深入時看推薦書報",text:"這裡整理了李常受弟兄與倪弟兄的相關書報。導覽結束，現在可以從第一卷開始查閱。"}
 ];
 var tourIndex=0;
 function clearTourFocus(){document.querySelectorAll(".tour-focus").forEach(function(el){el.classList.remove("tour-focus");});}
 function showTourStep(){
-var step=TOUR_STEPS[tourIndex], target=document.querySelector(step.target);
+var step=TOUR_STEPS[tourIndex]; if(step.tab) showTab(step.tab); var target=document.querySelector(step.target);
 clearTourFocus();
 document.getElementById("tourMeta").textContent="新手導覽 "+(tourIndex+1)+" / "+TOUR_STEPS.length;
 document.getElementById("tourTitle").textContent=step.title;
