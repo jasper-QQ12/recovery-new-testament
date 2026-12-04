@@ -366,7 +366,7 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
 <div class="wrap" id="booksSection">
   <div class="quick-books">
     <h2>快速進入每一卷</h2>
-    <p>點書名，直接打開該卷的重點與段落。</p>
+    <p>點書名，直接打開該卷的重點與綱目。</p>
     <div class="quick-book-grid" id="quickBookGrid"></div>
   </div>
   <!-- PERIOD NAV -->
@@ -404,7 +404,7 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
       <p id="resultMeta">顯示 <b>27</b> 卷 · 依寫作年代排列</p>
       <div class="text-btns">
         <button type="button" id="expandAll">全部展開</button>
-        <button type="button" id="collapseAll">全部收合</button>
+        <button type="button" id="collapseAll">全部收合</button><button type="button" id="clearFilters">清除篩選</button>
       </div>
     </div>
   </div>
@@ -457,7 +457,7 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
 
 <section class="refs" id="refs">
   <h2>參考書報 — 李常受 · 倪柝聲</h2>
-  <p class="intro">想讀深一點時，從這裡挑書報；每卷卡片下方也有該卷的推薦書報。</p>
+  <p class="intro">想讀深一點時，從這裡挑書報；每卷卡片下方也有該卷的推薦書報。推薦書報是本網站的配讀建議，不是官方指定書目。</p>
   <div class="ref-cols">
     <div class="ref-col">
       <h3>李常受弟兄</h3>
@@ -471,8 +471,8 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
       <h3>倪柝聲弟兄</h3>
       <p class="who">台灣福音書房出版《倪柝聲文集》全三輯共 62 冊（第一輯 1922–1934、第二輯 1935–1942、第三輯 1943–1952），下列書名與冊次均依台灣福音書房的書目清單核對。</p>
       <div class="ref-item"><b>《倪柝聲文集》</b><p>倪弟兄信息與著述的完整總集，含解經、生命造就、召會事務與福音等。下述單行本多收在文集對應冊次中，讀文集即可找到。</p><a href="https://edm-new.twgbr.org/PROJ/AndroidP1.pdf" target="_blank" rel="noopener">台灣福音書房書目清單（含文集 62 冊目錄）↗</a></div>
-      <div class="ref-item"><b>《正常的基督徒生活》</b><p>收於文集第二輯第 13 冊。內容主要以羅馬書五至八章、十二章為骨幹，講基督的血、十字架與隨從靈而行——是配讀羅馬書最經典的一本。</p></div>
-      <div class="ref-item"><b>《榮耀的教會》／《聖潔沒有瑕疵》</b><p>《榮耀的教會》收於文集第二輯第 14 冊；《聖潔沒有瑕疵》同為論召會的書報。兩者都從以弗所書看召會是基督的身體與新婦，配讀以弗所書最合適。</p></div>
+      <div class="ref-item"><b>《正常的基督徒生活》</b><p>收於文集第二輯第 13 冊。內容主要以羅馬書五至八章、十二章為骨幹，講基督的血、十字架與隨從靈而行——可搭配羅馬書閱讀。</p></div>
+      <div class="ref-item"><b>《榮耀的教會》／《聖潔沒有瑕疵》</b><p>《榮耀的教會》收於文集第二輯第 14 冊；《聖潔沒有瑕疵》同為論召會的書報。兩者都從以弗所書看召會是基督的身體與新婦，可搭配以弗所書閱讀。</p></div>
       <div class="ref-item"><b>《坐、行、站》</b><p>收於文集第二輯第 19 冊（《不要愛世界、坐行站》）。以以弗所書的結構——與基督同坐、行事為人、站立得穩——綱領式地帶讀者走完以弗所書。</p></div>
       <div class="ref-item"><b>《屬靈人》</b><p>收於文集第一輯第 12–14 冊（上、中、下）。講靈、魂、體的分別與照著靈生活，配讀加拉太書「憑那靈行事」、羅馬書八章時特別有幫助。</p></div>
       <div class="ref-item"><b>《馬太福音查經記錄》</b><p>收於文集第一輯第 15 冊，是倪弟兄早年查讀馬太福音的記錄，配讀馬太福音時可對照國度真理的線。</p></div>
@@ -548,7 +548,7 @@ var BOOKS=[
 
 var READING={
 1:{nee:"倪柝聲《馬太福音查經記錄》（文集第一輯第15冊）—倪弟兄早年查讀馬太福音的記錄，可對照國度真理的線。"},
-8:{nee:"倪柝聲《正常的基督徒生活》（文集第二輯第13冊）—主要以羅馬書五至八章、十二章為骨幹，是配讀羅馬書最經典的一本。"},
+8:{nee:"倪柝聲《正常的基督徒生活》（文集第二輯第13冊）—主要以羅馬書五至八章、十二章為骨幹，可搭配羅馬書閱讀。"},
 10:{nee:"倪柝聲《榮耀的教會》（文集第二輯第14冊）與《坐、行、站》（文集第二輯第19冊）—前者從以弗所書看召會是基督的身體與新婦，後者以坐、行、站帶讀全卷。"},
 3:{nee:"倪柝聲《屬靈人》（文集第一輯第12–14冊）—講靈與魂、肉體的分別，幫助進入本卷「憑那靈行事」的實際。"},
 19:{nee:"倪柝聲《工作的再思》（文集第二輯第10冊）—論使徒的工作與召會開展的原則，可對照行傳看眾召會如何產生。"},
@@ -604,7 +604,7 @@ var REC_NEE={
 5:{t:"《倪柝聲文集》論主再來的篇章（第二、三輯）",kind:"相關閱讀",why:"帖後改正對主日子的誤解，文集相關篇章幫助分辨豫言的次序——非帖後專書。",level:"深入讀"},
 6:{t:"《聚會的生活》（與《教會禱告的職事》同收文集第二輯第2冊）",kind:"相關閱讀",why:"哥前論主的桌子與聚會，此書講聚會實行最貼近——非哥前專書。",level:"先讀"},
 7:{t:"《工作的再思》（文集第二輯第10冊）",kind:"相關閱讀",why:"哥後講新約的職事與執事，此書論工作與工人的原則可對照——非哥後專書。",level:"深入讀"},
-8:{t:"《正常的基督徒生活》（文集第二輯第13冊）",kind:"該卷相關專著",why:"全書以羅馬書五至八章、十二章為骨幹，是配讀羅馬書最經典的一本。",level:"先讀"},
+8:{t:"《正常的基督徒生活》（文集第二輯第13冊）",kind:"該卷相關專著",why:"全書以羅馬書五至八章、十二章為骨幹，可搭配羅馬書閱讀。",level:"先讀"},
 9:{t:"《馬太福音查經記錄》（文集第一輯第15冊）",kind:"相關閱讀",why:"同為福音書查讀記錄，可借其查經眼光讀路加的人救主——非路加福音專書。",level:"深入讀"},
 10:{t:"《榮耀的教會》（文集第二輯第14冊）＋《坐、行、站》（文集第二輯第19冊）",kind:"該卷相關專著",why:"前者從以弗所書看召會是身體與新婦，後者以坐、行、站帶讀全卷。",level:"先讀"},
 11:{t:"《正常的基督徒生活》（文集第二輯第13冊）",kind:"相關閱讀",why:"腓立比講經歷基督，此書講如何讓基督的生命在日常中活出——非腓立比書專書。",level:"先讀"},
@@ -749,10 +749,10 @@ function render(){
       +'<span class="theme" style="display:block">'+hl(b.theme)+'</span>'
       +'</button>'
       +'<div class="detail">'
-      +'<div class="detail-nav"><button type="button" data-jump-section="focus-'+b.id+'">重點</button><button type="button" data-jump-section="segments-'+b.id+'">段落</button><button type="button" data-jump-section="background-'+b.id+'">寫作背景</button><button type="button" data-jump-section="reading-'+b.id+'">推薦書報</button></div>'
-      +'<div id="focus-'+b.id+'"><h4>本卷重點</h4><div class="focus-box"><div class="focus-theme">'+hl(b.theme)+'</div><div class="kw" style="font-weight:800;margin-top:8px">記憶關鍵詞：'+esc(bgx.kw)+'</div><div class="hook">'+esc(bgx.hook)+'</div></div>'
-      +'<h4>主要內容</h4><p>'+hl(b.content)+'</p></div>'
-      +'<div id="segments-'+b.id+'"><h4>段落綱要（依恢復本書介整理）</h4><div class="segment-list">'+b.outline.map(function(o,i){return '<div class="segment"><b>'+(i+1)+'</b><span>'+hl(o)+'</span></div>';}).join("")+'</div></div>'
+      +'<div class="detail-nav"><button type="button" data-jump-section="focus-'+b.id+'">重點</button><button type="button" data-jump-section="segments-'+b.id+'">綱目</button><button type="button" data-jump-section="background-'+b.id+'">寫作背景</button><button type="button" data-jump-section="reading-'+b.id+'">推薦書報</button></div>'
+      +'<div id="focus-'+b.id+'"><h4>本卷重點（恢復本書介主題）</h4><div class="focus-box"><div class="focus-theme">'+hl(b.theme)+'</div><div class="kw" style="font-weight:800;margin-top:8px">記憶關鍵詞：'+esc(bgx.kw)+'</div><div class="hook">'+esc(bgx.hook)+'</div></div>'
+      +'<h4>複習摘要（依書介整理）</h4><p>'+hl(b.content)+'</p></div>'
+      +'<div id="segments-'+b.id+'"><h4>綱目摘要（依恢復本書介整理）</h4><div class="segment-list">'+b.outline.map(function(o,i){return '<div class="segment"><b>'+(i+1)+'</b><span>'+hl(o)+'</span></div>';}).join("")+'</div></div>'
       +'<div id="background-'+b.id+'"><h4>寫作背景（依恢復本書介；不確定處已標示）</h4><div class="bg-grid">'
       +'<div class="bg-item"><span>作者</span>'+esc(b.author)+'</div>'
       +'<div class="bg-item"><span>著時（恢復本）</span>'+esc(b.year)+'</div>'
@@ -790,7 +790,9 @@ document.getElementById("sortChrono").addEventListener("click",function(){state.
 document.getElementById("sortCanon").addEventListener("click",function(){state.sort="canon";render();});
 document.getElementById("expandAll").addEventListener("click",function(){BOOKS.forEach(function(b){state.open[b.id]=true;});render();});
 document.getElementById("collapseAll").addEventListener("click",function(){state.open={};render();});
-document.getElementById("clearBtn").addEventListener("click",function(){state.q="";state.period="all";state.cat="全部";state.status="all";document.getElementById("search").value="";render();});
+function clearAllFilters(){state.q="";state.period="all";state.cat="全部";state.status="all";document.getElementById("search").value="";render();}
+document.getElementById("clearBtn").addEventListener("click",clearAllFilters);
+document.getElementById("clearFilters").addEventListener("click",clearAllFilters);
 
 (function(){
   var btn=document.getElementById("themeToggle");
@@ -816,7 +818,7 @@ return '<div class="compare-card"><h3>'+esc(b.name)+'</h3>'
 +'<div class="row"><b>主要內容</b>'+esc(b.content)+'</div>'
 +'<div class="row"><b>作者 ／ 章數</b>'+esc(b.author)+' ／ '+b.ch+' 章</div>'
 +'<div class="row"><b>著地 ／ 受者</b>'+esc(bgx.place)+' ／ '+esc(bgx.to)+'</div>'
-+'<div class="row"><b>寫作背景</b>'+esc(bgx.bg)+'</div><button type="button" class="btn primary" data-open-book="'+b.id+'">打開本卷重點與段落</button></div>';
++'<div class="row"><b>寫作背景</b>'+esc(bgx.bg)+'</div><button type="button" class="btn primary" data-open-book="'+b.id+'">打開本卷重點與綱目</button></div>';
 }
 function renderCompare(){
 var a=document.getElementById("cmpA"), b=document.getElementById("cmpB");
@@ -992,7 +994,7 @@ if(!dailyEl) return;
 var d=dailyBook(), bgx=bgOf(d), nb=neighbors(d);
 dailyEl.innerHTML='<div class="big-book">'+esc(d.name)+'</div><p style="margin:0;font-size:15px;color:var(--muted)">'+esc(d.year)+' · '+esc(d.author)+' · 年代順序第 '+d.id+' 卷 / 27</p>'
 +'<div class="kw-box"><div class="kw">'+esc(bgx.kw)+'</div><div class="hook">'+esc(bgx.hook)+'</div></div>'
-+'<p style="font-size:15px;line-height:1.7;margin:0"><strong>主題：</strong>'+esc(d.theme)+'</p><div class="quiz-actions"><button type="button" class="btn primary" data-open-book="'+d.id+'">打開本卷重點與段落</button></div>'
++'<p style="font-size:15px;line-height:1.7;margin:0"><strong>主題：</strong>'+esc(d.theme)+'</p><div class="quiz-actions"><button type="button" class="btn primary" data-open-book="'+d.id+'">打開本卷重點與綱目</button></div>'
 +'<div class="neighbor">'+(nb.prev?'<button type="button" data-open-book="'+nb.prev.id+'">← 前一卷：'+esc(nb.prev.name)+'</button>':'<span>← 第一卷</span>')+(nb.next?'<button type="button" data-open-book="'+nb.next.id+'">下一卷：'+esc(nb.next.name)+' →</button>':'<span>最後一卷 →</span>')+'</div>';
 bindOpenButtons(dailyEl);
 renderPlan();
@@ -1065,7 +1067,7 @@ document.getElementById("tourMeta").textContent="新手導覽 "+(tourIndex+1)+" 
 document.getElementById("tourTitle").textContent=step.title;
 document.getElementById("tourText").textContent=step.text;
 document.getElementById("tourPrev").style.visibility=tourIndex===0?"hidden":"visible";
-document.getElementById("tourNext").textContent=tourIndex===TOUR_STEPS.length-1?"完成":"下一步";
+document.getElementById("tourNext").textContent=tourIndex===TOUR_STEPS.length-1?"開始第一卷":"下一步";
 if(target){target.classList.add("tour-focus");target.scrollIntoView({behavior:"smooth",block:"start"});}
 }
 function startTour(){tourIndex=0;document.getElementById("tourOverlay").classList.add("show");showTourStep();}
@@ -1073,7 +1075,7 @@ function endTour(){document.getElementById("tourOverlay").classList.remove("show
 document.querySelectorAll("[data-start-tour]").forEach(function(btn){btn.addEventListener("click",startTour);});
 document.getElementById("tourSkip").addEventListener("click",endTour);
 document.getElementById("tourPrev").addEventListener("click",function(){if(tourIndex>0){tourIndex--;showTourStep();}});
-document.getElementById("tourNext").addEventListener("click",function(){if(tourIndex<TOUR_STEPS.length-1){tourIndex++;showTourStep();}else endTour();});
+document.getElementById("tourNext").addEventListener("click",function(){if(tourIndex<TOUR_STEPS.length-1){tourIndex++;showTourStep();}else{endTour();openBook(1);}});
 document.getElementById("tourOverlay").addEventListener("click",function(ev){if(ev.target===this)endTour();});
 renderLearn();
 try{if(!localStorage.getItem("nt-tour-seen"))setTimeout(startTour,600);}catch(e){}
