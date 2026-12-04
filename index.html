@@ -321,6 +321,16 @@ img,button,input,select,textarea{max-width:100%}
 .mindmap .node{cursor:pointer}
 .mindmap .node rect{stroke-width:2}
 .mindmap text{font-family:"Noto Sans TC",sans-serif;font-weight:800}
+
+/* reference-style directory */
+.quick-nav{background:#fff7ed;border-bottom:1px solid #fed7aa}
+.quick-nav a,.quick-nav button{border-color:#fbcfe8;background:#fff;color:#44403c}
+.quick-nav a.active-tab{background:#fbcfe8!important;border-color:#f472b6!important;color:#831843!important}
+.directory-list{display:flex;flex-wrap:wrap;gap:10px}
+.directory button{width:auto;flex:1 1 240px;border-radius:999px;background:#fff7ed;border-color:#fbcfe8;text-align:center}
+.directory button.active{background:#fbcfe8;border-color:#f472b6;color:#831843;box-shadow:none}
+.directory button small{font-size:13px}
+@media(max-width:760px){.directory button{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -379,7 +389,7 @@ img,button,input,select,textarea{max-width:100%}
 </section>
 
 <section class="directory" aria-label="目錄">
-  <h2>目錄</h2>
+  <h2>本頁內容</h2>
   <div class="directory-list">
     <button type="button" data-tab="booksSection" class="active">1. 逐卷查閱<small>27 卷重點、綱目、寫作背景、推薦書報</small></button>
     <button type="button" data-tab="compareSection">2. 兩卷比一比<small>看兩卷的異同與年代</small></button>
@@ -949,7 +959,7 @@ renderGospel();
 /* directory tabs */
 function showTab(id){
   document.querySelectorAll('.tab-panel').forEach(function(el){el.hidden=el.id!==id;});
-  document.querySelectorAll('[data-tab]').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-tab')===id);});
+  document.querySelectorAll('[data-tab]').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-tab')===id);});document.querySelectorAll('.quick-nav a').forEach(function(a){a.classList.toggle('active-tab',a.getAttribute('href')==='#'+id);});
   var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.querySelectorAll('[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){showTab(btn.getAttribute('data-tab'));});});
