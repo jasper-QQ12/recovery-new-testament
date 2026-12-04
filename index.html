@@ -365,6 +365,12 @@ html:not([data-theme="dark"]) .hero p.lead{color:#57534e}
  .quick-book-grid{grid-template-columns:repeat(3,1fr)}
  .directory button{flex-basis:100%;min-height:50px;padding:10px 14px}
 }
+
+/* UX: clear starting point, less duplicate navigation weight */
+.directory-list button:first-child{flex-basis:100%;background:#fce7f3;border-color:#f9a8d4;color:#831843;font-size:18px;min-height:64px}
+.directory-list button:not(:first-child){flex:1 1 42%;min-height:48px;font-size:14px}
+.directory-list button:not(:first-child) small{display:none}
+@media(max-width:760px){.directory-list button:not(:first-child){flex-basis:42%}.quick-nav a,.quick-nav button{font-size:12.5px;padding:0 10px}}
 </style>
 </head>
 <body>
@@ -379,7 +385,7 @@ html:not([data-theme="dark"]) .hero p.lead{color:#57534e}
     <a href="#gospelSection">福音書事例</a>
     <a href="#refs">推薦書報</a>
     <button type="button" data-start-tour>新手導覽</button>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">切換深色模式</button>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">深色</button>
   </div>
 </nav>
 <div class="tab-panel" id="homeSection">
@@ -391,14 +397,14 @@ html:not([data-theme="dark"]) .hero p.lead{color:#57534e}
   </div>
 </header>
 <section class="directory" aria-label="目錄">
-  <h2>選一個分頁開始</h2>
+  <h2>先從逐卷查閱開始</h2>
   <div class="directory-list">
-    <button type="button" data-tab="booksSection">1. 逐卷查閱<small>27 卷重點、綱目、寫作背景、推薦書報</small></button>
-    <button type="button" data-tab="compareSection">2. 兩卷比一比<small>看兩卷的異同與年代</small></button>
-    <button type="button" data-tab="paulSection">3. 保羅去了哪些地方？<small>四次行程與所寫書信</small></button>
-    <button type="button" data-tab="crossSection">4. 不同書卷如何講同一個主題？<small>相通主題快速對比</small></button>
-    <button type="button" data-tab="gospelSection">5. 福音書同一個事例，差別在哪裡？<small>四福音書記載差別</small></button>
-    <button type="button" data-tab="refs">6. 推薦書報<small>李常受弟兄與倪弟兄著作</small></button>
+    <button type="button" data-tab="booksSection">開始逐卷查閱<small>先看每卷一句話主題，再展開綱目與背景</small></button>
+    <button type="button" data-tab="compareSection">兩卷比一比<small>看兩卷的異同與年代</small></button>
+    <button type="button" data-tab="paulSection">保羅去了哪些地方？<small>四次行程與所寫書信</small></button>
+    <button type="button" data-tab="crossSection">不同書卷如何講同一個主題？<small>相通主題快速對比</small></button>
+    <button type="button" data-tab="gospelSection">福音書同一個事例，差別在哪裡？<small>四福音書記載差別</small></button>
+    <button type="button" data-tab="refs">推薦書報<small>李常受弟兄與倪弟兄著作</small></button>
   </div>
 </section>
 </div>
@@ -458,10 +464,10 @@ html:not([data-theme="dark"]) .hero p.lead{color:#57534e}
   <h2>保羅去了哪些地方？寫了哪些書信</h2>
   <p class="intro">把使徒行傳的行程和保羅書信放在一起看，就能明白每封信是在甚麼背景下寫的。點書名可快速進入該卷。</p>
   <div class="journey-grid">
-    <article class="journey-card"><h3>第一次行程</h3><p><b>使徒行傳十三4下至十四28</b>：由安提阿差遣，經居比路到彼西底安提阿、以哥念、路司得、特庇，建立眾召會。</p><p>依恢復本書介年代，第一次行程沒有現存保羅書信。</p></article>
-    <article class="journey-card"><h3>第二次行程</h3><p><b>使徒行傳十五40至十八22</b>：經小亞細亞進入馬其頓與希臘，在哥林多停留較久。</p><p>約主後54年在哥林多寫帖撒羅尼迦前、後書與加拉太書；三封先後，書介未定序。</p><div class="letter-chips"><button type="button" data-open-book="4">帖撒羅尼迦前書</button><button type="button" data-open-book="5">帖撒羅尼迦後書</button><button type="button" data-open-book="3">加拉太書</button></div></article>
-    <article class="journey-card"><h3>第三次行程</h3><p><b>使徒行傳十八23至二十一17</b>：重訪加拉太與弗呂家，在以弗所長期盡職，後經馬其頓到希臘。</p><p>哥林多前書約59年寫於以弗所；哥林多後書約60年寫於馬其頓；羅馬書約60年寫於哥林多。其後徒二十一18至二十六32記被捕、該撒利亞受審與上訴該撒。</p><div class="letter-chips"><button type="button" data-open-book="6">哥林多前書</button><button type="button" data-open-book="7">哥林多後書</button><button type="button" data-open-book="8">羅馬書</button></div></article>
-    <article class="journey-card"><h3>第四次行程／往羅馬與晚年</h3><p><b>使徒行傳二十七1至二十八31</b>：被押解往羅馬，非自由傳道行程。</p><p>第一次羅馬監禁約64年：以弗所、腓立比、歌羅西、腓利門書。獲釋後：提摩太前書約65年很可能在馬其頓，提多書約65年依書介在尼哥波立，希伯來書依恢復本書介歸保羅、可能約67年在米利都寫成。第二次被囚：提摩太後書約67年寫於羅馬監獄。</p><div class="letter-chips"><button type="button" data-open-book="10">以弗所書</button><button type="button" data-open-book="11">腓立比書</button><button type="button" data-open-book="12">歌羅西書</button><button type="button" data-open-book="13">腓利門書</button><button type="button" data-open-book="15">提摩太前書</button><button type="button" data-open-book="16">提多書</button><button type="button" data-open-book="18">希伯來書</button><button type="button" data-open-book="17">提摩太後書</button></div></article>
+    <article class="journey-card"><h3>第一次行程</h3><p><b>行程：</b>使徒行傳十三4下至十四28：由安提阿差遣，經居比路到彼西底安提阿、以哥念、路司得、特庇，建立眾召會。</p><p><b>書信（0封）：</b>依恢復本書介年代，第一次行程沒有現存保羅書信。</p></article>
+    <article class="journey-card"><h3>第二次行程</h3><p><b>行程：</b>使徒行傳十五40至十八22：經小亞細亞進入馬其頓與希臘，在哥林多停留較久。</p><p><b>書信（3封）：</b>約主後54年在哥林多寫帖撒羅尼迦前、後書與加拉太書；三封先後，書介未定序。</p><div class="letter-chips"><button type="button" data-open-book="4">帖撒羅尼迦前書</button><button type="button" data-open-book="5">帖撒羅尼迦後書</button><button type="button" data-open-book="3">加拉太書</button></div></article>
+    <article class="journey-card"><h3>第三次行程</h3><p><b>行程：</b>使徒行傳十八23至二十一17：重訪加拉太與弗呂家，在以弗所長期盡職，後經馬其頓到希臘。</p><p><b>書信（3封）：</b>哥林多前書約59年寫於以弗所；哥林多後書約60年寫於馬其頓；羅馬書約60年寫於哥林多。其後徒二十一18至二十六32記被捕、該撒利亞受審與上訴該撒。</p><div class="letter-chips"><button type="button" data-open-book="6">哥林多前書</button><button type="button" data-open-book="7">哥林多後書</button><button type="button" data-open-book="8">羅馬書</button></div></article>
+    <article class="journey-card"><h3>第四次行程／往羅馬與晚年</h3><p><b>行程：</b>使徒行傳二十七1至二十八31：被押解往羅馬，非自由傳道行程。</p><p><b>書信（8封）</b></p><p><b>第一次羅馬監禁（約64年）：</b>以弗所、腓立比、歌羅西、腓利門書。</p><p><b>獲釋後：</b>提摩太前書約65年很可能在馬其頓；提多書約65年依書介在尼哥波立；希伯來書依恢復本書介歸保羅，可能約67年在米利都寫成。</p><p><b>第二次被囚：</b>提摩太後書約67年寫於羅馬監獄。</p><div class="letter-chips"><button type="button" data-open-book="10">以弗所書</button><button type="button" data-open-book="11">腓立比書</button><button type="button" data-open-book="12">歌羅西書</button><button type="button" data-open-book="13">腓利門書</button><button type="button" data-open-book="15">提摩太前書</button><button type="button" data-open-book="16">提多書</button><button type="button" data-open-book="18">希伯來書</button><button type="button" data-open-book="17">提摩太後書</button></div></article>
   </div>
 </section>
 
@@ -790,7 +796,7 @@ document.getElementById("clearFilters").addEventListener("click",clearAllFilters
 
 (function(){
   var btn=document.getElementById("themeToggle");
-  function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("nt-theme-v2",t);}catch(e){} btn.textContent=t==="dark"?"切換淺色模式":"切換深色模式"; btn.setAttribute("aria-pressed",t==="dark"?"true":"false");}
+  function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("nt-theme-v2",t);}catch(e){} btn.textContent=t==="dark"?"淺色":"深色"; btn.setAttribute("aria-pressed",t==="dark"?"true":"false");}
   var saved=""; try{saved=localStorage.getItem("nt-theme-v2")||"";}catch(e){}
   if(saved==="dark"||saved==="light") applyTheme(saved);
   else applyTheme("light");
