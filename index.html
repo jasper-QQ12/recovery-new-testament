@@ -308,13 +308,13 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
       <div class="stat"><b>27 卷</b><span>新約全部書卷</span></div>
       <div class="stat"><b>主後 37–95 年</b><span>寫作年代跨度</span></div>
       <div class="stat"><b>5 個時期</b><span>點時期卡即可篩選</span></div>
-      <div class="stat"><b>學習模式</b><span>每日一卷 · 閃卡 · 測驗 · 對照</span></div>
+      <div class="stat"><b>快速查閱</b><span>重點 · 綱目 · 背景 · 推薦書報</span></div>
     </div>
     <div class="hero-actions">
       <button type="button" class="tour-start" data-start-tour>▶ 新手導覽</button>
-      <a href="#learnSection">今日一卷</a>
+      <a href="#compareSection">兩卷對照</a>
       <a href="#booksSection">查 27 卷</a>
-      <a href="#quizSection">做測驗</a>
+      <a href="#refs">推薦書報</a>
     </div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">切換深色模式</button>
     <div class="notice"><strong>閱讀說明：</strong>年代與主題依《新約聖經恢復本》各卷書介；同一年或年代重疊者，順序為編排上的先後，不表示絕對精確。用語依恢復本（如：召會、那靈、經綸、豫言）。</div>
@@ -322,46 +322,14 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
 </header>
 <nav class="quick-nav" aria-label="快速前往">
   <div class="quick-nav-inner">
-    <a href="#learnSection">開始複習</a>
+    <a href="#booksSection">開始查閱</a>
     <a href="#booksSection">27 卷</a>
-    <a href="#quizSection">測驗</a>
+    <a href="#compareSection">兩卷對照</a>
     <a href="#refs">推薦書報</a>
     <button type="button" data-start-tour>新手導覽</button>
   </div>
 </nav>
 
-<section class="learn" id="learnSection">
-  <h2>慢慢記起來 — 學習模式</h2>
-  <p class="intro">每天一卷就好：<strong>看書名 → 回想主題 → 翻開確認</strong>。</p>
-  <div class="learn-grid">
-    <div class="panel">
-      <p class="step">第一步 · 今日一卷（依年代順序推進）</p>
-      <div id="dailyBox"></div>
-      <div class="quiz-actions">
-        <button type="button" class="btn primary" id="dailyFlash">用這卷開始閃卡</button>
-        <button type="button" class="btn" id="dailyDone">標為已讀 ✓</button>
-      </div>
-      <p class="step" style="margin-top:16px">今日複習佇列</p>
-      <div id="dueBox"></div>
-    </div>
-    <div class="panel flash" id="flashPanel">
-      <p class="step">第二步 · 閃卡（先回想，再翻開）</p>
-      <div id="flashBox"></div>
-    </div>
-  </div>
-  <div class="panel" style="margin-top:14px">
-    <p class="step">27 天複習計畫（一天一卷，依年代順序）</p>
-    <div id="planBox"></div>
-    <div class="quiz-actions">
-      <button type="button" class="btn primary" id="planStart">從今天開始／重新開始</button>
-    </div>
-  </div>
-  <div class="panel" style="margin-top:14px">
-    <p class="step">第三步 · 年代故事線（把相近年代串成一段故事）</p>
-    <p style="font-size:15px;margin:6px 0 0;line-height:1.7">新約不是 27 本孤立的書，而是一段約 60 年的故事。點任一階段，看當時發生什麼事、為什麼會寫下這些書。</p>
-    <div id="storyBox"></div>
-  </div>
-</section>
 
 <div class="wrap" id="booksSection">
   <div class="quick-books">
@@ -383,22 +351,6 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
     </div>
     <div class="chips" id="catChips">
       <span class="chips-label">類別</span>
-    </div>
-    <div class="chips" id="statusChips">
-      <span class="chips-label">閱讀狀態（進度存在此瀏覽器）</span>
-    </div>
-    <div class="progress-bar-wrap" id="progressWrap">
-      <div class="pb-top"><span id="progressText"><b>已讀 0 / 27 卷</b> · 完成 0%</span><span id="favText" style="color:var(--muted)">收藏 0 卷</span></div>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="pb-actions">
-        <button type="button" id="exportData">匯出進度與筆記</button>
-        <button type="button" id="exportBackup">匯出備份檔</button>
-        <button type="button" id="importBackup">匯入備份檔</button>
-        <input type="file" id="importFile" accept="application/json,.json" hidden>
-        <button type="button" id="clearProgress">清除全部進度</button>
-        <span id="importMsg" style="font-size:13px;color:var(--muted)"></span>
-      </div>
-      <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">進度、收藏與筆記只存在這台裝置的瀏覽器本機（localStorage），重新整理後仍保留；換裝置或清除瀏覽資料會消失，重要筆記請用「匯出備份檔」保存，換裝置時再用「匯入備份檔」接續。</p>
     </div>
     <div class="meta-row">
       <p id="resultMeta">顯示 <b>27</b> 卷 · 依寫作年代排列</p>
@@ -430,30 +382,6 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
   </div>
 </section>
 
-<section class="feature" id="quizSection">
-  <h2>主題測驗 — 複習 27 卷</h2>
-  <p class="intro">共 10 題，點答案馬上知道對錯；答錯會自動進錯題本。</p>
-  <div class="panel" id="quizPanel">
-    <div class="quiz-meta"><span id="quizProgress">第 0 / 10 題</span><span id="quizScore">得分 0</span><span id="quizStreak">連對 0</span></div>
-    <div id="quizBody">
-      <p class="quiz-q">準備好了嗎？按下「開始測驗」，用你剛讀過的主題與年代來挑戰。</p>
-    </div>
-    <div class="quiz-feedback" id="quizFeedback"></div>
-    <div class="quiz-actions">
-      <button type="button" class="btn primary" id="quizStart">開始測驗</button>
-      <button type="button" class="btn" id="quizNext" style="display:none">下一題 →</button>
-      <button type="button" class="btn" id="quizRestart" style="display:none">重新開始</button>
-    </div>
-    <div style="border-top:1px dashed var(--line);margin-top:16px;padding-top:14px">
-      <p class="step">測驗錯題本</p>
-      <div id="wrongBox"></div>
-      <div class="quiz-actions">
-        <button type="button" class="btn primary" id="wrongPractice">只練錯題</button>
-        <button type="button" class="btn" id="wrongClear">清除錯題本</button>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="refs" id="refs">
   <h2>參考書報 — 李常受 · 倪柝聲</h2>
@@ -641,14 +569,7 @@ function readingHtml(b){
   h+='<p style="color:var(--muted)">書名與冊次依台灣福音書房／水流職事站書目核對；標「相關閱讀」者為主題相關書報，不是該卷專書。完整書目見頁尾「參考書報」區。</p></div>';
   return h;
 }
-var LSKEY="nt27-user-v2";
-var user={done:{},fav:{},notes:{},srs:{},learnStart:"",planStart:"",wrong:[]};
-try{var raw=localStorage.getItem(LSKEY); if(raw){var parsed=JSON.parse(raw); if(parsed) user=Object.assign(user,parsed);}}catch(e){}
-if(!Array.isArray(user.wrong)) user.wrong=[];
-if(!user.learnStart){user.learnStart=new Date().toISOString().slice(0,10); saveUser();}
-function saveUser(){try{localStorage.setItem(LSKEY,JSON.stringify(user));}catch(e){}}
-function srsOf(id){if(!user.srs[id]) user.srs[id]={level:0,due:0,seen:0}; return user.srs[id];}
-var state={q:"",period:"all",cat:"全部",status:"all",sort:"chrono",open:{}};
+var state={q:"",period:"all",cat:"全部",sort:"chrono",open:{}};
 var listEl=document.getElementById("list");
 var emptyEl=document.getElementById("empty");
 var metaEl=document.getElementById("resultMeta");
@@ -670,20 +591,6 @@ function renderPeriods(){
   var btns=document.querySelectorAll("[data-period]");
   for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){state.period=this.getAttribute("data-period");render();});}
 }
-var STATUS_OPTS=[["all","全部狀態"],["fav","★ 只看收藏"],["unread","只看未讀"],["read","只看已讀"],["note","有筆記"]];
-function renderStatus(){
-  var html='<span class="chips-label">閱讀狀態（進度存在此瀏覽器）</span>';
-  STATUS_OPTS.forEach(function(o){html+='<button type="button" class="chip'+(state.status===o[0]?" active":"")+'" data-status="'+o[0]+'">'+o[1]+'</button>';});
-  document.getElementById("statusChips").innerHTML=html;
-  var btns=document.querySelectorAll("[data-status]");
-  for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){state.status=this.getAttribute("data-status");render();});}
-  var doneN=BOOKS.filter(function(b){return user.done[b.id];}).length;
-  var favN=BOOKS.filter(function(b){return user.fav[b.id];}).length;
-  var pct=Math.round(doneN/27*100);
-  document.getElementById("progressText").innerHTML="<b>已讀 "+doneN+" / 27 卷</b> · 完成 "+pct+"%";
-  document.getElementById("favText").textContent="收藏 "+favN+" 卷 · 筆記 "+BOOKS.filter(function(b){return (user.notes[b.id]||"").trim();}).length+" 卷";
-  document.getElementById("progressFill").style.width=pct+"%";
-}
 function bgOf(b){return BG[b.id]||{place:"不確定",to:"—",bg:"—",kw:"",hook:""};}
 function neighbors(b){
   var sorted=BOOKS.slice().sort(function(a,c){return a.ys-c.ys||a.id-c.id;});
@@ -691,7 +598,7 @@ function neighbors(b){
   return {prev:sorted[i-1]||null,next:sorted[i+1]||null};
 }
 function openBook(id){
-  state.q=""; state.period="all"; state.cat="全部"; state.status="all"; state.open[id]=true;
+  state.q=""; state.period="all"; state.cat="全部"; state.open[id]=true;
   var search=document.getElementById("search"); if(search) search.value="";
   render();
   var card=document.getElementById("card-"+id);
@@ -713,10 +620,6 @@ function filtered(){
   var arr=BOOKS.filter(function(b){
     if(state.period!=="all"&&b.period!==state.period)return false;
     if(state.cat!=="全部"&&b.cat!==state.cat)return false;
-    if(state.status==="fav"&&!user.fav[b.id])return false;
-    if(state.status==="unread"&&user.done[b.id])return false;
-    if(state.status==="read"&&!user.done[b.id])return false;
-    if(state.status==="note"&&!(user.notes[b.id]||"").trim())return false;
     if(state.q){
       var bgx=bgOf(b); var hay=b.name+" "+b.theme+" "+b.content+" "+b.author+" "+b.cat+" "+b.outline.join(" ")+" "+bgx.kw+" "+bgx.bg+" "+bgx.to;
       if(hay.indexOf(state.q)===-1)return false;
@@ -728,7 +631,7 @@ function filtered(){
 }
 
 function render(){
-  renderPeriods();renderCats();renderStatus(); if(typeof renderLearn==='function') renderLearn();
+  renderPeriods();renderCats();
   document.getElementById("sortChrono").classList.toggle("active",state.sort==="chrono");
   document.getElementById("sortCanon").classList.toggle("active",state.sort==="canon");
   var arr=filtered();
@@ -745,7 +648,7 @@ function render(){
       +'<span class="card-head-top"><span class="title-block"><span class="book-name">'+hl(b.name)+'</span>'
       +'<span class="book-sub" style="display:block">作者：'+hl(b.author)+' · 共 '+b.ch+' 章 · 聖經原有順序第 '+b.canon+' 卷 · 年代順序第 '+b.id+' 卷</span></span>'
       +'<span class="chevron">⌄</span></span>'
-      +'<span class="badges">'+(user.done[b.id]?'<span class="badge done-badge">✓ 已讀</span>':"")+(user.fav[b.id]?'<span class="badge fav-badge">★ 收藏</span>':"")+'<span class="badge year">'+esc(b.year)+'</span><span class="badge cat">'+b.cat+'</span><span class="badge">'+p.name+' · '+p.years+'</span></span>'
+      +'<span class="badges"><span class="badge year">'+esc(b.year)+'</span><span class="badge cat">'+b.cat+'</span><span class="badge">'+p.name+' · '+p.years+'</span></span>'
       +'<span class="theme" style="display:block">'+hl(b.theme)+'</span>'
       +'</button>'
       +'<div class="detail">'
@@ -762,9 +665,6 @@ function render(){
       +'<div class="facts"><div class="fact"><span>寫作年代（恢復本）</span><b>'+esc(b.year)+'</b></div><div class="fact"><span>作者</span><b>'+esc(b.author)+'</b></div><div class="fact"><span>章數</span><b>'+b.ch+' 章</b></div><div class="fact"><span>時期</span><b>'+p.full+'</b></div></div>'
       +'<div id="reading-'+b.id+'">'+readingHtml(b)+'</div>'
       +'<div class="neighbor">'+(nb.prev?'<button type="button" data-open-book="'+nb.prev.id+'">← 前一卷（年代）：'+nb.prev.name+'（'+nb.prev.year+'）</button>':'<span>← 年代順序的第一卷</span>')+(nb.next?'<button type="button" data-open-book="'+nb.next.id+'">下一卷（年代）：'+nb.next.name+'（'+nb.next.year+'） →</button>':'<span>年代順序的最後一卷 →</span>')+'</div>'
-      +'<div class="book-actions"><label class="'+(user.done[b.id]?"done-on":"")+'"><input type="checkbox" data-done="'+b.id+'" '+(user.done[b.id]?"checked":"")+'> 已讀完這卷</label>'
-      +'<button type="button" class="fav-btn '+(user.fav[b.id]?"fav-on":"")+'" data-fav="'+b.id+'">'+(user.fav[b.id]?"★ 已收藏":"☆ 收藏")+'</button></div>'
-      +'<div class="note-area"><label for="note-'+b.id+'">我的筆記（存在此瀏覽器）</label><textarea id="note-'+b.id+'" data-note="'+b.id+'" placeholder="寫下一句最有感覺的話、或這卷的主題…">'+esc(user.notes[b.id]||"")+'</textarea><div class="note-hint">打字即自動保存，重新整理不會消失。</div></div>'
       +'</div></div></article>';
   });
   listEl.innerHTML=html;
@@ -780,9 +680,6 @@ function render(){
   var quickGrid=document.getElementById("quickBookGrid");
   if(quickGrid&&!quickGrid.children.length){quickGrid.innerHTML=BOOKS.slice().sort(function(x,y){return x.ys-y.ys||x.id-y.id;}).map(function(b){return '<button type="button" data-open-book="'+b.id+'">'+esc(b.name)+'</button>';}).join("");bindOpenButtons(quickGrid);}
   listEl.querySelectorAll("[data-jump-section]").forEach(function(btn){btn.addEventListener("click",function(){var el=document.getElementById(btn.getAttribute("data-jump-section"));if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});});
-  var ds=document.querySelectorAll("[data-done]"); for(var d=0;d<ds.length;d++){ds[d].addEventListener("change",function(){var id=this.getAttribute("data-done"); user.done[id]=this.checked; if(this.checked){var sr=srsOf(id); if(!sr.seen){sr.seen=1; sr.level=Math.max(sr.level,1); sr.due=Date.now()+3*86400000;}} saveUser(); state.open[id]=true; render();});}
-  var fs=document.querySelectorAll("[data-fav]"); for(var f=0;f<fs.length;f++){fs[f].addEventListener("click",function(){var id=this.getAttribute("data-fav"); user.fav[id]=!user.fav[id]; saveUser(); state.open[id]=true; render();});}
-  var ns=document.querySelectorAll("[data-note]"); for(var n=0;n<ns.length;n++){ns[n].addEventListener("input",function(){var id=this.getAttribute("data-note"); user.notes[id]=this.value; saveUser(); renderStatus();}); ns[n].addEventListener("click",function(ev){ev.stopPropagation();});}
 }
 
 document.getElementById("search").addEventListener("input",function(){state.q=this.value.trim();render();});
@@ -790,7 +687,7 @@ document.getElementById("sortChrono").addEventListener("click",function(){state.
 document.getElementById("sortCanon").addEventListener("click",function(){state.sort="canon";render();});
 document.getElementById("expandAll").addEventListener("click",function(){BOOKS.forEach(function(b){state.open[b.id]=true;});render();});
 document.getElementById("collapseAll").addEventListener("click",function(){state.open={};render();});
-function clearAllFilters(){state.q="";state.period="all";state.cat="全部";state.status="all";document.getElementById("search").value="";render();}
+function clearAllFilters(){state.q="";state.period="all";state.cat="全部";document.getElementById("search").value="";render();}
 document.getElementById("clearBtn").addEventListener("click",clearAllFilters);
 document.getElementById("clearFilters").addEventListener("click",clearAllFilters);
 
@@ -834,229 +731,11 @@ document.getElementById("cmpA").addEventListener("change",renderCompare);
 document.getElementById("cmpB").addEventListener("change",renderCompare);
 renderCompare();
 
-/* ===== Export / Clear ===== */
-document.getElementById("exportData").addEventListener("click",function(){
-var lines=["恢復本新約統整 — 我的進度與筆記","","已讀："+BOOKS.filter(function(b){return user.done[b.id];}).map(function(b){return b.name;}).join("、")];
-BOOKS.forEach(function(b){var n=(user.notes[b.id]||"").trim(); if(n) lines.push("",""+n); if(user.fav[b.id]) lines.push("★ 收藏："+b.name);});
-var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
-var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="新約進度與筆記.txt"; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-});
-document.getElementById("exportBackup").addEventListener("click",function(){
-var payload={app:"recovery-new-testament",version:1,exportedAt:new Date().toISOString(),user:user};
-var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});
-var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="新約複習進度備份.json"; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-});
-document.getElementById("importBackup").addEventListener("click",function(){document.getElementById("importFile").click();});
-document.getElementById("importFile").addEventListener("change",function(){
-var file=this.files&&this.files[0], msg=document.getElementById("importMsg"); if(!file)return;
-var reader=new FileReader();
-reader.onload=function(){
-try{
-var data=JSON.parse(reader.result), incoming=data&&data.user?data.user:data;
-if(!incoming||typeof incoming!=="object"||!incoming.done||!incoming.notes) throw new Error("bad backup");
-if(!confirm("匯入會取代目前這台裝置的進度、收藏、筆記、錯題本與複習紀錄，確定嗎？")){msg.textContent="已取消匯入。";return;}
-user={done:incoming.done||{},fav:incoming.fav||{},notes:incoming.notes||{},srs:incoming.srs||{},learnStart:incoming.learnStart||new Date().toISOString().slice(0,10),planStart:incoming.planStart||"",wrong:Array.isArray(incoming.wrong)?incoming.wrong:[]};
-saveUser(); render(); if(typeof renderWrong==="function")renderWrong();
-msg.textContent="匯入完成，進度已接續。";
-}catch(e){msg.textContent="匯入失敗：這不是有效的進度備份檔。";}
-};
-reader.readAsText(file); this.value="";
-});
-document.getElementById("clearProgress").addEventListener("click",function(){
-if(this.getAttribute("data-arm")){user={done:{},fav:{},notes:{},srs:{},learnStart:new Date().toISOString().slice(0,10),planStart:"",wrong:[]}; saveUser(); this.removeAttribute("data-arm"); this.textContent="清除全部進度"; render(); if(typeof renderWrong==="function")renderWrong();}
-else{this.setAttribute("data-arm","1"); this.textContent="再按一次確認清除（進度、收藏、筆記、複習紀錄）"; setTimeout(function(){var el=document.getElementById("clearProgress"); el.removeAttribute("data-arm"); el.textContent="清除全部進度";},4000);}
-});
-
-/* ===== Quiz ===== */
-var quiz={list:[],i:0,score:0,streak:0,answered:false};
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
-function makeQuiz(sourceBooks){
-var pool=shuffle((sourceBooks&&sourceBooks.length?sourceBooks:BOOKS).slice()); quiz.list=[];
-var total=Math.min(10,pool.length);
-for(var k=0;k<total;k++){
-var b=pool[k], type=k%3, opts, ans, q, typeLabel;
-var others=shuffle(BOOKS.filter(function(x){return x.id!==b.id;})).slice(0,3);
-if(type===0){typeLabel="看主題猜書卷"; q="主題：「"+b.theme+"」——這是哪一卷？"; ans=b.name; opts=others.map(function(x){return x.name;});}
-else if(type===1){typeLabel="看書卷猜年代"; q="《"+b.name+"》依恢復本書介，寫於何時？"; ans=b.year; opts=others.map(function(x){return x.year;});}
-else{typeLabel="看書卷猜主題"; q="《"+b.name+"》的恢復本主題是？"; ans=b.theme; opts=others.map(function(x){return x.theme;});}
-opts=shuffle(opts.concat([ans])); opts=Array.from(new Set(opts));
-quiz.list.push({b:b,typeLabel:typeLabel,q:q,ans:ans,opts:opts});
-}
-quiz.i=0; quiz.score=0; quiz.streak=0;
-}
-function showQuiz(){
-var fb=document.getElementById("quizFeedback"); fb.className="quiz-feedback"; fb.textContent="";
-document.getElementById("quizNext").style.display="none";
-if(quiz.i>=quiz.list.length){
-document.getElementById("quizBody").innerHTML='<p class="quiz-q">測驗完成！你答對了 <b>'+quiz.score+' / '+quiz.list.length+'</b> 題。</p><p style="font-size:15px;line-height:1.7">'+(quiz.score>=8?"很穩！再用閃卡模式把還不熟的幾卷補上就好。":quiz.score>=5?"不錯，建議回到上方閃卡，把答錯的書卷標成「還不熟」，它們會優先再出現。":"沒關係，這正是學習模式的用途：先用每日一卷慢慢讀，再回來測一次。")+'</p>';
-document.getElementById("quizProgress").textContent="完成 "+quiz.list.length+" / "+quiz.list.length+" 題";
-document.getElementById("quizRestart").style.display=""; document.getElementById("quizStart").style.display="none";
-return;
-}
-var item=quiz.list[quiz.i]; quiz.answered=false;
-document.getElementById("quizProgress").textContent="第 "+(quiz.i+1)+" / "+quiz.list.length+" 題";
-document.getElementById("quizScore").textContent="得分 "+quiz.score;
-document.getElementById("quizStreak").textContent="連對 "+quiz.streak;
-var h='<p class="quiz-type">'+item.typeLabel+'</p><p class="quiz-q">'+esc(item.q)+'</p><div class="quiz-opts">';
-item.opts.forEach(function(o){h+='<button type="button" class="quiz-opt" data-opt="'+esc(o)+'">'+esc(o)+'</button>';});
-h+='</div>';
-document.getElementById("quizBody").innerHTML=h;
-var btns=document.querySelectorAll(".quiz-opt");
-for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){
-if(quiz.answered) return; quiz.answered=true;
-var pick=this.getAttribute("data-opt"), ok=pick===item.ans;
-var all=document.querySelectorAll(".quiz-opt");
-for(var j=0;j<all.length;j++){all[j].disabled=true; if(all[j].getAttribute("data-opt")===item.ans) all[j].classList.add("correct"); else if(all[j]===this&&!ok) all[j].classList.add("wrong");}
-if(ok){quiz.score++; quiz.streak++; user.wrong=user.wrong.filter(function(w){return !(w.id===item.b.id&&w.q===item.q);});}
-else{quiz.streak=0; var found=null; user.wrong.forEach(function(w){if(w.id===item.b.id&&w.q===item.q)found=w;});
-if(found){found.pick=pick; found.count=(found.count||1)+1; found.at=new Date().toISOString();}
-else user.wrong.unshift({id:item.b.id,book:item.b.name,typeLabel:item.typeLabel,q:item.q,ans:item.ans,pick:pick,count:1,at:new Date().toISOString()});}
-saveUser(); renderWrong();
-var bgx=bgOf(item.b);
-fb.className="quiz-feedback show "+(ok?"ok":"no");
-fb.innerHTML=(ok?"✓ 答對了！":"✗ 正確答案：<b>"+esc(item.ans)+"</b>")+"<br>《"+esc(item.b.name)+"》"+esc(item.b.year)+" · 記憶關鍵詞："+esc(bgx.kw)+"——"+esc(bgx.hook);
-document.getElementById("quizScore").textContent="得分 "+quiz.score;
-document.getElementById("quizStreak").textContent="連對 "+quiz.streak;
-document.getElementById("quizNext").style.display=""; document.getElementById("quizNext").textContent=quiz.i===quiz.list.length-1?"看結果 →":"下一題 →";
-});}
-}
-document.getElementById("quizStart").addEventListener("click",function(){makeQuiz(); this.style.display="none"; document.getElementById("quizRestart").style.display=""; showQuiz();});
-document.getElementById("quizRestart").addEventListener("click",function(){makeQuiz(); showQuiz();});
-document.getElementById("quizNext").addEventListener("click",function(){quiz.i++; showQuiz();});
-function renderWrong(){
-var box=document.getElementById("wrongBox"); if(!box)return;
-if(!user.wrong.length){box.innerHTML='<p style="margin:6px 0;font-size:14.5px;color:var(--muted)">目前沒有錯題。測驗答錯的題目會自動收進來，之後可以只練錯題。</p>';return;}
-box.innerHTML=user.wrong.map(function(w){
-return '<div class="wrong-item"><p><b>'+esc(w.book||"")+'</b> · '+esc(w.typeLabel||"")+' · 錯 '+(w.count||1)+' 次</p><p>'+esc(w.q||"")+'</p><p class="meta">你的答案：'+esc(w.pick||"")+'<br>正確答案：<b>'+esc(w.ans||"")+'</b></p><button type="button" class="btn" data-open-book="'+w.id+'">打開這卷複習</button></div>';
-}).join("");
-bindOpenButtons(box);
-}
-document.getElementById("wrongPractice").addEventListener("click",function(){
-if(!user.wrong.length){document.getElementById("wrongBox").innerHTML='<p style="margin:6px 0;font-size:14.5px;color:var(--muted)">目前沒有錯題可練，先完成一次測驗。</p>';return;}
-var ids={}; user.wrong.forEach(function(w){ids[w.id]=true;});
-makeQuiz(BOOKS.filter(function(b){return ids[b.id];}));
-document.getElementById("quizStart").style.display="none"; document.getElementById("quizRestart").style.display=""; showQuiz();
-document.getElementById("quizPanel").scrollIntoView({behavior:"smooth",block:"start"});
-});
-document.getElementById("wrongClear").addEventListener("click",function(){user.wrong=[];saveUser();renderWrong();});
-renderWrong();
-
-/* ===== Learn: daily + SRS flashcards + story ===== */
-var INTERVALS=[1,3,7,14,30];
-function chronoBooks(){return BOOKS.slice().sort(function(a,b){return a.ys-b.ys||a.id-b.id;});}
-function todayIndex(){
-var start=new Date(user.learnStart+"T00:00:00"); var now=new Date(); now.setHours(0,0,0,0);
-var diff=Math.floor((now-start)/86400000); if(diff<0)diff=0; return diff%27;
-}
-function dailyBook(){
-var sorted=chronoBooks();
-var firstUnread=sorted.find(function(b){return!user.done[b.id];});
-return firstUnread||sorted[todayIndex()];
-}
-function dueBooks(){
-var now=Date.now();
-return chronoBooks().filter(function(b){var s=srsOf(b.id); return s.seen&&s.due<=now;})
-.sort(function(a,b){return srsOf(a.id).due-srsOf(b.id).due;});
-}
-var flash={queue:[],idx:0,flipped:false,current:null,total:0,retry:[]};
-function buildFlashQueue(startId){
-var now=Date.now(), sorted=chronoBooks();
-var due=dueBooks();
-var fresh=sorted.filter(function(b){return!srsOf(b.id).seen;});
-var q=due.concat(fresh);
-if(startId){var target=bookById(startId); q=[target].concat(q.filter(function(b){return b.id!==startId;}));}
-flash.queue=q; flash.idx=0; flash.total=q.length; flash.retry=[];
-}
-function planDateText(start,offset){
-var d=new Date(start+"T00:00:00"); d.setDate(d.getDate()+offset);
-return (d.getMonth()+1)+"/"+d.getDate();
-}
-function renderPlan(){
-var box=document.getElementById("planBox"); if(!box)return;
-var sorted=chronoBooks();
-if(!user.planStart){
-box.innerHTML='<p style="margin:6px 0;font-size:15px;line-height:1.7">按下「從今天開始」後，網站會依年代順序排好 27 天：每天一卷，點任一天可直接打開該卷；標為已讀後會顯示完成。</p>';
-return;
-}
-var start=new Date(user.planStart+"T00:00:00"), now=new Date(); now.setHours(0,0,0,0);
-var day=Math.floor((now-start)/86400000)+1; if(day<1)day=1;
-var doneN=sorted.filter(function(b){return user.done[b.id];}).length;
-var todayBook=day<=27?sorted[day-1]:null;
-var h='<p style="margin:6px 0;font-size:15px;line-height:1.7">計畫開始：'+esc(user.planStart)+' · 已完成 <b>'+doneN+' / 27 卷</b>'+(todayBook?' · 今天是第 <b>'+day+'</b> 天：<b>'+esc(todayBook.name)+'</b>':' · 27 天計畫已結束，可重新開始或用閃卡複習。')+'</p><div class="plan-grid">';
-sorted.forEach(function(b,i){
-h+='<button type="button" class="plan-day'+(i+1===day?' today':'')+(user.done[b.id]?' done':'')+'" data-open-book="'+b.id+'"><span>第 '+(i+1)+' 天 · '+planDateText(user.planStart,i)+(user.done[b.id]?' · ✓ 已讀':'')+'</span><b>'+esc(b.name)+'</b><span>'+esc(b.year)+'</span></button>';
-});
-box.innerHTML=h+'</div>'; bindOpenButtons(box);
-}
-function renderLearn(){
-var dailyEl=document.getElementById("dailyBox"), dueEl=document.getElementById("dueBox"), storyEl=document.getElementById("storyBox");
-if(!dailyEl) return;
-var d=dailyBook(), bgx=bgOf(d), nb=neighbors(d);
-dailyEl.innerHTML='<div class="big-book">'+esc(d.name)+'</div><p style="margin:0;font-size:15px;color:var(--muted)">'+esc(d.year)+' · '+esc(d.author)+' · 年代順序第 '+d.id+' 卷 / 27</p>'
-+'<div class="kw-box"><div class="kw">'+esc(bgx.kw)+'</div><div class="hook">'+esc(bgx.hook)+'</div></div>'
-+'<p style="font-size:15px;line-height:1.7;margin:0"><strong>主題：</strong>'+esc(d.theme)+'</p><div class="quiz-actions"><button type="button" class="btn primary" data-open-book="'+d.id+'">打開本卷重點與綱目</button></div>'
-+'<div class="neighbor">'+(nb.prev?'<button type="button" data-open-book="'+nb.prev.id+'">← 前一卷：'+esc(nb.prev.name)+'</button>':'<span>← 第一卷</span>')+(nb.next?'<button type="button" data-open-book="'+nb.next.id+'">下一卷：'+esc(nb.next.name)+' →</button>':'<span>最後一卷 →</span>')+'</div>';
-bindOpenButtons(dailyEl);
-renderPlan();
-var due=dueBooks();
-var seenN=BOOKS.filter(function(b){return srsOf(b.id).seen;}).length;
-var mastered=BOOKS.filter(function(b){return srsOf(b.id).level>=3;}).length;
-if(due.length){dueEl.innerHTML='<p style="margin:0;font-size:15px">今天有 <b>'+due.length+' 卷</b>到期要複習（已學 '+seenN+' 卷 · 熟練 '+mastered+' 卷）：</p><div class="due-chips">'+due.map(function(b){return '<button type="button" data-open-book="'+b.id+'">'+esc(b.name)+'</button>';}).join("")+'</div>';}
-else dueEl.innerHTML='<p style="margin:0;font-size:15px">今天沒有到期的複習（已學 '+seenN+' 卷 · 熟練 '+mastered+' 卷）。用右邊閃卡學新的一卷即可；標「還不熟」的，明天就會再出現。</p>';
-bindOpenButtons(dueEl);
-if(storyEl){
-var sh="";
-PERIODS.forEach(function(pp){var st=STORIES[pp.id]; var booksIn=chronoBooks().filter(function(b){return b.period===pp.id;});
-sh+='<div class="story'+(state.period===pp.id?' active':'')+'" data-story-period="'+pp.id+'" role="button" tabindex="0" aria-label="篩選'+esc(pp.full)+'"><h3>'+esc(pp.full)+'（'+esc(pp.years)+'）</h3><p>'+esc(st.story)+'</p><p style="color:var(--muted)">'+esc(st.ctx)+'</p><div class="due-chips">'+booksIn.map(function(b){return '<button type="button" data-open-book="'+b.id+'">'+b.id+'. '+esc(b.name)+'</button>';}).join("")+'</div></div>';});
-storyEl.innerHTML=sh;
-bindOpenButtons(storyEl);
-var stories=storyEl.querySelectorAll("[data-story-period]");
-for(var si=0;si<stories.length;si++){(function(el){function go(){state.period=el.getAttribute("data-story-period");render();var periods=document.getElementById("periods");if(periods)periods.scrollIntoView({behavior:"smooth",block:"start"});}el.addEventListener("click",go);el.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}});})(stories[si]);}
-}
-if(!flash.current) renderFlashIdle();
-}
-function renderFlashIdle(){
-var el=document.getElementById("flashBox"); if(!el) return;
-el.innerHTML='<div class="flash-front"><p style="font-size:16px;line-height:1.7">按下開始，先只看書名與年代，<br>在心裡說出它的主題與背景，再翻開對答案。</p></div><div class="quiz-actions" style="justify-content:center"><button type="button" class="btn primary" id="flashStart">開始閃卡</button></div>';
-document.getElementById("flashStart").addEventListener("click",function(){buildFlashQueue(); showFlash();});
-}
-function showFlash(){
-var el=document.getElementById("flashBox");
-if(flash.idx>=flash.queue.length){flash.current=null; el.innerHTML='<div class="flash-front"><div class="fname" style="font-size:26px">這一輪完成了</div><p style="font-size:15px">本輪共 '+flash.total+' 張'+(flash.retry.length?'，其中 '+flash.retry.length+' 卷標為還不熟，明天會再出現':'')+'；「記住了」的會延後複習。</p></div><div class="quiz-actions" style="justify-content:center"><button type="button" class="btn primary" id="flashAgain">再來一輪</button></div>'; document.getElementById("flashAgain").addEventListener("click",function(){buildFlashQueue(); showFlash();}); renderLearnCountsOnly(); return;}
-var b=flash.queue[flash.idx]; flash.current=b; flash.flipped=false;
-var nb=neighbors(b), bgx=bgOf(b);
-el.innerHTML='<div class="flash-front"><div class="fname">'+esc(b.name)+'</div><div class="fyear">'+esc(b.year)+' · '+esc(b.author)+'</div>'
-+'<p style="font-size:14px;color:var(--muted)">第 '+(flash.idx+1)+' / '+flash.total+' 張 · 前一卷：'+(nb.prev?esc(nb.prev.name):"—")+' · 下一卷：'+(nb.next?esc(nb.next.name):"—")+'</p>'
-+'<p style="font-size:16px">先回想：這卷的主題是什麼？為什麼寫？</p>'
-+'<button type="button" class="btn gold" id="flashFlip">翻開看主題與背景</button></div>'
-+'<div class="flash-back" id="flashBack">'
-+'<div class="kw-box"><div class="kw">'+esc(bgx.kw)+'</div><div class="hook">'+esc(bgx.hook)+'</div></div>'
-+'<p style="font-size:15.5px;line-height:1.75;margin:0 0 6px"><strong>主題：</strong>'+esc(b.theme)+'</p>'
-+'<p style="font-size:15px;line-height:1.75;margin:0 0 6px"><strong>背景：</strong>'+esc(bgx.bg)+'（著地：'+esc(bgx.place)+'；受者：'+esc(bgx.to)+'）</p>'
-+'<p style="font-size:15px;line-height:1.75;margin:0"><strong>主要內容：</strong>'+esc(b.content)+'</p>'
-+'<div class="quiz-actions"><button type="button" class="btn primary" id="flashKnow">✓ 記住了</button><button type="button" class="btn" id="flashDont">還不熟</button></div></div>';
-document.getElementById("flashFlip").addEventListener("click",function(){document.getElementById("flashBack").classList.add("show"); this.style.display="none"; flash.flipped=true;});
-document.getElementById("flashKnow").addEventListener("click",function(){markFlash(true);});
-document.getElementById("flashDont").addEventListener("click",function(){markFlash(false);});
-}
-function renderLearnCountsOnly(){ renderLearn(); renderStatus(); }
-function markFlash(known){
-var b=flash.current; if(!b) return;
-var s=srsOf(b.id); s.seen=1;
-if(known){s.level=Math.min(4,s.level+1); s.due=Date.now()+INTERVALS[s.level]*86400000; flash.idx++;}
-else{s.level=0; s.due=Date.now()+86400000; if(flash.retry.indexOf(b.id)===-1)flash.retry.push(b.id); flash.idx++;}
-saveUser(); renderLearn(); showFlash();
-}
-document.getElementById("planStart").addEventListener("click",function(){user.planStart=new Date().toISOString().slice(0,10);saveUser();render();document.getElementById("planBox").scrollIntoView({behavior:"smooth",block:"center"});});
-document.getElementById("dailyFlash").addEventListener("click",function(){buildFlashQueue(dailyBook().id); showFlash(); document.getElementById("flashPanel").scrollIntoView({behavior:"smooth",block:"center"});});
-document.getElementById("dailyDone").addEventListener("click",function(){var d=dailyBook(); user.done[d.id]=true; var s=srsOf(d.id); if(!s.seen){s.seen=1;s.level=1;s.due=Date.now()+3*86400000;} saveUser(); render();});
 var TOUR_STEPS=[
-{target:".hero",title:"歡迎來複習新約 27 卷",text:"先看年代與主題，再翻開《新約聖經恢復本》讀經文、註解與書介，最後用閃卡或測驗檢核。"},
-{target:"#learnSection",title:"先從今日一卷開始",text:"每天看一卷，先回想主題，再用閃卡確認。也可以開啟 27 天複習計畫，一天一卷。"},
-{target:"#booksSection",title:"查任何一卷",text:"可以用搜尋、時期和類別找書卷；點上方書名可快速進入每一卷，看重點、段落、寫作背景和推薦書報。"},
-{target:"#progressWrap",title:"進度會自動保存",text:"已讀、收藏、筆記和錯題都存在自己的瀏覽器。換裝置前，先匯出備份檔，再到新裝置匯入。"},
-{target:"#quizSection",title:"用測驗檢查記憶",text:"測驗共 10 題，答錯會進錯題本。之後按「只練錯題」，就能集中複習不熟的地方。"},
-{target:"#refs",title:"想深入時看推薦書報",text:"這裡整理了李常受弟兄與倪弟兄的相關書報。導覽結束，現在可以從今日一卷開始。"}
+{target:".hero",title:"歡迎查閱新約 27 卷",text:"先看年代與主題，再翻開《新約聖經恢復本》讀經文、註解與書介。"},
+{target:"#booksSection",title:"快速進入每一卷",text:"點書名可直接打開該卷，看本卷重點、綱目摘要、寫作背景和推薦書報；也可以搜尋或依時期、類別篩選。"},
+{target:"#compareSection",title:"兩卷對照",text:"任選兩卷並排比較年代、主題、複習摘要與寫作背景。"},
+{target:"#refs",title:"想深入時看推薦書報",text:"這裡整理了李常受弟兄與倪弟兄的相關書報。導覽結束，現在可以從第一卷開始查閱。"}
 ];
 var tourIndex=0;
 function clearTourFocus(){document.querySelectorAll(".tour-focus").forEach(function(el){el.classList.remove("tour-focus");});}
@@ -1071,14 +750,12 @@ document.getElementById("tourNext").textContent=tourIndex===TOUR_STEPS.length-1?
 if(target){target.classList.add("tour-focus");target.scrollIntoView({behavior:"smooth",block:"start"});}
 }
 function startTour(){tourIndex=0;document.getElementById("tourOverlay").classList.add("show");showTourStep();}
-function endTour(){document.getElementById("tourOverlay").classList.remove("show");clearTourFocus();try{localStorage.setItem("nt-tour-seen","1");}catch(e){}}
+function endTour(){document.getElementById("tourOverlay").classList.remove("show");clearTourFocus();}
 document.querySelectorAll("[data-start-tour]").forEach(function(btn){btn.addEventListener("click",startTour);});
 document.getElementById("tourSkip").addEventListener("click",endTour);
 document.getElementById("tourPrev").addEventListener("click",function(){if(tourIndex>0){tourIndex--;showTourStep();}});
 document.getElementById("tourNext").addEventListener("click",function(){if(tourIndex<TOUR_STEPS.length-1){tourIndex++;showTourStep();}else{endTour();openBook(1);}});
 document.getElementById("tourOverlay").addEventListener("click",function(ev){if(ev.target===this)endTour();});
-renderLearn();
-try{if(!localStorage.getItem("nt-tour-seen"))setTimeout(startTour,600);}catch(e){}
 </script>
 </body>
 </html>
