@@ -159,7 +159,7 @@ html[data-theme="dark"] mark{background:#7a5c14;color:#fff}
 .feature h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:30px 0 6px}
 .feature .intro{font-size:14.5px;color:var(--muted);margin:0 0 14px;line-height:1.7}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
-.journey-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.journey-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.journey-card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif}.journey-card p{font-size:14.5px;line-height:1.7}.letter-chips{display:flex;flex-wrap:wrap;gap:8px}.letter-chips button,.cross-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}.cross-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cross-chips button.active{background:#fce7f3;color:var(--ink);border-color:var(--accent)}.cross-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.cross-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.cross-card h3{margin:0 0 4px;font-family:"Noto Serif TC",serif}.cross-ref{color:var(--accent);font-weight:800}.cross-card p{font-size:14.5px;line-height:1.7}.gospel-tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 8px;vertical-align:middle;color:var(--muted)}.anno-details{margin:8px 0}.anno-details summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0}.anno-details p{margin:4px 0 8px}@media(max-width:760px){.journey-grid,.cross-grid{grid-template-columns:1fr}}
+.journey-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.journey-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.journey-card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif}.journey-card p{font-size:14.5px;line-height:1.7}.letter-chips{display:flex;flex-wrap:wrap;gap:8px}.letter-chips button,.cross-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}.cross-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cross-chips button.active{background:#fce7f3;color:var(--ink);border-color:var(--accent)}.cross-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.cross-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.cross-card h3{margin:0 0 4px;font-family:"Noto Serif TC",serif}.cross-ref{color:var(--accent);font-weight:800}.cross-card p{font-size:14.5px;line-height:1.7}.gospel-tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 8px;vertical-align:middle;color:var(--muted)}.anno-details{margin:8px 0}.anno-details summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0}.anno-details p{margin:4px 0 8px}.book-details{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;background:var(--surface)}.book-details summary{cursor:pointer;font-weight:800;padding:4px 0}.detail-note{color:var(--muted);font-size:13px;margin:4px 0 8px}@media(max-width:760px){.journey-grid,.cross-grid{grid-template-columns:1fr}}
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 @media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
 .compare-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
@@ -666,7 +666,7 @@ function leeRec(b){
 }
 function readingHtml(b){
   var lee=leeRec(b), nee=REC_NEE[b.id];
-  var h='<h4>推薦書報</h4><div class="reading">'
+  var h='<div class="reading">'
     +'<p><strong>李常受 · '+lee.level+'：</strong>'+lee.t+'——'+lee.why+'</p>';
   if(nee) h+='<p><strong>倪柝聲 · '+nee.kind+' · '+nee.level+'：</strong>'+nee.t+'——'+nee.why+'</p>';
   h+='<p style="color:var(--muted)">書名與冊次依台灣福音書房／水流職事站書目核對；標「相關閱讀」者為主題相關書報，不是該卷專書。完整書目見頁尾「推薦書報」區。</p></div>';
@@ -755,18 +755,16 @@ function render(){
       +'<span class="theme" style="display:block">'+hl(b.theme)+'</span>'
       +'</button>'
       +'<div class="detail">'
-      +'<div class="detail-nav"><button type="button" data-jump-section="focus-'+b.id+'">重點</button><button type="button" data-jump-section="segments-'+b.id+'">綱目</button><button type="button" data-jump-section="background-'+b.id+'">寫作背景</button><button type="button" data-jump-section="reading-'+b.id+'">推薦書報</button></div>'
       +'<div id="focus-'+b.id+'"><h4>本卷重點（恢復本書介主題）</h4><div class="focus-box"><div class="focus-theme">'+hl(b.theme)+'</div><div class="kw" style="font-weight:800;margin-top:8px">記憶關鍵詞：'+esc(bgx.kw)+'</div><div class="hook">'+esc(bgx.hook)+'</div></div>'
       +'<h4>複習摘要（依書介整理）</h4><p>'+hl(b.content)+'</p></div>'
-      +'<div id="segments-'+b.id+'"><h4>綱目摘要（依恢復本書介整理）</h4><div class="segment-list">'+b.outline.map(function(o,i){return '<div class="segment"><b>'+(i+1)+'</b><span>'+hl(o)+'</span></div>';}).join("")+'</div></div>'
-      +'<div id="background-'+b.id+'"><h4>寫作背景（依恢復本書介、書報與水流職事站資料；未定處標示不確定）</h4><div class="bg-grid">'
+      +'<details class="book-details" id="segments-'+b.id+'"><summary>綱目摘要（依恢復本書介整理）</summary><div class="segment-list">'+b.outline.map(function(o,i){return '<div class="segment"><b>'+(i+1)+'</b><span>'+hl(o)+'</span></div>';}).join("")+'</div></details>'
+      +'<details class="book-details" id="background-'+b.id+'"><summary>寫作背景</summary><p class="detail-note">依恢復本書介、書報與水流職事站資料；未定處標示不確定</p><div class="bg-grid">'
       +'<div class="bg-item"><span>作者</span>'+esc(b.author)+'</div>'
       +'<div class="bg-item"><span>著時（恢復本）</span>'+esc(b.year)+'</div>'
       +'<div class="bg-item"><span>著地</span>'+esc(bgx.place)+'</div>'
       +'<div class="bg-item"><span>受者</span>'+esc(bgx.to)+'</div>'
-      +'<div class="bg-item" style="grid-column:1/-1"><span>寫作背景／緣由</span>'+esc(bgx.bg)+'</div></div></div>'
-      +'<div class="facts"><div class="fact"><span>寫作年代（恢復本）</span><b>'+esc(b.year)+'</b></div><div class="fact"><span>作者</span><b>'+esc(b.author)+'</b></div><div class="fact"><span>章數</span><b>'+b.ch+' 章</b></div><div class="fact"><span>時期</span><b>'+p.full+'</b></div></div>'
-      +'<div id="reading-'+b.id+'">'+readingHtml(b)+'</div>'
+      +'<div class="bg-item" style="grid-column:1/-1"><span>寫作背景／緣由</span>'+esc(bgx.bg)+'</div></div></details>'
+      +'<details class="book-details" id="reading-'+b.id+'"><summary>推薦書報</summary>'+readingHtml(b)+'</details>'
       +'<div class="neighbor">'+(nb.prev?'<button type="button" data-open-book="'+nb.prev.id+'">← 前一卷（年代）：'+nb.prev.name+'（'+nb.prev.year+'）</button>':'<span>← 年代順序的第一卷</span>')+(nb.next?'<button type="button" data-open-book="'+nb.next.id+'">下一卷（年代）：'+nb.next.name+'（'+nb.next.year+'） →</button>':'<span>年代順序的最後一卷 →</span>')+'</div>'
       +'</div></div></article>';
   });
@@ -927,7 +925,7 @@ var GOSPEL_EVENTS=[
 {id:20,tag:"平行",ref:"可二1～12",point:"詳記四人抬著癱子、拆開屋頂，把他縋到主面前。",anno:"奴僕救主看見人的信心，先處理罪的問題，再叫人起來行走。"},
 {id:9,tag:"平行",ref:"路五17～26",point:"特別提到法利賽人和律法教師從各處來聚集，主的能力也在場醫治人。",anno:"人救主的赦罪顯明祂不只醫治外在疾病，也拯救人的深處。"},
 {id:23,tag:"另一事例",ref:"約五1～18",point:"畢士大池邊病了三十八年的人，重點在安息日爭議，沒有迦百農癱子的赦罪宣告。",anno:"神救主作生命，使無助的人得著醫治與更新。"}]},
-{name:"國度憲法的頒布",note:"一般稱登山寶訓；恢復本綱目作「國度憲法的頒布」（太五1～七29），路加作「教導門徒最高的道德」。兩者為平行教訓，是否同一場合不斷定；馬可、約翰未記。",items:[
+{name:"國度憲法的頒布",note:"恢復本綱目作「國度憲法的頒布」（太五1～七29），路加作「教導門徒最高的道德」。兩者為平行教訓，是否同一場合不斷定；馬可、約翰未記。",items:[
 {id:1,tag:"部分平行",ref:"太五1～七29",point:"篇幅最長，包含靈裏貧窮、諸天的國、成全律法、禱告、尋求父的國等教導。",anno:"這是諸天的國子民生活與性情的憲法，先尋求祂的國和祂的義。"},
 {id:20,tag:"未記",ref:"未記完整寶訓",point:"沒有國度憲法頒布的完整記載。",anno:"馬可較著重奴僕救主的行動與服事，不宜硬湊平行段落。"},
 {id:9,tag:"部分平行",ref:"路六17～49",point:"有四福與四禍，特別提到貧窮、飢餓、哭泣的人，也強調愛仇敵與憐憫。",anno:"人救主的教訓顯明神對卑微者的憐憫與價值的翻轉。"},
