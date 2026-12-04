@@ -516,27 +516,29 @@ html:not([data-theme="dark"]) .hero p.lead{color:#57534e}
 <section class="refs tab-panel" id="refs" hidden>
   <h2>推薦書報 — 李常受 · 倪柝聲</h2>
   <p class="intro">想讀深一點時，從這裡挑書報；每卷卡片下方也有該卷的推薦書報。推薦書報是本網站的配讀建議，不是官方指定書目。</p>
-  <div class="ref-cols">
+  <div class="panel" style="margin-bottom:14px"><input id="refSearch" type="search" placeholder="搜尋書名或關鍵字" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)">
+<div class="cross-chips" id="refCats" style="margin-top:10px"></div><p class="detail-note">分類找書；日後書報增加，也用搜尋加分類找，不必一直往下捲。</p></div>
+<div class="ref-cols">
     <div class="ref-col">
       <h3>李常受弟兄</h3>
       <p class="who">水流職事站與台灣福音書房出版。李弟兄自 1974 年起逐卷作生命讀經，到 1995 年完成全本聖經，共 1,984 篇信息（據水流職事站刊物所載的生命讀經出版史）。</p>
-      <div class="ref-item"><b>《新舊約生命讀經》／ Life-study of the Bible</b><p>逐卷、逐章解開聖經的生命供應——讀哪一卷，就配讀涵蓋該卷的生命讀經（如馬太福音、羅馬書、以弗所書、約翰福音、啟示錄生命讀經）。</p><a href="https://ministrybooks.org/books/?s=ALL&f=Life+Study" target="_blank" rel="noopener">在 LSM 線上書房看 Life-study 書目 ↗</a> · <a href="https://www.lsmchinese.org/lifestudy/1Pet18.html" target="_blank" rel="noopener">水流職事站中文站・網上生命讀經 ↗</a></div>
-      <div class="ref-item"><b>《馬太福音生命讀經》</b><p>生命讀經新約的代表作之一，台灣福音書房出版（Google Books 書目記錄：李常受著，1990 年）。配讀馬太福音時，特別幫助進入「諸天之國」的線。</p><a href="https://books.google.com/books/about/%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3%E7%94%9F%E5%91%BD%E8%AE%80%E7%B6%93.html?id=QtLGkQEACAAJ" target="_blank" rel="noopener">Google Books 書目記錄 ↗</a></div>
-      <div class="ref-item"><b>《約翰福音生命讀經》／ Life-study of John</b><p>水流職事站在其官網設有專頁介紹的一冊，著重約翰福音「生命與建造」的線。配讀約翰福音、約翰書信時可一併參考。</p><a href="https://www.LSM.ORG/life-study-john/" target="_blank" rel="noopener">水流職事站（LSM）專頁 ↗</a></div>
-      <div class="ref-item"><b>《李常受文集》／ The Collected Works of Witness Lee</b><p>李弟兄歷年信息的總集，台灣福音書房設有文集閱讀站。想從某個主題（如神的經綸、召會生活、那靈）往深處查考時，可在文集中按年代與主題找對應篇章。</p><a href="https://ministrydigest.twgbr.org/8026-0602/webpg/3-5-2.html" target="_blank" rel="noopener">台灣福音書房・李常受文集閱讀站 ↗</a> · <a href="https://newsletters.lsm.org/having-this-ministry/issues/Jul2023-022/life-study-publication-work.html" target="_blank" rel="noopener">LSM：生命讀經出版史 ↗</a></div>
+      <div class="ref-item" data-cat="生命讀經"><b>《新舊約生命讀經》／ Life-study of the Bible</b><p>逐卷、逐章解開聖經的生命供應——讀哪一卷，就配讀涵蓋該卷的生命讀經（如馬太福音、羅馬書、以弗所書、約翰福音、啟示錄生命讀經）。</p><a href="https://ministrybooks.org/books/?s=ALL&f=Life+Study" target="_blank" rel="noopener">在 LSM 線上書房看 Life-study 書目 ↗</a> · <a href="https://www.lsmchinese.org/lifestudy/1Pet18.html" target="_blank" rel="noopener">水流職事站中文站・網上生命讀經 ↗</a></div>
+      <div class="ref-item" data-cat="生命讀經"><b>《馬太福音生命讀經》</b><p>生命讀經新約的代表作之一，台灣福音書房出版（Google Books 書目記錄：李常受著，1990 年）。配讀馬太福音時，特別幫助進入「諸天之國」的線。</p><a href="https://books.google.com/books/about/%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3%E7%94%9F%E5%91%BD%E8%AE%80%E7%B6%93.html?id=QtLGkQEACAAJ" target="_blank" rel="noopener">Google Books 書目記錄 ↗</a></div>
+      <div class="ref-item" data-cat="生命讀經"><b>《約翰福音生命讀經》／ Life-study of John</b><p>水流職事站在其官網設有專頁介紹的一冊，著重約翰福音「生命與建造」的線。配讀約翰福音、約翰書信時可一併參考。</p><a href="https://www.LSM.ORG/life-study-john/" target="_blank" rel="noopener">水流職事站（LSM）專頁 ↗</a></div>
+      <div class="ref-item" data-cat="文集總集"><b>《李常受文集》／ The Collected Works of Witness Lee</b><p>李弟兄歷年信息的總集，台灣福音書房設有文集閱讀站。想從某個主題（如神的經綸、召會生活、那靈）往深處查考時，可在文集中按年代與主題找對應篇章。</p><a href="https://ministrydigest.twgbr.org/8026-0602/webpg/3-5-2.html" target="_blank" rel="noopener">台灣福音書房・李常受文集閱讀站 ↗</a> · <a href="https://newsletters.lsm.org/having-this-ministry/issues/Jul2023-022/life-study-publication-work.html" target="_blank" rel="noopener">LSM：生命讀經出版史 ↗</a></div>
     </div>
     <div class="ref-col">
       <h3>倪柝聲弟兄</h3>
       <p class="who">台灣福音書房出版《倪柝聲文集》全三輯共 62 冊（第一輯 1922–1934、第二輯 1935–1942、第三輯 1943–1952），下列書名與冊次均依台灣福音書房的書目清單核對。</p>
-      <div class="ref-item"><b>《倪柝聲文集》</b><p>倪弟兄信息與著述的完整總集，含解經、生命造就、召會事務與福音等。下述單行本多收在文集對應冊次中，讀文集即可找到。</p><a href="https://edm-new.twgbr.org/PROJ/AndroidP1.pdf" target="_blank" rel="noopener">台灣福音書房書目清單（含文集 62 冊目錄）↗</a></div>
-      <div class="ref-item"><b>《正常的基督徒生活》</b><p>收於文集第二輯第 13 冊。內容主要以羅馬書五至八章、十二章為骨幹，講基督的血、十字架與隨從靈而行——可搭配羅馬書閱讀。</p></div>
-      <div class="ref-item"><b>《榮耀的教會》／《聖潔沒有瑕疵》</b><p>《榮耀的教會》（原書名保留）收於文集第二輯第 14 冊；《聖潔沒有瑕疵》同為論召會的書報。兩者都從以弗所書看召會是基督的身體與新婦，可搭配以弗所書閱讀。</p></div>
-      <div class="ref-item"><b>《坐、行、站》</b><p>收於文集第二輯第 19 冊（《不要愛世界、坐行站》）。以以弗所書的結構——與基督同坐、行事為人、站立得穩——綱領式地帶讀者走完以弗所書。</p></div>
-      <div class="ref-item"><b>《屬靈人》</b><p>收於文集第一輯第 12–14 冊（上、中、下）。講靈、魂、體的分別與照著靈生活，配讀加拉太書「憑那靈行事」、羅馬書八章時特別有幫助。</p></div>
-      <div class="ref-item"><b>《馬太福音查經記錄》</b><p>收於文集第一輯第 15 冊，是倪弟兄早年查讀馬太福音的記錄，配讀馬太福音時可對照國度真理的線。</p></div>
-      <div class="ref-item"><b>《啟示錄的研究》</b><p>收於文集第一輯第 16 冊，是倪弟兄對啟示錄的研究記錄，配讀啟示錄時可作入門的對照。</p></div>
-      <div class="ref-item"><b>《工作的再思》</b><p>收於文集第二輯第 10 冊，論使徒的工作與召會的開展原則，配讀使徒行傳、提摩太前後書與提多書時可參考。</p></div>
-      <div class="ref-item"><b>《聚會的生活》</b><p>與《教會禱告的職事》同收於文集第二輯第 2 冊，論召會聚會與禱告職事的實行，配讀教牧書信與哥林多前書（聚會、主的桌子）時可參考。</p></div>
+      <div class="ref-item" data-cat="文集總集"><b>《倪柝聲文集》</b><p>倪弟兄信息與著述的完整總集，含解經、生命造就、召會事務與福音等。下述單行本多收在文集對應冊次中，讀文集即可找到。</p><a href="https://edm-new.twgbr.org/PROJ/AndroidP1.pdf" target="_blank" rel="noopener">台灣福音書房書目清單（含文集 62 冊目錄）↗</a></div>
+      <div class="ref-item" data-cat="生命造就"><b>《正常的基督徒生活》</b><p>收於文集第二輯第 13 冊。內容主要以羅馬書五至八章、十二章為骨幹，講基督的血、十字架與隨從靈而行——可搭配羅馬書閱讀。</p></div>
+      <div class="ref-item" data-cat="召會"><b>《榮耀的教會》／《聖潔沒有瑕疵》</b><p>《榮耀的教會》（原書名保留）收於文集第二輯第 14 冊；《聖潔沒有瑕疵》同為論召會的書報。兩者都從以弗所書看召會是基督的身體與新婦，可搭配以弗所書閱讀。</p></div>
+      <div class="ref-item" data-cat="召會"><b>《坐、行、站》</b><p>收於文集第二輯第 19 冊（《不要愛世界、坐行站》）。以以弗所書的結構——與基督同坐、行事為人、站立得穩——綱領式地帶讀者走完以弗所書。</p></div>
+      <div class="ref-item" data-cat="生命造就"><b>《屬靈人》</b><p>收於文集第一輯第 12–14 冊（上、中、下）。講靈、魂、體的分別與照著靈生活，配讀加拉太書「憑那靈行事」、羅馬書八章時特別有幫助。</p></div>
+      <div class="ref-item" data-cat="解經查經"><b>《馬太福音查經記錄》</b><p>收於文集第一輯第 15 冊，是倪弟兄早年查讀馬太福音的記錄，配讀馬太福音時可對照國度真理的線。</p></div>
+      <div class="ref-item" data-cat="解經查經"><b>《啟示錄的研究》</b><p>收於文集第一輯第 16 冊，是倪弟兄對啟示錄的研究記錄，配讀啟示錄時可作入門的對照。</p></div>
+      <div class="ref-item" data-cat="工作聚會"><b>《工作的再思》</b><p>收於文集第二輯第 10 冊，論使徒的工作與召會的開展原則，配讀使徒行傳、提摩太前後書與提多書時可參考。</p></div>
+      <div class="ref-item" data-cat="工作聚會"><b>《聚會的生活》</b><p>與《教會禱告的職事》同收於文集第二輯第 2 冊，論召會聚會與禱告職事的實行，配讀教牧書信與哥林多前書（聚會、主的桌子）時可參考。</p></div>
     </div>
   </div>
   <p class="intro" style="margin-top:14px">說明：以上連結為出版單位的書目／閱讀頁；生命讀經與文集內容受版權保護，本頁不轉載原文，只作書目指引。實際購書或線上閱讀，請至台灣福音書房、水流職事站（LSM）或 ministrybooks.org。</p>
@@ -592,7 +594,7 @@ var BOOKS=[
 {id:15,name:"提摩太前書",canon:15,year:"約主後 65 年",ys:65,author:"保羅",ch:6,cat:"保羅書信",period:"p3",theme:"神對召會的經綸",content:"指示如何照顧神的家——召會：對付不同的教訓、為萬人禱告、監督與執事的資格、召會作真理的柱石和根基、照顧各類聖徒與敬虔生活。",outline:["對付不同教訓","禱告","監督與執事","召會作真理柱石","照顧聖徒","敬虔生活"]},
 {id:16,name:"提多書",canon:17,year:"約主後 65 年",ys:65.1,author:"保羅",ch:3,cat:"保羅書信",period:"p3",theme:"召會秩序的維持",content:"囑咐提多在克里特設立長老、持守健康的教訓，使各年齡層的聖徒有敬虔的家庭與社會生活，並熱心行善，以維持召會的秩序。",outline:["設立長老","持守健康教訓","敬虔的家庭生活","社會生活","熱心行善"]},
 {id:17,name:"提摩太後書",canon:16,year:"約主後 67 年",ys:67,author:"保羅",ch:4,cat:"保羅書信",period:"p4",theme:"對召會敗落的豫防劑",content:"在召會趨向敗落之際，囑咐提摩太保守所託付的真理、為主忍受苦難、持守聖經、傳講話語，並如保羅一樣完成職事、跑完賽程。",outline:["保守所託付的","忍受苦難","持守聖經","傳講話語","完成職事"]},
-{id:18,name:"希伯來書",canon:19,year:"約主後 67 年",ys:67.1,author:"保羅（傳統歸屬）",ch:13,cat:"一般書信",period:"p4",theme:"基督超越猶太教及其一切，祂所完成的新約也比舊約更美",content:"證明基督超越天使、摩西、亞倫的祭司職分與一切祭物；祂所立的新約更美、應許更美。勸勉信徒憑信奔跑賽程，不退後、不回舊約。",outline:["基督超越天使","超越摩西","超越祭司與祭物","新約更美","憑信奔跑賽程"]},
+{id:18,name:"希伯來書",canon:19,year:"約主後 67 年",ys:67.1,author:"保羅（依恢復本書介）",ch:13,cat:"保羅書信",period:"p4",theme:"基督超越猶太教及其一切，祂所完成的新約也比舊約更美",content:"證明基督超越天使、摩西、亞倫的祭司職分與一切祭物；祂所立的新約更美、應許更美。勸勉信徒憑信奔跑賽程，不退後、不回舊約。",outline:["基督超越天使","超越摩西","超越祭司與祭物","新約更美","憑信奔跑賽程"]},
 {id:19,name:"使徒行傳",canon:5,year:"約主後 67–68 年",ys:67.5,author:"路加",ch:28,cat:"歷史書",period:"p4",theme:"復活的基督在昇天裏，憑著那靈，藉著門徒，為著產生眾召會—神的國—的繁殖",content:"記載那靈的澆灌與福音的繁殖：從耶路撒冷擴展到猶太全地、撒瑪利亞與外邦世界，直到保羅在羅馬放膽傳揚神的國，產生眾地方召會。",outline:["那靈澆灌","耶路撒冷的見證","猶太與撒瑪利亞","外邦的擴展","保羅在羅馬傳揚神的國"]},
 {id:20,name:"馬可福音",canon:2,year:"主後 67–70 年",ys:68.5,author:"馬可",ch:16,cat:"福音書",period:"p4",theme:"神的福音—證明耶穌基督是奴僕救主",content:"以緊湊的筆法描繪奴僕救主殷勤的職事：祂傳揚福音、醫病趕鬼、教訓眾人、受苦、釘十字架並復活，完全為著服事人。",outline:["奴僕救主的職事","神蹟","教訓","受苦","釘死與復活"]},
 {id:21,name:"彼得後書",canon:22,year:"約主後 69 年",ys:69,author:"彼得",ch:3,cat:"一般書信",period:"p4",theme:"神聖的供備與神聖的行政",content:"一面有神聖生命豐盛的供備，使信徒有分於神的性情、在生命中長大；一面有神聖行政的審判，對付假教師與好譏誚者，並指向主的日子與新天新地。",outline:["神聖生命的供備","豫言的話","假教師的敗壞","主的日子","新天新地"]},
@@ -883,7 +885,7 @@ var CROSS_THEMES=[
 {id:23,ref:"約十一25～26",point:"主自己就是復活和生命。"},
 {id:6,ref:"林前十五20～22、42～44",point:"基督是初熟果子，信徒也要在復活裏得榮。"},
 {id:11,ref:"腓三10～11",point:"認識基督復活的大能，並模成祂的死。"},
-{id:24,ref:"啟二十4～6",point:"第一次復活與得勝者一同作王有關。"}]},
+{id:24,ref:"啟二十4～6",point:"頭一次復活與得勝者一同作王有關。"}]},
 {name:"新人",note:"新人是基督在十字架上所創造的，基督在新人裏是一切。規條在十字架上廢掉，心思需要更新，眾聖徒在新人裏成為一。",items:[
 {id:10,ref:"弗二15；四24",point:"基督創造一個新人，信徒要穿上新人。"},
 {id:12,ref:"西三10～11",point:"新人照著創造者的形像漸漸更新，基督是一切。"},
@@ -914,6 +916,7 @@ var CROSS_THEMES=[
 {id:24,ref:"啟二一2～3、9～10",point:"聖城新耶路撒冷由神那裏從天而降，神的帳幕與人同住。"},
 {id:24,ref:"啟二二1～2、17",point:"生命水的河、生命樹，並那靈和新婦的呼召。"}]}
 ];
+var CROSS_FLOWS={"召會是基督的身體": "林前看見許多肢體是一個身體 → 弗看見身體是基督的豐滿、在愛裏建造 → 西持定元首基督 → 羅獻上身體、彼此作肢體。", "那靈": "約翰福音應許實際的靈來 → 行傳那靈澆灌得能力 → 羅馬書生命之靈住在裏面引導 → 加拉太書憑靈行事、結出果子。", "神的國／諸天之國": "馬太傳諸天之國近了 → 行傳傳講神的國 → 羅馬書說國的實際在公義和平喜樂 → 啟示錄世上的國成了主的國。", "復活": "約翰福音主是復活和生命 → 林前基督是初熟果子、信徒復活得榮 → 腓立比今日經歷復活大能 → 啟示錄頭一次復活與作王。", "新人": "弗基督在十字架創造新人 → 西新人漸漸更新、基督是一切 → 加受浸歸入基督都是一 → 腓利門在實際關係中活出新人。", "主的再來": "馬太儆醒豫備 → 帖前主降臨、復活被提 → 彼後等候新天新地 → 啟示錄主必快來、召會回應。", "生命": "約翰福音生命在子裏 → 羅馬書在生命裏得救 → 約壹永遠生命帶進交通 → 啟示錄生命水與生命樹的終極供應。", "十字架": "林前十字架是神大能 → 加與基督同釘、世界釘十字架 → 腓模成祂的死 → 來仰望忍受十字架的耶穌。", "神的經綸與分賜": "弗神經綸的安排與奧祕 → 提前守住神在信仰裏的經綸 → 林後三一神分賜的祝福 → 啟新耶路撒冷終極完成。", "新耶路撒冷": "加上面的耶路撒冷是母 → 來已來到天上的耶路撒冷 → 啟聖城降下、神與人同住 → 生命水、生命樹與那靈新婦呼召。"};
 var crossIndex=0;
 function renderCross(){
 var chips=document.getElementById("crossChips"), box=document.getElementById("crossBox");
@@ -924,6 +927,16 @@ var t=CROSS_THEMES[crossIndex];
 box.innerHTML='<h3 style="font-family:\'Noto Serif TC\',serif;margin:4px 0">'+esc(t.name)+'</h3><p style="line-height:1.7">'+esc(t.note)+'</p><div class="cross-grid">'+t.items.map(function(it){var b=bookById(it.id);return '<article class="cross-card"><h3>'+esc(b.name)+'</h3><div class="cross-ref">'+esc(it.ref)+'</div><p>'+esc(it.point)+'</p><button type="button" class="btn" data-open-book="'+b.id+'">打開這卷</button></article>';}).join("")+'</div>';
 bindOpenButtons(box);
 }
+
+/* refs filter */
+(function(){var cats=["全部","生命讀經","文集總集","召會","生命造就","解經查經","工作聚會"],cur="全部";
+var box=document.getElementById("refCats"),q=document.getElementById("refSearch");if(!box||!q)return;
+function draw(){box.innerHTML=cats.map(function(c){return '<button type="button" class="'+(c===cur?'active':'')+'" data-refcat="'+c+'">'+c+'</button>';}).join("");
+box.querySelectorAll("[data-refcat]").forEach(function(b){b.addEventListener("click",function(){cur=b.getAttribute("data-refcat");draw();apply();});});}
+function apply(){var v=q.value.trim();document.querySelectorAll(".ref-item").forEach(function(el){
+var ok=(cur==="全部"||el.getAttribute("data-cat")===cur)&&(!v||el.textContent.indexOf(v)>=0);
+el.style.display=ok?"":"none";});}
+q.addEventListener("input",apply);draw();})();
 renderCross();
 bindOpenButtons(document.getElementById("paulSection"));
 
