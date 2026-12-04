@@ -231,6 +231,46 @@ html[data-theme="dark"] .uncertain{color:#e8c87a}
 .plan-day.done{opacity:.72}.plan-day.done b{text-decoration:line-through}
 .wrong-item{border-top:1px dashed var(--line);padding:10px 0}.wrong-item:first-child{border-top:0}
 .wrong-item p{margin:3px 0;font-size:14px;line-height:1.65}.wrong-item .meta{font-size:12.5px;color:var(--muted)}
+/* COLORFUL SIMPLE UI + TOUR */
+:root{--blue:#2563eb;--purple:#7c3aed;--orange:#ea580c;--green:#15803d;--pink:#db2777;--cyan:#0891b2}
+.hero{background:linear-gradient(135deg,#5e1515 0%,#7a1e1e 42%,#7c3aed 78%,#2563eb 115%)}
+html[data-theme="dark"] .hero{background:linear-gradient(135deg,#2a1512,#3b1730 55%,#172554)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero-actions button,.hero-actions a{min-height:48px;border-radius:999px;padding:0 18px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.hero-actions .tour-start{background:#facc15;border:2px solid #facc15;color:#422006}
+.hero-actions a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);color:#fff}
+.quick-nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.quick-nav-inner{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.quick-nav a,.quick-nav button{flex:0 0 auto;min-height:40px;border-radius:999px;padding:0 15px;display:inline-flex;align-items:center;font-weight:800;font-size:14px;text-decoration:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.quick-nav a:nth-child(1){background:#dbeafe;border-color:#93c5fd;color:#1e40af}
+.quick-nav a:nth-child(2){background:#dcfce7;border-color:#86efac;color:#166534}
+.quick-nav a:nth-child(3){background:#ffedd5;border-color:#fdba74;color:#9a3412}
+.quick-nav a:nth-child(4){background:#fae8ff;border-color:#f0abfc;color:#86198f}
+.quick-nav button{background:#fef9c3;border-color:#fde047;color:#713f12}
+html[data-theme="dark"] .quick-nav a,html[data-theme="dark"] .quick-nav button{filter:brightness(.82) saturate(1.15)}
+.controls{top:57px}
+.learn h2,.feature h2,.refs h2{letter-spacing:.01em}
+.learn h2{color:var(--blue)} #compareSection h2{color:var(--purple)} #quizSection h2{color:var(--orange)} .refs h2{color:var(--green)}
+.panel{border-top:5px solid var(--blue)}
+.learn-grid .panel:nth-child(2){border-top-color:var(--pink)}
+#compareSection .panel{border-top-color:var(--purple)} #quizSection .panel{border-top-color:var(--orange)}
+.period-card{border-top:6px solid var(--blue)}
+.period-card:nth-child(2){border-top-color:var(--cyan)} .period-card:nth-child(3){border-top-color:var(--green)}
+.period-card:nth-child(4){border-top-color:var(--orange)} .period-card:nth-child(5){border-top-color:var(--purple)}
+.book:nth-child(5n+2) .seq{background:var(--blue)} .book:nth-child(5n+3) .seq{background:var(--green)}
+.book:nth-child(5n+4) .seq{background:var(--orange)} .book:nth-child(5n+5) .seq{background:var(--purple)}
+.plan-day:nth-child(5n+1){background:#eff6ff}.plan-day:nth-child(5n+2){background:#f0fdf4}
+.plan-day:nth-child(5n+3){background:#fff7ed}.plan-day:nth-child(5n+4){background:#fdf4ff}.plan-day:nth-child(5n+5){background:#ecfeff}
+html[data-theme="dark"] .plan-day{background:var(--surface2)}
+.btn.primary{background:var(--blue);border-color:var(--blue)} .btn.gold{background:var(--orange);border-color:var(--orange)}
+.tour-focus{outline:4px solid #facc15!important;outline-offset:4px;border-radius:14px}
+.tour-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.42);display:none;align-items:flex-end;justify-content:center;padding:16px}
+.tour-overlay.show{display:flex}
+.tour-card{width:min(560px,100%);background:var(--surface);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);border-top:8px solid #facc15}
+.tour-card h3{margin:4px 0 8px;font-size:23px}.tour-card p{margin:0;font-size:16px;line-height:1.75}
+.tour-meta{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.tour-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tour-actions .spacer{flex:1}
+@media(max-width:560px){.hero-actions button,.hero-actions a{flex:1 1 42%}.tour-overlay{padding:10px}.tour-card{padding:16px}}
 </style>
 </head>
 <body>
@@ -246,14 +286,29 @@ html[data-theme="dark"] .uncertain{color:#e8c87a}
       <div class="stat"><b>5 個時期</b><span>點時期卡即可篩選</span></div>
       <div class="stat"><b>學習模式</b><span>每日一卷 · 閃卡 · 測驗 · 對照</span></div>
     </div>
+    <div class="hero-actions">
+      <button type="button" class="tour-start" data-start-tour>▶ 新手導覽</button>
+      <a href="#learnSection">今日一卷</a>
+      <a href="#booksSection">查 27 卷</a>
+      <a href="#quizSection">做測驗</a>
+    </div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">切換深色模式</button>
     <div class="notice"><strong>閱讀說明：</strong>年代與主題依《新約聖經恢復本》各卷書介；同一年或年代重疊者，順序為編排上的先後，不表示絕對精確。用語依恢復本（如：召會、那靈、經綸、豫言）。</div>
   </div>
 </header>
+<nav class="quick-nav" aria-label="快速前往">
+  <div class="quick-nav-inner">
+    <a href="#learnSection">開始複習</a>
+    <a href="#booksSection">27 卷</a>
+    <a href="#quizSection">測驗</a>
+    <a href="#refs">推薦書報</a>
+    <button type="button" data-start-tour>新手導覽</button>
+  </div>
+</nav>
 
 <section class="learn" id="learnSection">
   <h2>慢慢記起來 — 學習模式</h2>
-  <p class="intro">不用一次背 27 卷。每天只看一卷，先看書名和年代、在心裡回想，再翻開主題和背景；記住的，過幾天才複習；還不熟的，很快會再出現。只要三步：<strong>看 → 回想 → 翻開標記</strong>。</p>
+  <p class="intro">每天一卷就好：<strong>看書名 → 回想主題 → 翻開確認</strong>。</p>
   <div class="learn-grid">
     <div class="panel">
       <p class="step">第一步 · 今日一卷（依年代順序推進）</p>
@@ -284,7 +339,7 @@ html[data-theme="dark"] .uncertain{color:#e8c87a}
   </div>
 </section>
 
-<div class="wrap">
+<div class="wrap" id="booksSection">
   <!-- PERIOD NAV -->
   <div class="periods" id="periods" role="group" aria-label="時期篩選"></div>
 
@@ -348,7 +403,7 @@ html[data-theme="dark"] .uncertain{color:#e8c87a}
 
 <section class="feature" id="quizSection">
   <h2>主題測驗 — 複習 27 卷</h2>
-  <p class="intro">三種題型輪流出題：看主題猜書卷、看書卷猜年代、看書卷猜主題。點選答案立即知道對錯，答完 10 題看總分，可隨時重新開始。</p>
+  <p class="intro">共 10 題，點答案馬上知道對錯；答錯會自動進錯題本。</p>
   <div class="panel" id="quizPanel">
     <div class="quiz-meta"><span id="quizProgress">第 0 / 10 題</span><span id="quizScore">得分 0</span><span id="quizStreak">連對 0</span></div>
     <div id="quizBody">
@@ -373,7 +428,7 @@ html[data-theme="dark"] .uncertain{color:#e8c87a}
 
 <section class="refs" id="refs">
   <h2>參考書報 — 李常受 · 倪柝聲</h2>
-  <p class="intro">年代與主題仍以恢復本各卷書介為主要依據；以下書報是讀完書介後往深處追求的推薦書報。書名均經查證，只列台灣福音書房、水流職事站（Living Stream Ministry）等出版來源能核對到的書目，簡介皆為本頁用自己的話所寫的簡述，不摘錄原文。每卷詳情（點開書卷卡片）下方也放了該卷的「推薦書報」。</p>
+  <p class="intro">想讀深一點時，從這裡挑書報；每卷卡片下方也有該卷的推薦書報。</p>
   <div class="ref-cols">
     <div class="ref-col">
       <h3>李常受弟兄</h3>
@@ -409,6 +464,19 @@ html[data-theme="dark"] .uncertain{color:#e8c87a}
   </div>
 </footer>
 
+<div class="tour-overlay" id="tourOverlay" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div class="tour-card">
+    <div class="tour-meta" id="tourMeta">新手導覽 1 / 6</div>
+    <h3 id="tourTitle"></h3>
+    <p id="tourText"></p>
+    <div class="tour-actions">
+      <button type="button" class="btn" id="tourSkip">跳過</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="tourPrev">上一步</button>
+      <button type="button" class="btn primary" id="tourNext">下一步</button>
+    </div>
+  </div>
+</div>
 <script>
 var PERIODS=[
  {id:"p1",name:"早期",full:"早期 · 福音與第一批書信",years:"主後 37–54 年",desc:"馬太福音成書，雅各、保羅最早的書信寫成",books:"5 卷"},
@@ -947,7 +1015,35 @@ saveUser(); renderLearn(); showFlash();
 document.getElementById("planStart").addEventListener("click",function(){user.planStart=new Date().toISOString().slice(0,10);saveUser();render();document.getElementById("planBox").scrollIntoView({behavior:"smooth",block:"center"});});
 document.getElementById("dailyFlash").addEventListener("click",function(){buildFlashQueue(dailyBook().id); showFlash(); document.getElementById("flashPanel").scrollIntoView({behavior:"smooth",block:"center"});});
 document.getElementById("dailyDone").addEventListener("click",function(){var d=dailyBook(); user.done[d.id]=true; var s=srsOf(d.id); if(!s.seen){s.seen=1;s.level=1;s.due=Date.now()+3*86400000;} saveUser(); render();});
+var TOUR_STEPS=[
+{target:".hero",title:"歡迎來複習新約 27 卷",text:"這個網站依恢復本書介的年代排列。第一次用，只要跟著導覽走一遍就好。"},
+{target:"#learnSection",title:"先從今日一卷開始",text:"每天看一卷，先回想主題，再用閃卡確認。也可以開啟 27 天複習計畫，一天一卷。"},
+{target:"#booksSection",title:"查任何一卷",text:"可以用搜尋、時期和類別找書卷；點書卷卡片，就能看主題、主要內容、背景和推薦書報。"},
+{target:"#progressWrap",title:"進度會自動保存",text:"已讀、收藏、筆記和錯題都存在自己的瀏覽器。換裝置前，先匯出備份檔，再到新裝置匯入。"},
+{target:"#quizSection",title:"用測驗檢查記憶",text:"測驗共 10 題，答錯會進錯題本。之後按「只練錯題」，就能集中複習不熟的地方。"},
+{target:"#refs",title:"想深入時看推薦書報",text:"這裡整理了李常受弟兄與倪弟兄的相關書報。導覽結束，現在可以從今日一卷開始。"}
+];
+var tourIndex=0;
+function clearTourFocus(){document.querySelectorAll(".tour-focus").forEach(function(el){el.classList.remove("tour-focus");});}
+function showTourStep(){
+var step=TOUR_STEPS[tourIndex], target=document.querySelector(step.target);
+clearTourFocus();
+document.getElementById("tourMeta").textContent="新手導覽 "+(tourIndex+1)+" / "+TOUR_STEPS.length;
+document.getElementById("tourTitle").textContent=step.title;
+document.getElementById("tourText").textContent=step.text;
+document.getElementById("tourPrev").style.visibility=tourIndex===0?"hidden":"visible";
+document.getElementById("tourNext").textContent=tourIndex===TOUR_STEPS.length-1?"完成":"下一步";
+if(target){target.classList.add("tour-focus");target.scrollIntoView({behavior:"smooth",block:"start"});}
+}
+function startTour(){tourIndex=0;document.getElementById("tourOverlay").classList.add("show");showTourStep();}
+function endTour(){document.getElementById("tourOverlay").classList.remove("show");clearTourFocus();try{localStorage.setItem("nt-tour-seen","1");}catch(e){}}
+document.querySelectorAll("[data-start-tour]").forEach(function(btn){btn.addEventListener("click",startTour);});
+document.getElementById("tourSkip").addEventListener("click",endTour);
+document.getElementById("tourPrev").addEventListener("click",function(){if(tourIndex>0){tourIndex--;showTourStep();}});
+document.getElementById("tourNext").addEventListener("click",function(){if(tourIndex<TOUR_STEPS.length-1){tourIndex++;showTourStep();}else endTour();});
+document.getElementById("tourOverlay").addEventListener("click",function(ev){if(ev.target===this)endTour();});
 renderLearn();
+try{if(!localStorage.getItem("nt-tour-seen"))setTimeout(startTour,600);}catch(e){}
 </script>
 </body>
 </html>
