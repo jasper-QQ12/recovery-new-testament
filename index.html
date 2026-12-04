@@ -318,7 +318,7 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
       <a href="#refs">推薦書報</a>
     </div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">切換深色模式</button>
-    <div class="notice"><strong>閱讀說明：</strong>年代與主題依《新約聖經恢復本》各卷書介；同一年或年代重疊者，順序為編排上的先後，不表示絕對精確。用語依恢復本（如：召會、那靈、經綸、豫言）。</div>
+    <div class="notice"><strong>閱讀說明：</strong>年代與主題依《新約聖經恢復本》各卷書介；同一年或年代重疊者，順序為編排上的先後，不表示絕對精確。用語依恢復本（如：召會、那靈、經綸、豫言）。資料不確定處，依恢復本書介、書報與水流職事站公開資料標示，不作絕對斷定。</div>
   </div>
 </header>
 <nav class="quick-nav" aria-label="快速前往">
@@ -389,7 +389,7 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
   <h2>保羅去了哪些地方？寫了哪些書信</h2>
   <p class="intro">把使徒行傳的行程和保羅書信放在一起看，就能明白每封信是在甚麼背景下寫的。點書名可快速進入該卷。</p>
   <div class="journey-grid">
-    <article class="journey-card"><h3>第一次行程</h3><p><b>使徒行傳十三至十四章</b>：安提阿差遣，經居比路到加拉太地區，建立眾召會。</p><p>相關書信連到加拉太地區的召會；寫作時地有不同看法，本站年代依恢復本書介列約主後 54 年，著地標示不確定。</p><div class="letter-chips"><button type="button" data-open-book="3">加拉太書</button></div></article>
+    <article class="journey-card"><h3>第一次行程</h3><p><b>使徒行傳十三至十四章</b>：安提阿差遣，經居比路到加拉太地區，建立眾召會。</p><p>相關書信連到加拉太地區的召會；年代依恢復本書介列約主後 54 年；著地依書報與水流職事站資料仍未定，標示不確定。</p><div class="letter-chips"><button type="button" data-open-book="3">加拉太書</button></div></article>
     <article class="journey-card"><h3>第二次行程</h3><p><b>使徒行傳十五章36節至十八章</b>：經小亞細亞進入馬其頓與希臘，在哥林多停留較久。</p><p>在哥林多寫信給帖撒羅尼迦的召會，鼓勵他們事奉活神、等候主來。</p><div class="letter-chips"><button type="button" data-open-book="4">帖撒羅尼迦前書</button><button type="button" data-open-book="5">帖撒羅尼迦後書</button></div></article>
     <article class="journey-card"><h3>第三次行程</h3><p><b>使徒行傳十八章23節至二十一章</b>：重訪加拉太與弗呂家，在以弗所長期盡職，後經馬其頓到希臘。</p><p>這段期間寫下處理召會難處、職事與神福音的書信。</p><div class="letter-chips"><button type="button" data-open-book="6">哥林多前書</button><button type="button" data-open-book="7">哥林多後書</button><button type="button" data-open-book="8">羅馬書</button></div></article>
     <article class="journey-card"><h3>第四次行程／往羅馬與晚年</h3><p><b>使徒行傳二十七至二十八章</b>：被押解往羅馬；其後在監禁與晚年職事中繼續寫信。</p><p>監獄書信著重召會、經歷基督與新人；教牧書信著重召會經綸、秩序與對敗落的豫防。</p><div class="letter-chips"><button type="button" data-open-book="10">以弗所書</button><button type="button" data-open-book="11">腓立比書</button><button type="button" data-open-book="12">歌羅西書</button><button type="button" data-open-book="13">腓利門書</button><button type="button" data-open-book="15">提摩太前書</button><button type="button" data-open-book="16">提多書</button><button type="button" data-open-book="17">提摩太後書</button></div></article>
@@ -678,7 +678,7 @@ function render(){
       +'<div id="focus-'+b.id+'"><h4>本卷重點（恢復本書介主題）</h4><div class="focus-box"><div class="focus-theme">'+hl(b.theme)+'</div><div class="kw" style="font-weight:800;margin-top:8px">記憶關鍵詞：'+esc(bgx.kw)+'</div><div class="hook">'+esc(bgx.hook)+'</div></div>'
       +'<h4>複習摘要（依書介整理）</h4><p>'+hl(b.content)+'</p></div>'
       +'<div id="segments-'+b.id+'"><h4>綱目摘要（依恢復本書介整理）</h4><div class="segment-list">'+b.outline.map(function(o,i){return '<div class="segment"><b>'+(i+1)+'</b><span>'+hl(o)+'</span></div>';}).join("")+'</div></div>'
-      +'<div id="background-'+b.id+'"><h4>寫作背景（依恢復本書介；不確定處已標示）</h4><div class="bg-grid">'
+      +'<div id="background-'+b.id+'"><h4>寫作背景（依恢復本書介、書報與水流職事站資料；未定處標示不確定）</h4><div class="bg-grid">'
       +'<div class="bg-item"><span>作者</span>'+esc(b.author)+'</div>'
       +'<div class="bg-item"><span>著時（恢復本）</span>'+esc(b.year)+'</div>'
       +'<div class="bg-item"><span>著地</span>'+esc(bgx.place)+'</div>'
