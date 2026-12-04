@@ -296,6 +296,14 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
 .segment{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .segment b{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center}
 .segment span{font-size:15px;line-height:1.6;padding-top:3px}
+
+/* phone and tablet */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img,button,input,select,textarea{max-width:100%}
+@media(max-width:1024px){.wrap,.feature,.refs,footer{padding-left:20px;padding-right:20px}.journey-grid,.cross-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body{font-size:16px}.hero{padding:28px 16px 22px}.hero h1{font-size:30px;line-height:1.25}.quick-nav-inner{padding:8px 12px}.quick-nav a{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}.journey-grid,.cross-grid,.compare-grid,.ref-cols{grid-template-columns:1fr}.letter-chips button,.cross-chips button{min-height:44px}.cross-card,.journey-card{padding:14px}}
+@media(max-width:430px){.wrap,.feature,.refs,footer{padding-left:12px;padding-right:12px}.hero h1{font-size:26px}.hero-actions button,.hero-actions a{min-height:48px}}
 </style>
 </head>
 <body>
