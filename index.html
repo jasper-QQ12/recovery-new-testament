@@ -161,7 +161,7 @@ html[data-theme="dark"] mark{background:#7a5c14;color:#fff}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
 .journey-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.journey-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.journey-card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif}.journey-card p{font-size:14.5px;line-height:1.7}.letter-chips{display:flex;flex-wrap:wrap;gap:8px}.letter-chips button,.cross-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}.cross-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cross-chips button.active{background:#fce7f3;color:var(--ink);border-color:var(--accent)}.cross-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.cross-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.cross-card h3{margin:0 0 4px;font-family:"Noto Serif TC",serif}.cross-ref{color:var(--accent);font-weight:800}.cross-card p{font-size:14.5px;line-height:1.7}.gospel-tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 8px;vertical-align:middle;color:var(--muted)}.anno-details{margin:8px 0}.anno-details summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0}.anno-details p{margin:4px 0 8px}.book-details{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;background:var(--surface)}.book-details summary{cursor:pointer;font-weight:800;padding:4px 0}.detail-note{color:var(--muted);font-size:13px;margin:4px 0 8px}@media(max-width:760px){.journey-grid,.cross-grid{grid-template-columns:1fr}}
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-@media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
+
 .compare-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
 .compare-card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:20px}
 .compare-card .row{border-top:1px dashed var(--line);padding:8px 0;font-size:14px;line-height:1.65}
@@ -302,7 +302,7 @@ html{-webkit-text-size-adjust:100%}
 body{overflow-x:hidden}
 img,button,input,select,textarea{max-width:100%}
 @media(max-width:1024px){.wrap,.feature,.refs,footer{padding-left:20px;padding-right:20px}.journey-grid,.cross-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.cross-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}.cross-chips button{flex:0 0 auto}body{font-size:16px}.hero{padding:28px 16px 22px}.hero h1{font-size:30px;line-height:1.25}.quick-nav-inner{padding:8px 12px}.quick-nav a{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}.journey-grid,.cross-grid,.compare-grid,.ref-cols{grid-template-columns:1fr}.letter-chips button,.cross-chips button{min-height:44px}.cross-card,.journey-card{padding:14px}}
+@media(max-width:760px){.cross-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}.cross-chips button{flex:0 0 auto}body{font-size:16px}.hero{padding:28px 16px 22px}.hero h1{font-size:30px;line-height:1.25}.quick-nav-inner{padding:8px 12px}.quick-nav a{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}.journey-grid,.cross-grid,.ref-cols{grid-template-columns:1fr}.compare-grid{gap:8px}.compare-card{padding:10px}.compare-card h3{font-size:16px}.compare-card .row{font-size:13px}.letter-chips button,.cross-chips button{min-height:44px}.cross-card,.journey-card{padding:14px}}
 @media(max-width:430px){.wrap,.feature,.refs,footer{padding-left:12px;padding-right:12px}.hero h1{font-size:26px}.hero-actions button,.hero-actions a{min-height:48px}}
 
 .directory{max-width:980px;margin:18px auto 0;padding:0 16px}
@@ -806,17 +806,19 @@ render();
 <script>
 /* ===== Compare ===== */
 function bookById(id){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].id==id)return BOOKS[i];return BOOKS[0];}
-function cmpCard(b){
-var bgx=bgOf(b), pp=periodOf(b.period);
-return '<div class="compare-card"><h3>'+esc(b.name)+'</h3>'
-+'<div class="row"><b>年代（恢復本）</b>'+esc(b.year)+' · 年代順序第 '+b.id+' 卷</div>'
-+'<div class="row"><b>時期</b>'+esc(pp.full)+'</div>'
-+'<div class="row"><b>恢復本主題</b>'+esc(b.theme)+'</div>'
-+'<div class="row"><b>記憶關鍵詞</b>'+esc(bgx.kw)+'<br>'+esc(bgx.hook)+'</div>'
-+'<div class="row"><b>主要內容</b>'+esc(b.content)+'</div>'
-+'<div class="row"><b>作者 ／ 章數</b>'+esc(b.author)+' ／ '+b.ch+' 章</div>'
-+'<div class="row"><b>著地 ／ 受者</b>'+esc(bgx.place)+' ／ '+esc(bgx.to)+'</div>'
-+'<div class="row"><b>寫作背景</b>'+esc(bgx.bg)+'</div><button type="button" class="btn primary" data-open-book="'+b.id+'">打開本卷重點與綱目</button></div>';
+function cmpRows(a,b){
+var ga=bgOf(a),gb=bgOf(b),pa=periodOf(a.period),pb=periodOf(b.period);
+var rows=[["年代（恢復本）",a.year+" · 年代順序第 "+a.id+" 卷",b.year+" · 年代順序第 "+b.id+" 卷"],
+["時期",pa.full,pb.full],["恢復本主題",a.theme,b.theme],
+["記憶關鍵詞",ga.kw+"\n"+ga.hook,gb.kw+"\n"+gb.hook],
+["主要內容",a.content,b.content],
+["作者 ／ 章數",a.author+" ／ "+a.ch+" 章",b.author+" ／ "+b.ch+" 章"],
+["著地 ／ 受者",ga.place+" ／ "+ga.to,gb.place+" ／ "+gb.to],
+["寫作背景",ga.bg,gb.bg]];
+var h='<div class="compare-card"><h3>'+esc(a.name)+'</h3></div><div class="compare-card"><h3>'+esc(b.name)+'</h3></div>';
+rows.forEach(function(r){h+='<div class="compare-card"><div class="row"><b>'+esc(r[0])+'</b>'+esc(r[1]).replace(/\n/g,"<br>")+'</div></div><div class="compare-card"><div class="row"><b>'+esc(r[0])+'</b>'+esc(r[2]).replace(/\n/g,"<br>")+'</div></div>';});
+h+='<div class="compare-card"><button type="button" class="btn primary" data-open-book="'+a.id+'">打開本卷</button></div><div class="compare-card"><button type="button" class="btn primary" data-open-book="'+b.id+'">打開本卷</button></div>';
+return h;
 }
 function renderCompare(){
 var a=document.getElementById("cmpA"), b=document.getElementById("cmpB");
@@ -826,7 +828,7 @@ var sorted=BOOKS.slice().sort(function(x,y){return x.ys-y.ys||x.id-y.id;});
 sorted.forEach(function(bk){a.add(new Option(bk.name+"（"+bk.year+"）",bk.id)); b.add(new Option(bk.name+"（"+bk.year+"）",bk.id));});
 a.value="8"; b.value="10";
 }
-var grid=document.getElementById("compareGrid");grid.innerHTML=cmpCard(bookById(+a.value))+cmpCard(bookById(+b.value));bindOpenButtons(grid);
+var grid=document.getElementById("compareGrid");grid.innerHTML=cmpRows(bookById(+a.value),bookById(+b.value));bindOpenButtons(grid);
 }
 document.getElementById("cmpA").addEventListener("change",renderCompare);
 document.getElementById("cmpB").addEventListener("change",renderCompare);
