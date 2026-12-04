@@ -304,6 +304,14 @@ img,button,input,select,textarea{max-width:100%}
 @media(max-width:1024px){.wrap,.feature,.refs,footer{padding-left:20px;padding-right:20px}.journey-grid,.cross-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){body{font-size:16px}.hero{padding:28px 16px 22px}.hero h1{font-size:30px;line-height:1.25}.quick-nav-inner{padding:8px 12px}.quick-nav a{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}.journey-grid,.cross-grid,.compare-grid,.ref-cols{grid-template-columns:1fr}.letter-chips button,.cross-chips button{min-height:44px}.cross-card,.journey-card{padding:14px}}
 @media(max-width:430px){.wrap,.feature,.refs,footer{padding-left:12px;padding-right:12px}.hero h1{font-size:26px}.hero-actions button,.hero-actions a{min-height:48px}}
+
+.directory{max-width:980px;margin:18px auto 0;padding:0 16px}
+.directory h2{font-family:"Noto Serif TC",serif;margin:0 0 10px}
+.directory-list{display:grid;gap:10px}
+.directory button{width:100%;text-align:left;min-height:56px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:14px 16px;font-size:17px;font-weight:800;cursor:pointer}
+.directory button small{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:3px}
+.directory button.active{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.tab-panel[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -341,7 +349,19 @@ img,button,input,select,textarea{max-width:100%}
 </nav>
 
 
-<div class="wrap" id="booksSection">
+<section class="directory" aria-label="目錄">
+  <h2>目錄</h2>
+  <div class="directory-list">
+    <button type="button" data-tab="booksSection" class="active">1. 逐卷查閱<small>27 卷重點、綱目、寫作背景、推薦書報</small></button>
+    <button type="button" data-tab="compareSection">2. 兩卷比一比<small>看兩卷的異同與年代</small></button>
+    <button type="button" data-tab="paulSection">3. 保羅去了哪些地方？<small>四次行程與所寫書信</small></button>
+    <button type="button" data-tab="crossSection">4. 不同書卷如何講同一個主題？<small>相通主題快速對比</small></button>
+    <button type="button" data-tab="gospelSection">5. 福音書同一個事例，差別在哪裡？<small>四福音書記載差別</small></button>
+    <button type="button" data-tab="refs">6. 推薦書報<small>李常受弟兄與倪弟兄著作</small></button>
+  </div>
+</section>
+
+<div class="wrap tab-panel" id="booksSection">
   <div class="quick-books">
     <h2>逐卷查閱（重點與綱目）</h2>
     <p>點書名，直接打開該卷的重點與綱目。</p>
@@ -379,7 +399,7 @@ img,button,input,select,textarea{max-width:100%}
   </div>
 </div>
 
-<section class="feature" id="compareSection">
+<section class="feature tab-panel" id="compareSection" hidden>
   <h2>兩卷比一比（看異同與年代）</h2>
   <p class="intro">任選兩卷並排比較：寫作年代（恢復本）、恢復本主題、主要內容、作者與章數，一眼看出兩卷的異同與在年代軸上的位置。</p>
   <div class="panel">
@@ -393,7 +413,7 @@ img,button,input,select,textarea{max-width:100%}
 </section>
 
 
-<section class="feature" id="paulSection">
+<section class="feature tab-panel" id="paulSection" hidden>
   <h2>保羅去了哪些地方？寫了哪些書信</h2>
   <p class="intro">把使徒行傳的行程和保羅書信放在一起看，就能明白每封信是在甚麼背景下寫的。點書名可快速進入該卷。</p>
   <div class="journey-grid">
@@ -404,7 +424,7 @@ img,button,input,select,textarea{max-width:100%}
   </div>
 </section>
 
-<section class="feature" id="crossSection">
+<section class="feature tab-panel" id="crossSection" hidden>
   <h2>不同書卷如何講同一個主題？</h2>
   <p class="intro">選一個主題，快速看不同卷書如何彼此串連。說明照恢復本聖經註解、串珠與相關書報的發表整理成摘要，不是原文轉載；讀時可回到恢復本查看註解與串珠。</p>
   <div class="panel">
@@ -413,13 +433,13 @@ img,button,input,select,textarea{max-width:100%}
   </div>
 </section>
 
-<section class="feature" id="gospelSection">
+<section class="feature tab-panel" id="gospelSection" hidden>
   <h2>福音書同一個事例，差別在哪裡？</h2>
   <p class="intro">同一件事，四福音書的記載角度不同：馬太顯明君王救主，馬可顯明奴僕救主，路加顯明人救主，約翰顯明神救主來作生命。說明照恢復本書介、註解、串珠與書報發表整理。</p>
   <div class="panel"><div class="cross-chips" id="gospelChips"></div><div id="gospelBox"></div></div>
 </section>
 
-<section class="refs" id="refs">
+<section class="refs tab-panel" id="refs" hidden>
   <h2>推薦書報 — 李常受 · 倪柝聲</h2>
   <p class="intro">想讀深一點時，從這裡挑書報；每卷卡片下方也有該卷的推薦書報。推薦書報是本網站的配讀建議，不是官方指定書目。</p>
   <div class="ref-cols">
@@ -890,7 +910,19 @@ function renderGospel(){
 var chips=document.getElementById("gospelChips"), box=document.getElementById("gospelBox");
 if(!chips||!box)return;
 chips.innerHTML=GOSPEL_EVENTS.map(function(t,i){return '<button type="button" class="'+(i===gospelIndex?'active':'')+'" data-gospel="'+i+'">'+esc(t.name)+'</button>';}).join("");
-chips.querySelectorAll("[data-gospel]").forEach(function(btn){btn.addEventListener("click",function(){gospelIndex=+btn.getAttribute("data-gospel");renderGospel();});});
+chips.querySelectorAll("[data-gospel]").forEach(function(btn){btn.addEventListener("click",function(){gospelIndex=+btn.getAttribute("data-gospel");renderGospel();
+
+/* directory tabs */
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(el){el.hidden=el.id!==id;});
+  document.querySelectorAll('[data-tab]').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-tab')===id);});
+  var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){showTab(btn.getAttribute('data-tab'));});});
+document.querySelectorAll('.quick-nav a[href^="#"],.hero-actions a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);if(document.getElementById(id)&&document.getElementById(id).classList.contains('tab-panel')){e.preventDefault();showTab(id);}});});
+var _openBook=openBook;
+openBook=function(id){showTab('booksSection');setTimeout(function(){_openBook(id);},50);};
+});});
 var t=GOSPEL_EVENTS[gospelIndex];
 box.innerHTML='<h3 style="font-family:\'Noto Serif TC\',serif;margin:4px 0">'+esc(t.name)+'</h3><p style="line-height:1.7">'+esc(t.note)+'</p><div class="cross-grid">'+t.items.map(function(it){var b=bookById(it.id);return '<article class="cross-card"><h3>'+esc(b.name)+'</h3><div class="cross-ref">'+esc(it.ref)+'</div><p>'+esc(it.point)+'</p><button type="button" class="btn" data-open-book="'+b.id+'">打開這卷</button></article>';}).join("")+'</div>';
 bindOpenButtons(box);
