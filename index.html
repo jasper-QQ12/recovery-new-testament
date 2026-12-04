@@ -312,6 +312,15 @@ img,button,input,select,textarea{max-width:100%}
 .directory button small{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:3px}
 .directory button.active{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
 .tab-panel[hidden]{display:none!important}
+
+.mindmap{max-width:980px;margin:18px auto 0;padding:0 16px}
+.mindmap-card{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:16px}
+.mindmap h2{font-family:"Noto Serif TC",serif;margin:0 0 6px}
+.mindmap p{color:var(--muted);margin:0 0 10px}
+.mindmap svg{width:100%;height:auto;display:block}
+.mindmap .node{cursor:pointer}
+.mindmap .node rect{stroke-width:2}
+.mindmap text{font-family:"Noto Sans TC",sans-serif;font-weight:800}
 </style>
 </head>
 <body>
@@ -348,6 +357,26 @@ img,button,input,select,textarea{max-width:100%}
   </div>
 </nav>
 
+
+
+<section class="mindmap" aria-label="新約心智圖">
+<div class="mindmap-card">
+<h2>新約一目瞭然</h2>
+<p>點圖上的分支，直接跳到該區。</p>
+<svg viewBox="0 0 900 420" role="img" aria-label="新約27卷心智圖">
+<path d="M450 210 C350 150 280 110 170 90 M450 210 C350 190 280 180 170 175 M450 210 C350 235 280 260 170 260 M450 210 C550 150 620 110 730 90 M450 210 C550 190 620 180 730 175 M450 210 C550 235 620 260 730 260" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+<g class="node" data-tab="booksSection"><rect x="330" y="165" width="240" height="90" rx="24" fill="#7c2d12" stroke="#fed7aa"/><text x="450" y="202" text-anchor="middle" font-size="28" fill="#fff">新約 27 卷</text><text x="450" y="232" text-anchor="middle" font-size="16" fill="#ffedd5">一卷一卷讀</text></g>
+<g class="node" data-tab="booksSection"><rect x="40" y="55" width="260" height="70" rx="18" fill="#dbeafe" stroke="#60a5fa"/><text x="170" y="85" text-anchor="middle" font-size="20" fill="#1e3a8a">逐卷查閱</text><text x="170" y="108" text-anchor="middle" font-size="14" fill="#334155">重點・綱目・背景</text></g>
+<g class="node" data-tab="compareSection"><rect x="40" y="140" width="260" height="70" rx="18" fill="#dcfce7" stroke="#4ade80"/><text x="170" y="170" text-anchor="middle" font-size="20" fill="#14532d">兩卷比一比</text><text x="170" y="193" text-anchor="middle" font-size="14" fill="#334155">年代・主題・內容</text></g>
+<g class="node" data-tab="paulSection"><rect x="40" y="225" width="260" height="70" rx="18" fill="#ffedd5" stroke="#fb923c"/><text x="170" y="255" text-anchor="middle" font-size="20" fill="#7c2d12">保羅行程</text><text x="170" y="278" text-anchor="middle" font-size="14" fill="#334155">去了哪裡・寫了什麼</text></g>
+<g class="node" data-tab="crossSection"><rect x="600" y="55" width="260" height="70" rx="18" fill="#fae8ff" stroke="#e879f9"/><text x="730" y="85" text-anchor="middle" font-size="20" fill="#701a75">相通主題</text><text x="730" y="108" text-anchor="middle" font-size="14" fill="#334155">不同書卷講同一主題</text></g>
+<g class="node" data-tab="gospelSection"><rect x="600" y="140" width="260" height="70" rx="18" fill="#cffafe" stroke="#22d3ee"/><text x="730" y="170" text-anchor="middle" font-size="20" fill="#164e63">福音書事例</text><text x="730" y="193" text-anchor="middle" font-size="14" fill="#334155">同一事例的差別</text></g>
+<g class="node" data-tab="refs"><rect x="600" y="225" width="260" height="70" rx="18" fill="#fef9c3" stroke="#facc15"/><text x="730" y="255" text-anchor="middle" font-size="20" fill="#713f12">推薦書報</text><text x="730" y="278" text-anchor="middle" font-size="14" fill="#334155">深入配讀</text></g>
+<text x="450" y="355" text-anchor="middle" font-size="17" fill="#475569">福音書 → 使徒行傳 → 書信 → 啟示錄</text>
+<text x="450" y="385" text-anchor="middle" font-size="15" fill="#64748b">先建立基本概念，再深入主題與書報</text>
+</svg>
+</div>
+</section>
 
 <section class="directory" aria-label="目錄">
   <h2>目錄</h2>
