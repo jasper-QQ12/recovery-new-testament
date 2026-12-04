@@ -405,6 +405,12 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
   </div>
 </section>
 
+<section class="feature" id="gospelSection">
+  <h2>福音書同一個事例，差別在哪裡？</h2>
+  <p class="intro">同一件事，四福音書的記載角度不同：馬太顯明君王救主，馬可顯明奴僕救主，路加顯明人救主，約翰顯明神救主來作生命。說明照恢復本書介、註解、串珠與書報發表整理。</p>
+  <div class="panel"><div class="cross-chips" id="gospelChips"></div><div id="gospelBox"></div></div>
+</section>
+
 <section class="refs" id="refs">
   <h2>參考書報 — 李常受 · 倪柝聲</h2>
   <p class="intro">想讀深一點時，從這裡挑書報；每卷卡片下方也有該卷的推薦書報。推薦書報是本網站的配讀建議，不是官方指定書目。</p>
@@ -809,6 +815,46 @@ bindOpenButtons(box);
 }
 renderCross();
 bindOpenButtons(document.getElementById("paulSection"));
+
+/* ===== Gospel parallel events ===== */
+var GOSPEL_EVENTS=[
+{name:"主受浸",note:"共同點：約翰施浸、那靈降下、父宣告愛子。差別在各卷著重的身分與細節。",items:[
+{id:1,ref:"太三13～17",point:"約翰推辭，主說當盡諸般的義；顯明君王救主順服並開啟諸天之國。"},
+{id:20,ref:"可一9～11",point:"記載簡潔，諸天裂開，那靈彷彿鴿子降下；顯明奴僕救主受差遣。"},
+{id:9,ref:"路三21～22",point:"眾人受浸時主也受浸並禱告，天開了；顯明人救主與人認同。"},
+{id:23,ref:"約一29～34",point:"約翰見證主是神的羔羊，那靈停留在祂身上；顯明神救主與生命的源頭。"}]},
+{name:"五餅二魚",note:"四福音書都有食飽五千；約翰把神蹟連到生命的餅。",items:[
+{id:1,ref:"太十四13～21",point:"主憐憫羣眾，醫治病人並食飽眾人；君王顧到國度子民的需要。"},
+{id:20,ref:"可六30～44",point:"門徒先報告所作所教，主叫他們歇息又教訓羣眾；奴僕救主服事並供應。"},
+{id:9,ref:"路九10～17",point:"主接待羣眾，講神國的事並醫治；人救主滿了恩典與赦免的供應。"},
+{id:23,ref:"約六1～14、35",point:"主試驗腓力，食飽後啟示自己是生命的餅；神救主作生命供應。"}]},
+{name:"登山變像",note:"共同點：彼得、雅各、約翰上山，摩西以利亞顯現，父說要聽愛子。約翰福音未記此事，改以榮光與生命啟示主。",items:[
+{id:1,ref:"太十七1～8",point:"主臉面發光如日頭，顯明君王的榮耀與國度的豫嘗。"},
+{id:20,ref:"可九2～8",point:"衣服放光白到極點，門徒懼怕；奴僕救主在受苦前顯出榮耀。"},
+{id:9,ref:"路九28～36",point:"主禱告時面貌改變，摩西以利亞談主去世的事；人救主在禱告中得榮。"},
+{id:23,ref:"約一14；十七5",point:"約翰未記登山變像，卻見證主的榮光，並記主求父榮耀祂。"}]},
+{name:"最後晚餐",note:"對觀福音記設立主的桌子；約翰著重洗腳與生命的交通。",items:[
+{id:1,ref:"太二六26～29",point:"餅是身體，杯是立約的血；君王救主為國度立約。"},
+{id:20,ref:"可十四22～25",point:"記載直接，主為多人流血；奴僕救主捨命服事。"},
+{id:9,ref:"路二二14～20",point:"主切切願意與門徒喫逾越節筵席；人救主顧到人的記念。"},
+{id:23,ref:"約十三1～17",point:"主洗門徒的腳，立下彼此洗腳的榜樣；神救主以生命洗滌並交通。"}]},
+{name:"復活與顯現",note:"共同點：空墓、婦女先得消息、主向門徒顯現。各卷著重不同託付。",items:[
+{id:1,ref:"太二八1～20",point:"主吩咐使萬民作門徒，浸入父子聖靈的名裏；君王頒布國度使命。"},
+{id:20,ref:"可十六1～8",point:"婦女戰兢驚奇，聽見主已復活；奴僕救主的福音繼續開展。"},
+{id:9,ref:"路二四13～49",point:"以馬忤斯路上主開聖經，門徒心裏火熱；人救主陪伴並開啟悟性。"},
+{id:23,ref:"約二十1～29；二一15～17",point:"主向馬利亞與門徒顯現，託付彼得餵養主的羊；神救主作生命與牧養。"}]}
+];
+var gospelIndex=0;
+function renderGospel(){
+var chips=document.getElementById("gospelChips"), box=document.getElementById("gospelBox");
+if(!chips||!box)return;
+chips.innerHTML=GOSPEL_EVENTS.map(function(t,i){return '<button type="button" class="'+(i===gospelIndex?'active':'')+'" data-gospel="'+i+'">'+esc(t.name)+'</button>';}).join("");
+chips.querySelectorAll("[data-gospel]").forEach(function(btn){btn.addEventListener("click",function(){gospelIndex=+btn.getAttribute("data-gospel");renderGospel();});});
+var t=GOSPEL_EVENTS[gospelIndex];
+box.innerHTML='<h3 style="font-family:\'Noto Serif TC\',serif;margin:4px 0">'+esc(t.name)+'</h3><p style="line-height:1.7">'+esc(t.note)+'</p><div class="cross-grid">'+t.items.map(function(it){var b=bookById(it.id);return '<article class="cross-card"><h3>'+esc(b.name)+'</h3><div class="cross-ref">'+esc(it.ref)+'</div><p>'+esc(it.point)+'</p><button type="button" class="btn" data-open-book="'+b.id+'">打開這卷</button></article>';}).join("")+'</div>';
+bindOpenButtons(box);
+}
+renderGospel();
 var TOUR_STEPS=[
 {target:".hero",title:"歡迎查閱新約 27 卷",text:"先看年代與主題，再翻開《新約聖經恢復本》讀經文、註解與書介。"},
 {target:"#booksSection",title:"快速進入每一卷",text:"點書名可直接打開該卷，看本卷重點、綱目摘要、寫作背景和推薦書報；也可以搜尋或依時期、類別篩選。"},
