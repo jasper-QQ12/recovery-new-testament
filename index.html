@@ -464,12 +464,12 @@ html:not([data-theme="dark"]) .hero p.lead{color:#57534e}
   <h2>保羅去了哪些地方？寫了哪些書信</h2>
   <p class="intro">把使徒行傳的行程和保羅書信放在一起看，就能明白每封信是在甚麼背景下寫的。點書名可快速進入該卷。</p>
   <div class="panel paul-map"><h3 style="margin:0 0 6px">保羅行程示意圖</h3><p class="detail-note">虛線只表經文順序，不是實際走過的路；點位不按精確比例。</p>
-<svg viewBox="0 0 620 400" role="img" aria-label="保羅四次行程示意圖" style="width:100%;height:auto;background:#fdf6ec;border:1px solid var(--line);border-radius:14px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="journey-btn" data-journey-btn="0" onclick="showJourney(0,this)">全部</button><button type="button" class="journey-btn" data-journey-btn="1" onclick="showJourney(1,this)">第一次</button><button type="button" class="journey-btn" data-journey-btn="2" onclick="showJourney(2,this)">第二次</button><button type="button" class="journey-btn" data-journey-btn="3" onclick="showJourney(3,this)">第三次</button><button type="button" class="journey-btn" data-journey-btn="4" onclick="showJourney(4,this)">第四次</button></div><svg viewBox="0 0 620 400" role="img" aria-label="保羅四次行程示意圖" style="width:100%;height:auto;background:#fdf6ec;border:1px solid var(--line);border-radius:14px">
 <text x="290" y="345" font-size="14" fill="#7aa5b8">地中海</text>
-<polyline points="575,205 480,250 430,105 500,140 455,180 530,185" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>
-<polyline points="575,205 530,185 455,180 500,140 370,95 330,40 270,75 230,120 315,175 250,215 395,180" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>
-<polyline points="575,205 395,180 370,95 330,40 250,215 370,95 395,220 560,330 560,362" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>
-<polyline points="560,330 320,265 90,260 50,50" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>
+<polyline points="575,205 480,250 430,105 500,140 455,180 530,185" fill="none" class="journey-route" data-journey="1" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>
+<polyline points="575,205 530,185 455,180 500,140 370,95 330,40 270,75 230,120 315,175 250,215 395,180" fill="none" class="journey-route" data-journey="2" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>
+<polyline points="575,205 395,180 370,95 330,40 250,215 370,95 395,220 560,330 560,362" fill="none" class="journey-route" data-journey="3" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>
+<polyline points="560,330 320,265 90,260 50,50" fill="none" class="journey-route" data-journey="4" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>
 <circle cx="50" cy="50" r="5" fill="#fff" stroke="#8a5a44" stroke-width="2"/><text x="60" y="54" text-anchor="start" font-size="13" font-weight="600" fill="#4a3527" stroke="#fdf6ec" stroke-width="3" paint-order="stroke">羅馬</text>
 <circle cx="90" cy="260" r="5" fill="#fff" stroke="#8a5a44" stroke-width="2"/><text x="100" y="264" text-anchor="start" font-size="13" font-weight="600" fill="#4a3527" stroke="#fdf6ec" stroke-width="3" paint-order="stroke">馬耳他</text>
 <circle cx="320" cy="265" r="5" fill="#fff" stroke="#8a5a44" stroke-width="2"/><text x="330" y="269" text-anchor="start" font-size="13" font-weight="600" fill="#4a3527" stroke="#fdf6ec" stroke-width="3" paint-order="stroke">革哩底</text>
@@ -1092,5 +1092,5 @@ document.getElementById("tourPrev").addEventListener("click",function(){if(tourI
 document.getElementById("tourNext").addEventListener("click",function(){if(tourIndex<TOUR_STEPS.length-1){tourIndex++;showTourStep();}else{endTour();openBook(1);}});
 document.getElementById("tourOverlay").addEventListener("click",function(ev){if(ev.target===this)endTour();});
 </script>
-</body>
+<script>function showJourney(n,btn){document.querySelectorAll('.journey-route').forEach(function(r){r.style.display=(n===0||+r.dataset.journey===n)?'':'none';r.setAttribute('stroke-width',n===0?'2.5':'4');});document.querySelectorAll('.journey-btn').forEach(function(b){var on=b===btn;b.style.background=on?'#f7c8d8':'';b.style.fontWeight=on?'700':'';});}</script></body>
 </html>
