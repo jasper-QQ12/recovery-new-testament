@@ -331,6 +331,40 @@ img,button,input,select,textarea{max-width:100%}
 .directory button.active{background:#fbcfe8;border-color:#f472b6;color:#831843;box-shadow:none}
 .directory button small{font-size:13px}
 @media(max-width:760px){.directory button{flex-basis:100%}}
+
+/* feedback: simpler home, warm light colors, compact mobile top */
+:root{--bg:#fffaf3;--surface:#ffffff;--surface2:#fff1e6;--ink:#292524;--muted:#78716c;--line:#f0ddd0;--burgundy:#9a3412;--burgundy2:#7c2d12;--gold:#c2410c;--gold-soft:#ffedd5;--teal:#0f766e;--chip:#fff;--shadow:0 4px 16px rgba(124,45,18,.07)}
+@media(prefers-color-scheme:dark){html:not([data-theme="dark"]){--bg:#fffaf3;--surface:#ffffff;--surface2:#fff1e6;--ink:#292524;--muted:#78716c;--line:#f0ddd0;--burgundy:#9a3412;--burgundy2:#7c2d12;--gold:#c2410c;--gold-soft:#ffedd5;--chip:#fff}html:not([data-theme="dark"]) .hero{background:#fff7ed;color:#292524}html:not([data-theme="dark"]) mark{background:#fde68a;color:#292524}}
+html:not([data-theme="dark"]) .hero{background:#fff7ed;color:#292524;padding:22px 16px 8px}
+html:not([data-theme="dark"]) .hero-kicker{color:#c2410c}
+html:not([data-theme="dark"]) .hero h1{color:#7c2d12}
+html:not([data-theme="dark"]) .hero p.lead{color:#57534e}
+.quick-nav{background:#fff7ed}
+.quick-nav-inner{padding:6px 10px;gap:6px}
+.quick-nav a,.quick-nav button{min-height:36px;padding:0 12px;font-size:13px;background:#fff!important;border-color:#f5d0c5!important;color:#44403c!important}
+.quick-nav a.active-tab{background:#fbcfe8!important;border-color:#f472b6!important;color:#831843!important}
+.directory{margin-top:10px}
+.directory button{background:#fff;border-color:#f5d0c5;min-height:52px}
+.quick-books{border-top:1px solid var(--line);padding:12px;margin-top:10px}
+.quick-books h2{color:#7c2d12;font-size:20px}
+.quick-book-grid button{background:#fff!important;border-color:#f0ddd0!important}
+.period-card{border-top:1px solid var(--line)!important}
+.compact-details{margin-top:8px}
+.compact-details summary{cursor:pointer;font-weight:800;color:#9a3412;padding:8px 2px}
+.controls{top:49px;padding:10px 0 8px}
+.search-row input{min-height:44px}
+.chip.active,.chip.teal.active{background:#9a3412;border-color:#9a3412}
+@media(max-width:760px){
+ .hero{padding:18px 16px 4px}.hero h1{font-size:27px}.hero-kicker{font-size:11px}
+ .quick-nav a,.quick-nav button{min-height:36px}
+ .controls{position:static}
+ .search-row{flex-direction:row}.search-row input{min-width:0;padding:0 10px}.sort-group button{padding:0 10px;font-size:13px;min-height:44px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.chips-label{display:none}.chip{flex:0 0 auto;min-height:36px;padding:4px 11px}
+ .meta-row{margin-top:6px}.text-btns button{min-height:36px;padding:0 9px}
+ .periods{display:flex;overflow-x:auto;margin:8px 0}.period-card{flex:0 0 150px;padding:10px}.period-card p{display:none}
+ .quick-book-grid{grid-template-columns:repeat(3,1fr)}
+ .directory button{flex-basis:100%;min-height:50px;padding:10px 14px}
+}
 </style>
 </head>
 <body>
@@ -353,47 +387,15 @@ img,button,input,select,textarea{max-width:100%}
   <div class="hero-inner">
     <p class="hero-kicker">新約聖經恢復本 · NEW TESTAMENT RECOVERY VERSION</p>
     <h1>新約 27 卷統整<br>主題 · 主要內容 · 年代順序</h1>
-    <p class="lead">從馬太福音到約翰三書，依恢復本各卷書介所載的寫作年代重新排序——看見福音如何開展、召會如何產生、以及約翰晚年的補足職事。幫助讀者一卷一卷地讀，建立基本的聖經概念。</p>
-    <div class="hero-stats">
-      <div class="stat"><b>27 卷</b><span>新約全部書卷</span></div>
-      <div class="stat"><b>主後 37–95 年</b><span>寫作年代跨度</span></div>
+    <p class="lead">一卷一卷讀，建立基本的聖經概念。</p>
+<div class="stat"><b>主後 37–95 年</b><span>寫作年代跨度</span></div>
       <div class="stat"><b>5 個時期</b><span>點時期卡即可篩選</span></div>
       <div class="stat"><b>快速查閱</b><span>重點 · 綱目 · 背景 · 推薦書報</span></div>
     </div>
-    <div class="hero-actions">
-      <button type="button" class="tour-start" data-start-tour>▶ 新手導覽</button>
-      <a href="#compareSection">兩卷對照</a>
-      <a href="#booksSection">查 27 卷</a>
-      <a href="#refs">推薦書報</a>
-    </div>
-    <div class="notice"><strong>閱讀說明：</strong>年代與主題依《新約聖經恢復本》各卷書介；同一年或年代重疊者，順序為編排上的先後，不表示絕對精確。用語依恢復本（如：召會、那靈、經綸、豫言）。資料不確定處，依恢復本書介、書報與水流職事站公開資料標示，不作絕對斷定。</div>
-  </div>
-</header>
-
-
-
-
-<section class="mindmap" aria-label="新約心智圖">
-<div class="mindmap-card">
-<h2>新約一目瞭然</h2>
-<p>點圖上的分支，直接跳到該區。</p>
-<svg viewBox="0 0 900 420" role="img" aria-label="新約27卷心智圖">
-<path d="M450 210 C350 150 280 110 170 90 M450 210 C350 190 280 180 170 175 M450 210 C350 235 280 260 170 260 M450 210 C550 150 620 110 730 90 M450 210 C550 190 620 180 730 175 M450 210 C550 235 620 260 730 260" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-<g class="node" data-tab="booksSection"><rect x="330" y="165" width="240" height="90" rx="24" fill="#7c2d12" stroke="#fed7aa"/><text x="450" y="202" text-anchor="middle" font-size="28" fill="#fff">新約 27 卷</text><text x="450" y="232" text-anchor="middle" font-size="16" fill="#ffedd5">一卷一卷讀</text></g>
-<g class="node" data-tab="booksSection"><rect x="40" y="55" width="260" height="70" rx="18" fill="#dbeafe" stroke="#60a5fa"/><text x="170" y="85" text-anchor="middle" font-size="20" fill="#1e3a8a">逐卷查閱</text><text x="170" y="108" text-anchor="middle" font-size="14" fill="#334155">重點・綱目・背景</text></g>
-<g class="node" data-tab="compareSection"><rect x="40" y="140" width="260" height="70" rx="18" fill="#dcfce7" stroke="#4ade80"/><text x="170" y="170" text-anchor="middle" font-size="20" fill="#14532d">兩卷比一比</text><text x="170" y="193" text-anchor="middle" font-size="14" fill="#334155">年代・主題・內容</text></g>
-<g class="node" data-tab="paulSection"><rect x="40" y="225" width="260" height="70" rx="18" fill="#ffedd5" stroke="#fb923c"/><text x="170" y="255" text-anchor="middle" font-size="20" fill="#7c2d12">保羅行程</text><text x="170" y="278" text-anchor="middle" font-size="14" fill="#334155">去了哪裡・寫了什麼</text></g>
-<g class="node" data-tab="crossSection"><rect x="600" y="55" width="260" height="70" rx="18" fill="#fae8ff" stroke="#e879f9"/><text x="730" y="85" text-anchor="middle" font-size="20" fill="#701a75">相通主題</text><text x="730" y="108" text-anchor="middle" font-size="14" fill="#334155">不同書卷講同一主題</text></g>
-<g class="node" data-tab="gospelSection"><rect x="600" y="140" width="260" height="70" rx="18" fill="#cffafe" stroke="#22d3ee"/><text x="730" y="170" text-anchor="middle" font-size="20" fill="#164e63">福音書事例</text><text x="730" y="193" text-anchor="middle" font-size="14" fill="#334155">同一事例的差別</text></g>
-<g class="node" data-tab="refs"><rect x="600" y="225" width="260" height="70" rx="18" fill="#fef9c3" stroke="#facc15"/><text x="730" y="255" text-anchor="middle" font-size="20" fill="#713f12">推薦書報</text><text x="730" y="278" text-anchor="middle" font-size="14" fill="#334155">深入配讀</text></g>
-<text x="450" y="355" text-anchor="middle" font-size="17" fill="#475569">福音書 → 使徒行傳 → 書信 → 啟示錄</text>
-<text x="450" y="385" text-anchor="middle" font-size="15" fill="#64748b">先建立基本概念，再深入主題與書報</text>
-</svg>
 </div>
-</section>
-
+</header>
 <section class="directory" aria-label="目錄">
-  <h2>本頁內容</h2>
+  <h2>選一個分頁開始</h2>
   <div class="directory-list">
     <button type="button" data-tab="booksSection">1. 逐卷查閱<small>27 卷重點、綱目、寫作背景、推薦書報</small></button>
     <button type="button" data-tab="compareSection">2. 兩卷比一比<small>看兩卷的異同與年代</small></button>
@@ -408,19 +410,18 @@ img,button,input,select,textarea{max-width:100%}
 <div class="wrap tab-panel" id="booksSection" hidden>
   <div class="quick-books">
     <h2>逐卷查閱（重點與綱目）</h2>
-    <p>點書名，直接打開該卷的重點與綱目。</p>
-    <div class="quick-book-grid" id="quickBookGrid"></div>
+    <details class="compact-details"><summary>點書名快速進入</summary><div class="quick-book-grid" id="quickBookGrid"></div></details>
   </div>
   <!-- PERIOD NAV -->
-  <div class="periods" id="periods" role="group" aria-label="時期篩選"></div>
+  <details class="compact-details"><summary>依時期篩選</summary><div class="periods" id="periods" role="group" aria-label="時期篩選"></div></details>
 
   <!-- CONTROLS -->
   <div class="controls">
     <div class="search-row">
-      <input type="search" id="search" placeholder="搜尋書卷、主題、內容關鍵字… 例：召會、那靈、復活" aria-label="搜尋書卷">
+      <input type="search" id="search" placeholder="搜尋書卷或主題" aria-label="搜尋書卷">
       <div class="sort-group" role="group" aria-label="排序方式">
-        <button id="sortChrono" class="active" type="button">年代順序（看發展脈絡）</button>
-        <button id="sortCanon" type="button">聖經原有順序（方便翻書）</button>
+        <button id="sortChrono" class="active" type="button">年代順序</button>
+        <button id="sortCanon" type="button">聖經順序</button>
       </div>
     </div>
     <div class="chips" id="catChips">
@@ -515,9 +516,9 @@ img,button,input,select,textarea{max-width:100%}
 <footer id="siteFooter">
   <div class="box">
     <p><strong style="color:var(--ink)">來源標示：</strong>年代、主題與背景資料來源為《新約聖經恢復本》各卷書介；推薦書報的書名、冊次與連結，依台灣福音書房、水流職事站（LSM）及 ministrybooks.org 的公開書目核對。本網站為非官方的個人複習整理，內容摘要並非恢復本或相關書報原文。</p>
-    <p><strong style="color:var(--ink)">資料基準（來源分工）：</strong>① <strong>年代與主題</strong>以《新約聖經恢復本》各卷書介為準；若其他來源說法不同，一律以恢復本書介為準，本頁不另採一般學界年代。② <strong>主要內容</strong>為依書介大綱所作的摘要潤飾，未改變恢復本主題原意。③ <strong>推薦書報</strong>分屬李常受著作與倪柝聲著作兩個來源，已在「推薦書報」區分開列明，書名與冊次均依台灣福音書房／水流職事站書目核對。「聖經原有順序」指現行新約聖經的編排次序（馬太福音第 1、啟示錄第 27），供與年代順序對照。</p>
+    <details class="compact-details"><summary>來源與使用說明</summary><p><strong style="color:var(--ink)">資料基準（來源分工）：</strong>① <strong>年代與主題</strong>以《新約聖經恢復本》各卷書介為準；若其他來源說法不同，一律以恢復本書介為準，本頁不另採一般學界年代。② <strong>主要內容</strong>為依書介大綱所作的摘要潤飾，未改變恢復本主題原意。③ <strong>推薦書報</strong>分屬李常受著作與倪柝聲著作兩個來源，已在「推薦書報」區分開列明，書名與冊次均依台灣福音書房／水流職事站書目核對。「聖經原有順序」指現行新約聖經的編排次序（馬太福音第 1、啟示錄第 27），供與年代順序對照。</p>
     <p>建議讀法：先用「年代順序」通讀一遍，看新約的歷史開展；再切換「聖經原有順序」，對照你平常翻聖經的次序，印象會更深刻。</p>
-    <p><strong style="color:var(--ink)">使用備註：</strong>本網站僅供個人及他人非商業複習使用，不作任何商業行為。頁面內容為主題、年代與內容摘要整理，並附書目指引；《新約聖經恢復本》及相關書報的權利歸原權利人所有，如有權利疑慮，請聯絡網站維護者處理。</p>
+    </details><p><strong style="color:var(--ink)">使用備註：</strong>本網站僅供個人及他人非商業複習使用，不作任何商業行為。頁面內容為主題、年代與內容摘要整理，並附書目指引；《新約聖經恢復本》及相關書報的權利歸原權利人所有，如有權利疑慮，請聯絡網站維護者處理。</p>
   </div>
 </footer>
 
@@ -793,10 +794,10 @@ document.getElementById("clearFilters").addEventListener("click",clearAllFilters
 
 (function(){
   var btn=document.getElementById("themeToggle");
-  function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("nt-theme",t);}catch(e){} btn.textContent=t==="dark"?"切換淺色模式":"切換深色模式"; btn.setAttribute("aria-pressed",t==="dark"?"true":"false");}
-  var saved=""; try{saved=localStorage.getItem("nt-theme")||"";}catch(e){}
+  function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("nt-theme-v2",t);}catch(e){} btn.textContent=t==="dark"?"切換淺色模式":"切換深色模式"; btn.setAttribute("aria-pressed",t==="dark"?"true":"false");}
+  var saved=""; try{saved=localStorage.getItem("nt-theme-v2")||"";}catch(e){}
   if(saved==="dark"||saved==="light") applyTheme(saved);
-  else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+  else applyTheme("light");
   btn.addEventListener("click",function(){applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");});
 })();
 render();
