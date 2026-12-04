@@ -159,6 +159,7 @@ html[data-theme="dark"] mark{background:#7a5c14;color:#fff}
 .feature h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:30px 0 6px}
 .feature .intro{font-size:14.5px;color:var(--muted);margin:0 0 14px;line-height:1.7}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.journey-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.journey-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.journey-card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif}.journey-card p{font-size:14.5px;line-height:1.7}.letter-chips{display:flex;flex-wrap:wrap;gap:8px}.letter-chips button,.cross-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700}.cross-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cross-chips button.active{background:var(--accent);color:#fff}.cross-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.cross-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.cross-card h3{margin:0 0 4px;font-family:"Noto Serif TC",serif}.cross-ref{color:var(--accent);font-weight:800}.cross-card p{font-size:14.5px;line-height:1.7}@media(max-width:760px){.journey-grid,.cross-grid{grid-template-columns:1fr}}
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 @media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
 .compare-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
@@ -324,7 +325,8 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
   <div class="quick-nav-inner">
     <a href="#booksSection">開始查閱</a>
     <a href="#booksSection">27 卷</a>
-    <a href="#compareSection">兩卷對照</a>
+    <a href="#paulSection">保羅行程</a>
+    <a href="#crossSection">相通主題</a>
     <a href="#refs">推薦書報</a>
     <button type="button" data-start-tour>新手導覽</button>
   </div>
@@ -382,6 +384,26 @@ html[data-theme="dark"] .focus-box{background:var(--surface2)}
   </div>
 </section>
 
+
+<section class="feature" id="paulSection">
+  <h2>保羅四次行程與所寫書信</h2>
+  <p class="intro">把使徒行傳的行程和保羅書信放在一起看，就能明白每封信是在甚麼背景下寫的。點書名可快速進入該卷。</p>
+  <div class="journey-grid">
+    <article class="journey-card"><h3>第一次行程</h3><p><b>使徒行傳十三至十四章</b>：安提阿差遣，經居比路到加拉太地區，建立眾召會。</p><p>相關書信常連到加拉太地區的召會；本站年代依恢復本書介列約主後 54 年。</p><div class="letter-chips"><button type="button" data-open-book="3">加拉太書</button></div></article>
+    <article class="journey-card"><h3>第二次行程</h3><p><b>使徒行傳十五章36節至十八章</b>：經小亞細亞進入馬其頓與希臘，在哥林多停留較久。</p><p>在哥林多寫信給帖撒羅尼迦的召會，鼓勵他們事奉活神、等候主來。</p><div class="letter-chips"><button type="button" data-open-book="4">帖撒羅尼迦前書</button><button type="button" data-open-book="5">帖撒羅尼迦後書</button></div></article>
+    <article class="journey-card"><h3>第三次行程</h3><p><b>使徒行傳十八章23節至二十一章</b>：重訪加拉太與弗呂家，在以弗所長期盡職，後經馬其頓到希臘。</p><p>這段期間寫下處理召會難處、職事與神福音的書信。</p><div class="letter-chips"><button type="button" data-open-book="6">哥林多前書</button><button type="button" data-open-book="7">哥林多後書</button><button type="button" data-open-book="8">羅馬書</button></div></article>
+    <article class="journey-card"><h3>第四次行程／往羅馬與晚年</h3><p><b>使徒行傳二十七至二十八章</b>：被押解往羅馬；其後在監禁與晚年職事中繼續寫信。</p><p>監獄書信著重召會、經歷基督與新人；教牧書信著重召會經綸、秩序與對敗落的豫防。</p><div class="letter-chips"><button type="button" data-open-book="10">以弗所書</button><button type="button" data-open-book="11">腓立比書</button><button type="button" data-open-book="12">歌羅西書</button><button type="button" data-open-book="13">腓利門書</button><button type="button" data-open-book="15">提摩太前書</button><button type="button" data-open-book="16">提多書</button><button type="button" data-open-book="17">提摩太後書</button></div></article>
+  </div>
+</section>
+
+<section class="feature" id="crossSection">
+  <h2>相通事例與主題快速對比</h2>
+  <p class="intro">選一個主題，快速看不同卷書如何彼此串連。說明依恢復本聖經註解、串珠思路與相關書報整理成摘要，不是原文轉載；讀時可回到恢復本查看註解與串珠。</p>
+  <div class="panel">
+    <div class="cross-chips" id="crossChips"></div>
+    <div id="crossBox"></div>
+  </div>
+</section>
 
 <section class="refs" id="refs">
   <h2>參考書報 — 李常受 · 倪柝聲</h2>
@@ -731,10 +753,66 @@ document.getElementById("cmpA").addEventListener("change",renderCompare);
 document.getElementById("cmpB").addEventListener("change",renderCompare);
 renderCompare();
 
+
+/* ===== Cross-book themes ===== */
+var CROSS_THEMES=[
+{name:"召會是基督的身體",note:"從肢體的配搭，到身體的建造與基督作頭，幾卷書彼此補足。",items:[
+{id:6,ref:"林前十二12～27",point:"許多肢體成為一個身體，恩賜為著身體的建造。"},
+{id:10,ref:"弗一22～23；四11～16",point:"召會是基督的身體與豐滿，在愛裏把自己建造起來。"},
+{id:12,ref:"西一18、24",point:"基督是身體的頭，召會是祂的身體。"},
+{id:8,ref:"羅十二4～5",point:"信徒在基督裏是一個身體，彼此作肢體。"}]},
+{name:"那靈",note:"那靈先是主所應許的保惠師，後在使徒行傳澆灌下來，並在信徒裏面作生命與引導。",items:[
+{id:23,ref:"約十四16～17、26；十六13",point:"真理的靈與信徒同在，並引導進入一切真理。"},
+{id:19,ref:"徒二1～4、17",point:"聖靈澆灌，門徒得著能力，為主作見證。"},
+{id:8,ref:"羅八2、9～11、14",point:"生命之靈釋放人，並住在信徒裏面引導人。"},
+{id:3,ref:"加五16、22～25",point:"憑著靈而行，結出那靈的果子。"}]},
+{name:"神的國／諸天之國",note:"馬太著重國度的福音，使徒行傳看國度的開展，書信看國度生活的實際，啟示錄看國度的完成。",items:[
+{id:1,ref:"太四17；五3；六33",point:"諸天之國近了，要先尋求神的國和祂的義。"},
+{id:19,ref:"徒一3；二十八31",point:"復活的主講說神國的事，保羅也傳講神的國。"},
+{id:8,ref:"羅十四17",point:"神的國在於公義、和平並聖靈中的喜樂。"},
+{id:24,ref:"啟十一15；十二10",point:"世上的國成了主和祂基督的國。"}]},
+{name:"復活",note:"復活不只是將來的盼望，也是今日生命的大能。",items:[
+{id:23,ref:"約十一25～26",point:"主自己就是復活和生命。"},
+{id:6,ref:"林前十五20～22、42～44",point:"基督是初熟果子，信徒也要在復活裏得榮。"},
+{id:11,ref:"腓三10～11",point:"認識基督復活的大能，並模成祂的死。"},
+{id:24,ref:"啟二十4～6",point:"第一次復活與得勝者一同作王有關。"}]},
+{name:"新人",note:"新人不是改良舊人，而是基督在召會裏所創造的新造。",items:[
+{id:10,ref:"弗二15；四24",point:"基督創造一個新人，信徒要穿上新人。"},
+{id:12,ref:"西三10～11",point:"新人照著創造者的形像漸漸更新，基督是一切。"},
+{id:3,ref:"加三27～28",point:"受浸歸入基督的人，在基督裏都是一。"},
+{id:13,ref:"門8～16",point:"腓利門書以實際事例顯明新人裏身分的平等。"}]},
+{name:"主的再來",note:"從主的豫言，到召會的等候，再到啟示錄的完成，彼此串連。",items:[
+{id:1,ref:"太二四27、42～44",point:"人子來臨要儆醒豫備。"},
+{id:4,ref:"帖前四16～17",point:"主親自降臨，死人復活，活著的人被提。"},
+{id:21,ref:"彼後三8～13",point:"主的日子要來，信徒等候新天新地。"},
+{id:24,ref:"啟二二12、20",point:"主說祂必快來，召會回應願主耶穌來。"}]},
+{name:"生命",note:"約翰福音啟示生命的源頭，羅馬書講生命的拯救，約翰一書講生命的交通。",items:[
+{id:23,ref:"約一4；十10",point:"生命在主裏面，祂來是要人得生命並得豐盛。"},
+{id:8,ref:"羅五10；八2",point:"信徒在主的生命裏得救，生命之靈使人自由。"},
+{id:25,ref:"約壹一1～3；五11～12",point:"永遠的生命顯現出來，並帶進交通。"},
+{id:24,ref:"啟二二1～2",point:"生命水的河與生命樹顯明生命的終極供應。"}]},
+{name:"十字架",note:"十字架不只是赦罪的根據，也結束舊造並帶進新造的生活。",items:[
+{id:6,ref:"林前一18、23；二2",point:"十字架的話是神的大能，保羅只知道釘十字架的基督。"},
+{id:3,ref:"加二20；六14",point:"與基督同釘十字架，世界對信徒已經釘在十字架上。"},
+{id:11,ref:"腓三10",point:"同祂受苦的交通，模成祂的死。"},
+{id:18,ref:"來十二2",point:"耶穌忍受十字架，坐在神寶座的右邊。"}]}
+];
+var crossIndex=0;
+function renderCross(){
+var chips=document.getElementById("crossChips"), box=document.getElementById("crossBox");
+if(!chips||!box)return;
+chips.innerHTML=CROSS_THEMES.map(function(t,i){return '<button type="button" class="'+(i===crossIndex?'active':'')+'" data-cross="'+i+'">'+esc(t.name)+'</button>';}).join("");
+chips.querySelectorAll("[data-cross]").forEach(function(btn){btn.addEventListener("click",function(){crossIndex=+btn.getAttribute("data-cross");renderCross();});});
+var t=CROSS_THEMES[crossIndex];
+box.innerHTML='<h3 style="font-family:\'Noto Serif TC\',serif;margin:4px 0">'+esc(t.name)+'</h3><p style="line-height:1.7">'+esc(t.note)+'</p><div class="cross-grid">'+t.items.map(function(it){var b=bookById(it.id);return '<article class="cross-card"><h3>'+esc(b.name)+'</h3><div class="cross-ref">'+esc(it.ref)+'</div><p>'+esc(it.point)+'</p><button type="button" class="btn" data-open-book="'+b.id+'">打開這卷</button></article>';}).join("")+'</div>';
+bindOpenButtons(box);
+}
+renderCross();
+bindOpenButtons(document.getElementById("paulSection"));
 var TOUR_STEPS=[
 {target:".hero",title:"歡迎查閱新約 27 卷",text:"先看年代與主題，再翻開《新約聖經恢復本》讀經文、註解與書介。"},
 {target:"#booksSection",title:"快速進入每一卷",text:"點書名可直接打開該卷，看本卷重點、綱目摘要、寫作背景和推薦書報；也可以搜尋或依時期、類別篩選。"},
-{target:"#compareSection",title:"兩卷對照",text:"任選兩卷並排比較年代、主題、複習摘要與寫作背景。"},
+{target:"#paulSection",title:"保羅行程與相通主題",text:"先看保羅四次行程所寫的書信，再用相通主題把不同卷書串起來讀。"},
 {target:"#refs",title:"想深入時看推薦書報",text:"這裡整理了李常受弟兄與倪弟兄的相關書報。導覽結束，現在可以從第一卷開始查閱。"}
 ];
 var tourIndex=0;
