@@ -939,25 +939,23 @@ function renderGospel(){
 var chips=document.getElementById("gospelChips"), box=document.getElementById("gospelBox");
 if(!chips||!box)return;
 chips.innerHTML=GOSPEL_EVENTS.map(function(t,i){return '<button type="button" class="'+(i===gospelIndex?'active':'')+'" data-gospel="'+i+'">'+esc(t.name)+'</button>';}).join("");
-chips.querySelectorAll("[data-gospel]").forEach(function(btn){btn.addEventListener("click",function(){gospelIndex=+btn.getAttribute("data-gospel");renderGospel();
+chips.querySelectorAll("[data-gospel]").forEach(function(btn){btn.addEventListener("click",function(){gospelIndex=+btn.getAttribute("data-gospel");renderGospel();});});
+var t=GOSPEL_EVENTS[gospelIndex];
+box.innerHTML='<h3 style="font-family:\'Noto Serif TC\',serif;margin:4px 0">'+esc(t.name)+'</h3><p style="line-height:1.7">'+esc(t.note)+'</p><div class="cross-grid">'+t.items.map(function(it){var b=bookById(it.id);return '<article class="cross-card"><h3>'+esc(b.name)+'</h3><div class="cross-ref">'+esc(it.ref)+'</div><p>'+esc(it.point)+'</p><button type="button" class="btn" data-open-book="'+b.id+'">打開這卷</button></article>';}).join("")+'</div>';
+bindOpenButtons(box);
+}
+renderGospel();
+
 /* directory tabs */
 function showTab(id){
   document.querySelectorAll('.tab-panel').forEach(function(el){el.hidden=el.id!==id;});
   document.querySelectorAll('[data-tab]').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-tab')===id);});
   var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
 }
-document.querySelectorAll('[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){showTab(btn.getAttribute('data-tab'));
-
-});});
-document.querySelectorAll('.quick-nav a[href^="#"],.hero-actions a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);if(document.getElementById(id)&&document.getElementById(id).classList.contains('tab-panel')){e.preventDefault();showTab(id);}});});
+document.querySelectorAll('[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){showTab(btn.getAttribute('data-tab'));});});
+document.querySelectorAll('.quick-nav a[href^="#"],.hero-actions a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);var el=document.getElementById(id);if(el&&el.classList.contains('tab-panel')){e.preventDefault();showTab(id);}});});
 var _openBook=openBook;
 openBook=function(id){showTab('booksSection');setTimeout(function(){_openBook(id);},50);};
-});});
-var t=GOSPEL_EVENTS[gospelIndex];
-box.innerHTML='<h3 style="font-family:\'Noto Serif TC\',serif;margin:4px 0">'+esc(t.name)+'</h3><p style="line-height:1.7">'+esc(t.note)+'</p><div class="cross-grid">'+t.items.map(function(it){var b=bookById(it.id);return '<article class="cross-card"><h3>'+esc(b.name)+'</h3><div class="cross-ref">'+esc(it.ref)+'</div><p>'+esc(it.point)+'</p><button type="button" class="btn" data-open-book="'+b.id+'">打開這卷</button></article>';}).join("")+'</div>';
-bindOpenButtons(box);
-}
-renderGospel();
 var TOUR_STEPS=[
 {target:".hero",title:"歡迎查閱新約 27 卷",text:"先看年代與主題，再翻開《新約聖經恢復本》讀經文、註解與書介。"},
 {target:"#booksSection",title:"快速進入每一卷",text:"點書名可直接打開該卷，看本卷重點、綱目摘要、寫作背景和推薦書報；也可以搜尋或依時期、類別篩選。"},
