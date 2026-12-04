@@ -778,7 +778,7 @@ function render(){
   });}
   bindOpenButtons(listEl);
   var quickGrid=document.getElementById("quickBookGrid");
-  if(quickGrid&&!quickGrid.children.length){quickGrid.innerHTML=chronoBooks().map(function(b){return '<button type="button" data-open-book="'+b.id+'">'+esc(b.name)+'</button>';}).join("");bindOpenButtons(quickGrid);}
+  if(quickGrid&&!quickGrid.children.length){quickGrid.innerHTML=BOOKS.slice().sort(function(x,y){return x.ys-y.ys||x.id-y.id;}).map(function(b){return '<button type="button" data-open-book="'+b.id+'">'+esc(b.name)+'</button>';}).join("");bindOpenButtons(quickGrid);}
   listEl.querySelectorAll("[data-jump-section]").forEach(function(btn){btn.addEventListener("click",function(){var el=document.getElementById(btn.getAttribute("data-jump-section"));if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});});
   var ds=document.querySelectorAll("[data-done]"); for(var d=0;d<ds.length;d++){ds[d].addEventListener("change",function(){var id=this.getAttribute("data-done"); user.done[id]=this.checked; if(this.checked){var sr=srsOf(id); if(!sr.seen){sr.seen=1; sr.level=Math.max(sr.level,1); sr.due=Date.now()+3*86400000;}} saveUser(); state.open[id]=true; render();});}
   var fs=document.querySelectorAll("[data-fav]"); for(var f=0;f<fs.length;f++){fs[f].addEventListener("click",function(){var id=this.getAttribute("data-fav"); user.fav[id]=!user.fav[id]; saveUser(); state.open[id]=true; render();});}
